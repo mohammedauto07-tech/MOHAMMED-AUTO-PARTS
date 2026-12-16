@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17191d">
+<meta name="description" content="MOHAMMED AUTO PARTS — متجر قطع غيار السيارات">
+<title>MOHAMMED AUTO PARTS | محمد لقطع غيار السيارات</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" data-view="home">
+      <span class="brand-mark">M</span>
+      <span><strong>MOHAMMED</strong><small>AUTO PARTS · قطع غيار السيارات</small></span>
+    </a>
+    <div class="side-caption">القائمة الرئيسية</div>
+    <nav id="mainNav">
+      <button class="nav-item active" data-view="home">⌂ <span>الرئيسية</span></button>
+      <button class="nav-item" data-view="catalog">▦ <span>المنتجات</span></button>
+      <button class="nav-item" data-view="inventory">▤ <span>المخزون</span></button>
+      <button class="nav-item" data-view="orders">▣ <span>الطلبات</span></button>
+      <button class="nav-item" data-view="customers">♙ <span>العملاء والمنشآت</span></button>
+      <button class="nav-item" data-view="staff">♧ <span>الموظفون والصلاحيات</span></button>
+      <button class="nav-item" data-view="shipping">➜ <span>الشحن والتتبع</span></button>
+      <button class="nav-item" data-view="finance">ر.س <span>المالية والتقارير</span></button>
+      <button class="nav-item" data-view="returns">↩ <span>الاسترجاع والاستبدال</span></button>
+      <button class="nav-item" data-view="settings">⚙ <span>الإعدادات</span></button>
+    </nav>
+    <div class="sidebar-foot"><i></i><span id="connectionLabel">غير متصل بقاعدة البيانات</span></div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <button class="icon-button mobile-menu" id="menuToggle" aria-label="فتح القائمة">☰</button>
+      <div class="page-heading"><span>لوحة تشغيل المتجر</span><h1 id="pageTitle">الرئيسية</h1></div>
+      <div class="top-actions">
+        <button class="button button-quiet" id="languageToggle">English</button>
+        <button class="button button-outline" id="signInButton">تسجيل الدخول</button>
+      </div>
+    </header>
+
+    <section class="content" id="viewRoot" aria-live="polite">
+      <div class="welcome-row">
+        <div><p class="eyebrow">MOHAMMED AUTO PARTS</p><h2>قطعك الأصلية، تبدأ من هنا.</h2><p class="muted">متجر واحد ومستودع واحد لخدمة الأفراد والورش ومحلات قطع الغيار داخل السعودية.</p></div>
+        <div class="welcome-mark">AUTO<br><b>PARTS</b></div>
+      </div>
+      <div class="search-panel">
+        <label for="productSearch">ابحث عن قطعة أو رقم OEM أو SKU</label>
+        <div class="search-line"><input id="productSearch" type="search" placeholder="مثال: فلتر زيت، 90915-YZZE1"><button class="button button-gold" id="searchButton">بحث</button></div>
+        <div class="vehicle-fields">
+          <select id="vehicleMake"><option value="">الشركة المصنعة</option><option>Toyota</option><option>Hyundai</option><option>Kia</option><option>Nissan</option><option>Ford</option><option>Chevrolet</option></select>
+          <input id="vehicleModel" placeholder="الموديل">
+          <input id="vehicleYear" inputmode="numeric" placeholder="سنة الصنع">
+          <input id="vehicleTrim" placeholder="الفئة / المحرك">
+        </div>
+        <p class="hint">اختيار السيارة يساعد في البحث فقط؛ لا يُثبت التوافق إلا من سجل توافق موثوق ومراجع.</p>
+      </div>
+      <div class="section-heading"><div><p class="eyebrow">DISCOVER</p><h2>تسوق حسب التصنيف</h2></div></div>
+      <div class="category-grid" id="categoryGrid">
+        <button class="category-card" data-category="المحرك"><b>⚙</b><span>المحرك</span><small>فلاتر · بواجي · طرمبات</small></button>
+        <button class="category-card" data-category="الفرامل"><b>◉</b><span>الفرامل</span><small>فحمات · هوبات</small></button>
+        <button class="category-card" data-category="الكهرباء"><b>ϟ</b><span>الكهرباء</span><small>بطاريات · حساسات</small></button>
+        <button class="category-card" data-category="التبريد"><b>❄</b><span>التبريد</span><small>رديتر · مراوح</small></button>
+        <button class="category-card" data-category="التعليق"><b>⌁</b><span>التعليق</span><small>مساعدات · أذرعة</small></button>
+        <button class="category-card" data-category="الهيكل"><b>◇</b><span>الهيكل</span><small>صدامات · مرايا</small></button>
+        <button class="category-card" data-category="الزيوت والفلاتر"><b>▤</b><span>الزيوت والفلاتر</span><small>زيوت · فلاتر هواء</small></button>
+        <button class="category-card" data-category="الإكسسوارات"><b>✦</b><span>الإكسسوارات</span><small>إضافات وتجهيزات</small></button>
+      </div>
+      <div class="section-heading"><div><p class="eyebrow">AVAILABLE STOCK</p><h2>المنتجات المتاحة</h2></div><span class="muted" id="productCount">بانتظار ربط قاعدة البيانات</span></div>
+      <div class="product-grid" id="productGrid"><div class="empty-state">ستظهر المنتجات المنشورة والمتوفرة هنا بعد ربط Firebase وإضافة بيانات المنتجات.</div></div>
+      <div class="notice"><strong>سياسة المخزون</strong><span>المتاح للبيع = الكمية الفعلية − الكمية المحجوزة. لا يعرض المتجر أي كمية متاحة سالبة، ويجب تنفيذ الحجز والخصم النهائي عبر خدمة خلفية آمنة.</span></div>
+    </section>
+    <footer>© 2026 MOHAMMED AUTO PARTS — جميع الحقوق محفوظة</footer>
+  </main>
+</div>
+
+<dialog id="authDialog" class="dialog">
+  <form method="dialog" class="dialog-card">
+    <button class="dialog-close" aria-label="إغلاق">×</button>
+    <p class="eyebrow">SECURE ACCESS</p><h2>تسجيل الدخول</h2>
+    <p class="muted">واجهة الدخول جاهزة للربط بمزوّد Firebase Authentication المعتمد.</p>
+    <label>رقم الجوال</label><input type="tel" placeholder="+9665XXXXXXXX" autocomplete="tel">
+    <p class="hint">يلزم تفعيل مزود تسجيل الدخول وإعداد reCAPTCHA من Firebase قبل إرسال رمز تحقق فعلي.</p>
+    <button class="button button-gold" type="button" disabled>إرسال رمز التحقق — يتطلب إعداد Firebase</button>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module">
+const titles={home:"الرئيسية",catalog:"المنتجات",inventory:"المخزون",orders:"الطلبات",customers:"العملاء والمنشآت",staff:"الموظفون والصلاحيات",shipping:"الشحن والتتبع",finance:"المالية والتقارير",returns:"الاسترجاع والاستبدال",settings:"الإعدادات"};
+const root=document.getElementById("viewRoot");
+const toast=document.getElementById("toast");
+let selectedCategory="";
+function notify(message){toast.textContent=message;toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),2600)}
+function showView(view){
+ document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
+ document.getElementById("pageTitle").textContent=titles[view]||"الرئيسية";
+ if(view==="home"){location.hash="";return}
+ const descriptions={
+ catalog:"إدارة المنتجات والتصنيفات والأسعار والصور وأرقام OEM وSKU وتوافق المركبات.",
+ inventory:"رصيد فعلي ومحجوز ومتاح، استلام وجرد وحركات مخزون وتنبيهات انخفاض الكمية.",
+ orders:"متابعة الطلبات والدفع والتجهيز والإلغاء وسجل العمليات والفواتير.",
+ customers:"ملفات العملاء الأفراد وحسابات الورش والمحلات وطلبات التسجيل التجاري.",
+ staff:"حسابات الموظفين وتوزيع الصلاحيات حسب المنتجات والمستودع والطلبات وخدمة العملاء.",
+ shipping:"إعداد شركات الشحن والبوالص وأرقام التتبع وتحديثات التسليم.",
+ finance:"المبيعات والتكاليف والرسوم والمرتجعات وصافي الربح التقديري.",
+ returns:"طلبات الاسترجاع والاستبدال والأسباب والصور والفحص والاسترداد.",
+ settings:"بيانات المتجر والضريبة والفواتير وسياسات الشحن والدفع واللغات والإشعارات."
+ };
+ root.innerHTML=`<div class="module-header"><p class="eyebrow">MANAGEMENT MODULE</p><h2>${titles[view]}</h2><p class="muted">${descriptions[view]}</p></div><div class="module-placeholder"><span class="module-icon">✦</span><h3>وحدة ${titles[view]}</h3><p>هذه شاشة تأسيسية. تفعيل العمليات الحقيقية يتطلب ربط Firebase وخدمات Cloud Functions والتحقق من الصلاحيات.</p><span class="status-pill">بانتظار إعداد الخدمة</span></div><div class="notice"><strong>تنبيه أمني</strong><span>لا تنفذ عمليات مالية أو تغييرات مخزون مباشرة من المتصفح. يجب تمريرها عبر وظائف خلفية تتحقق من المستخدم والصلاحية وتنفذ معاملات ذرية.</span></div>`;
+}
+document.getElementById("mainNav").addEventListener("click",e=>{const b=e.target.closest("[data-view]");if(b)showView(b.dataset.view)});
+document.querySelectorAll(".category-card").forEach(b=>b.addEventListener("click",()=>{selectedCategory=b.dataset.category;document.getElementById("productSearch").value=selectedCategory;notify("تم تحديد تصنيف "+selectedCategory+" — يلزم ربط المنتجات لعرض النتائج.")}));
+document.getElementById("searchButton").addEventListener("click",()=>notify("البحث سيعرض المنتجات المنشورة بعد ربط Firestore."));
+document.getElementById("productSearch").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("searchButton").click()});
+document.getElementById("signInButton").addEventListener("click",()=>document.getElementById("authDialog").showModal());
+document.querySelector(".dialog-close").addEventListener("click",()=>document.getElementById("authDialog").close());
+document.getElementById("menuToggle").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("open"));
+document.getElementById("languageToggle").addEventListener("click",()=>notify("سيتم تفعيل الترجمة الكاملة عند ربط ملفات اللغة."));
+// Firebase integration intentionally remains disabled until the real project configuration,
+// authentication provider, owner identity and backend functions are supplied and verified.
+</script>
+</body>
+</html>
