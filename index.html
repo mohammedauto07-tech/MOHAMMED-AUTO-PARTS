@@ -1,127 +1,334 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#F8F6F0">
-<meta name="description" content="MOHAMMED AUTO PARTS — متجر قطع غيار السيارات">
-<title>MOHAMMED AUTO PARTS | محمد لقطع غيار السيارات</title>
+<title>MOHAMMED AUTO PARTS</title>
 <link rel="stylesheet" href="./styles.css">
+<style>
+:root{
+ --ivory:#F8F6F0;
+ --white:#FFFEFB;
+ --gold:#D8BD83;
+ --gold-dark:#A88B52;
+ --soft:#EEEAE0;
+ --text:#514A3E;
+ --muted:#8F8779;
+ --line:#E8E1D3;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ivory);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.site-header{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.header-inner{max-width:1200px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+.brand-logo{width:45px;height:45px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold-dark);font-size:23px;font-weight:bold}
+.brand strong{display:block;letter-spacing:1px;font-size:16px}
+.brand small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.header-actions{display:flex;align-items:center;gap:10px}
+.btn{border:1px solid var(--line);background:var(--white);color:var(--text);padding:10px 16px;border-radius:9px}
+.btn-gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.cart-button{position:relative}
+.cart-count{background:var(--gold-dark);color:white;border-radius:20px;padding:2px 7px;font-size:11px;margin-right:5px}
+.container{width:min(1200px,92%);margin:auto}
+.hero{padding:48px 0 28px}
+.hero-box{background:linear-gradient(120deg,#FFFEFB,#F0E9DA);border:1px solid var(--line);border-radius:20px;padding:38px;display:grid;grid-template-columns:1.4fr .6fr;align-items:center;gap:20px;overflow:hidden}
+.eyebrow{color:var(--gold-dark);letter-spacing:2px;font-size:11px;font-weight:bold}
+.hero h1{font-size:clamp(27px,5vw,43px);line-height:1.5;margin:12px 0}
+.hero p{color:var(--muted);line-height:2;max-width:600px}
+.hero-art{height:190px;border:1px solid #E4D5B5;border-radius:18px;display:grid;place-items:center;color:var(--gold-dark);font-size:65px;background:rgba(255,255,255,.45)}
+.section{padding:28px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px}
+.section-head h2{margin:7px 0;font-size:23px}
+.section-head p{margin:0;color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stat{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:19px}
+.stat strong{display:block;font-size:27px;color:var(--gold-dark);margin-bottom:7px}
+.stat span{font-size:13px;color:var(--muted)}
+.search-box{display:flex;gap:9px;margin:18px 0}
+.search-box input{flex:1;min-width:0;padding:13px;border:1px solid var(--line);border-radius:10px;background:var(--white);outline-color:var(--gold)}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.product{background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.product-image{height:145px;background:var(--soft);display:grid;place-items:center;font-size:48px;color:var(--gold-dark)}
+.product-info{padding:14px;display:flex;flex-direction:column;gap:9px;flex:1}
+.product-info h3{font-size:15px;margin:0}
+.product-info p{font-size:12px;color:var(--muted);margin:0;line-height:1.8}
+.price{color:var(--gold-dark);font-weight:bold;font-size:17px}
+.product-info .btn{margin-top:auto}
+.tag{font-size:11px;color:var(--gold-dark);background:#F5F0E5;border-radius:20px;padding:5px 9px;width:max-content}
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tip{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:20px}
+.tip-icon{font-size:26px;color:var(--gold-dark)}
+.tip h3{font-size:15px}
+.tip p{font-size:13px;color:var(--muted);line-height:2}
+.empty{background:var(--white);border:1px dashed var(--gold);border-radius:12px;padding:25px;text-align:center;color:var(--muted);grid-column:1/-1}
+.site-footer{margin-top:35px;background:var(--white);border-top:1px solid var(--line);padding:28px 15px;text-align:center}
+.footer-links{display:flex;justify-content:center;gap:24px;margin:12px 0 18px}
+.footer-links button{border:0;background:none;color:var(--gold-dark);text-decoration:underline;text-underline-offset:5px;font-size:13px}
+.site-footer small{color:var(--muted)}
+.modal{display:none;position:fixed;inset:0;background:#514A3E66;z-index:50;align-items:center;justify-content:center;padding:15px}
+.modal.open{display:flex}
+.modal-card{width:min(440px,100%);background:var(--white);border:1px solid var(--line);border-radius:17px;padding:24px;max-height:90vh;overflow:auto}
+.modal-head{display:flex;justify-content:space-between;align-items:center}
+.modal-head h2{font-size:20px}
+.close{border:0;background:none;font-size:25px;color:var(--muted)}
+.modal-card label{display:block;font-size:13px;margin:15px 0 7px}
+.modal-card input{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.modal-card .btn{width:100%;margin-top:15px}
+.cart-row{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}
+.cart-row button{border:0;background:none;color:#A88B52}
+.total{display:flex;justify-content:space-between;font-weight:bold;padding:16px 0}
+.notice{font-size:12px;color:var(--muted);line-height:1.8;margin-top:12px}
+.portal-screen{display:none;padding:40px 0;min-height:55vh}
+.portal-screen.active{display:block}
+.portal-card{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:25px;margin:15px 0}
+@media(max-width:850px){.products{grid-template-columns:repeat(2,1fr)}.hero-box{grid-template-columns:1fr}.hero-art{height:110px}.tips{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.header-inner{padding:12px}.brand strong{font-size:13px}.brand small{font-size:9px}.header-actions .btn{padding:9px;font-size:12px}.hero-box{padding:23px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.stat span{font-size:11px}.products{gap:9px}.product-image{height:110px}.product-info{padding:10px}.product-info h3{font-size:13px}.tips{grid-template-columns:1fr}.section-head h2{font-size:19px}.footer-links{gap:18px}}
+</style>
 </head>
+
 <body>
-<div class="app-shell">
-  <aside class="sidebar" id="sidebar">
-    <a class="brand" href="#" data-view="home">
-      <span class="brand-mark">M</span>
-      <span><strong>MOHAMMED</strong><small>AUTO PARTS · قطع غيار السيارات</small></span>
-    </a>
-    <div class="side-caption">القائمة الرئيسية</div>
-    <nav id="mainNav">
-      <button class="nav-item active" data-view="home">⌂ <span>الرئيسية</span></button>
-      <button class="nav-item" data-view="catalog">▦ <span>المنتجات</span></button>
-      <button class="nav-item" data-view="inventory">▤ <span>المخزون</span></button>
-      <button class="nav-item" data-view="orders">▣ <span>الطلبات</span></button>
-      <button class="nav-item" data-view="customers">♙ <span>العملاء والمنشآت</span></button>
-      <button class="nav-item" data-view="staff">♧ <span>الموظفون والصلاحيات</span></button>
-      <button class="nav-item" data-view="shipping">➜ <span>الشحن والتتبع</span></button>
-      <button class="nav-item" data-view="finance">ر.س <span>المالية والتقارير</span></button>
-      <button class="nav-item" data-view="returns">↩ <span>الاسترجاع والاستبدال</span></button>
-      <button class="nav-item" data-view="settings">⚙ <span>الإعدادات</span></button>
-    </nav>
-    <div class="sidebar-foot"><i></i><span id="connectionLabel">غير متصل بقاعدة البيانات</span></div>
-  </aside>
 
-  <main class="main-area">
-    <header class="topbar">
-      <button class="icon-button mobile-menu" id="menuToggle" aria-label="فتح القائمة">☰</button>
-      <div class="page-heading"><span>لوحة تشغيل المتجر</span><h1 id="pageTitle">الرئيسية</h1></div>
-      <div class="top-actions">
-        <button class="button button-quiet" id="languageToggle">English</button>
-        <button class="button button-outline" id="signInButton">تسجيل الدخول</button>
-      </div>
-    </header>
+<header class="site-header">
+ <div class="header-inner">
+  <a href="#" class="brand" onclick="showHome();return false">
+   <span class="brand-logo">M</span>
+   <span><strong>MOHAMMED</strong><small>AUTO PARTS · قطع غيار السيارات</small></span>
+  </a>
+  <div class="header-actions">
+   <button class="btn cart-button" onclick="openCart()">السلة <span class="cart-count" id="cartCount">0</span></button>
+   <button class="btn btn-gold" onclick="openLogin('customer')">دخول العميل</button>
+  </div>
+ </div>
+</header>
 
-    <section class="content" id="viewRoot" aria-live="polite">
-      <div class="welcome-row">
-        <div><p class="eyebrow">MOHAMMED AUTO PARTS</p><h2>قطعك الأصلية، تبدأ من هنا.</h2><p class="muted">متجر واحد ومستودع واحد لخدمة الأفراد والورش ومحلات قطع الغيار داخل السعودية.</p></div>
-        <div class="welcome-mark">AUTO<br><b>PARTS</b></div>
-      </div>
-      <div class="search-panel">
-        <label for="productSearch">ابحث عن قطعة أو رقم OEM أو SKU</label>
-        <div class="search-line"><input id="productSearch" type="search" placeholder="مثال: فلتر زيت، 90915-YZZE1"><button class="button button-gold" id="searchButton">بحث</button></div>
-        <div class="vehicle-fields">
-          <select id="vehicleMake"><option value="">الشركة المصنعة</option><option>Toyota</option><option>Hyundai</option><option>Kia</option><option>Nissan</option><option>Ford</option><option>Chevrolet</option></select>
-          <input id="vehicleModel" placeholder="الموديل">
-          <input id="vehicleYear" inputmode="numeric" placeholder="سنة الصنع">
-          <input id="vehicleTrim" placeholder="الفئة / المحرك">
-        </div>
-        <p class="hint">اختيار السيارة يساعد في البحث فقط؛ لا يُثبت التوافق إلا من سجل توافق موثوق ومراجع.</p>
-      </div>
-      <div class="section-heading"><div><p class="eyebrow">DISCOVER</p><h2>تسوق حسب التصنيف</h2></div></div>
-      <div class="category-grid" id="categoryGrid">
-        <button class="category-card" data-category="المحرك"><b>⚙</b><span>المحرك</span><small>فلاتر · بواجي · طرمبات</small></button>
-        <button class="category-card" data-category="الفرامل"><b>◉</b><span>الفرامل</span><small>فحمات · هوبات</small></button>
-        <button class="category-card" data-category="الكهرباء"><b>ϟ</b><span>الكهرباء</span><small>بطاريات · حساسات</small></button>
-        <button class="category-card" data-category="التبريد"><b>❄</b><span>التبريد</span><small>رديتر · مراوح</small></button>
-        <button class="category-card" data-category="التعليق"><b>⌁</b><span>التعليق</span><small>مساعدات · أذرعة</small></button>
-        <button class="category-card" data-category="الهيكل"><b>◇</b><span>الهيكل</span><small>صدامات · مرايا</small></button>
-        <button class="category-card" data-category="الزيوت والفلاتر"><b>▤</b><span>الزيوت والفلاتر</span><small>زيوت · فلاتر هواء</small></button>
-        <button class="category-card" data-category="الإكسسوارات"><b>✦</b><span>الإكسسوارات</span><small>إضافات وتجهيزات</small></button>
-      </div>
-      <div class="section-heading"><div><p class="eyebrow">AVAILABLE STOCK</p><h2>المنتجات المتاحة</h2></div><span class="muted" id="productCount">بانتظار ربط قاعدة البيانات</span></div>
-      <div class="product-grid" id="productGrid"><div class="empty-state">ستظهر المنتجات المنشورة والمتوفرة هنا بعد ربط Firebase وإضافة بيانات المنتجات.</div></div>
-      <div class="notice"><strong>سياسة المخزون</strong><span>المتاح للبيع = الكمية الفعلية − الكمية المحجوزة. لا يعرض المتجر أي كمية متاحة سالبة، ويجب تنفيذ الحجز والخصم النهائي عبر خدمة خلفية آمنة.</span></div>
-    </section>
-    <footer>© 2026 MOHAMMED AUTO PARTS — جميع الحقوق محفوظة</footer>
-  </main>
+<main id="homePage">
+ <div class="container">
+
+  <section class="hero">
+   <div class="hero-box">
+    <div>
+     <div class="eyebrow">MOHAMMED AUTO PARTS</div>
+     <h1>كل قطع سيارتك في مكان واحد</h1>
+     <p>اكتشف قطع الغيار، ابحث برقم القطعة، وتعرّف على النصائح التي تساعدك في المحافظة على سيارتك.</p>
+     <button class="btn btn-gold" onclick="document.getElementById('store').scrollIntoView({behavior:'smooth'})">تسوق الآن</button>
+    </div>
+    <div class="hero-art">⚙</div>
+   </div>
+  </section>
+
+  <section class="section">
+   <div class="stats">
+    <div class="stat"><strong id="partsCounter">0</strong><span>قطع غيار معروضة</span></div>
+    <div class="stat"><strong id="categoriesCounter">8</strong><span>أقسام للقطع</span></div>
+    <div class="stat"><strong>24/7</strong><span>تصفح المتجر</span></div>
+   </div>
+  </section>
+
+  <section class="section" id="store">
+   <div class="section-head">
+    <div><div class="eyebrow">OUR STORE</div><h2>متجر قطع الغيار</h2><p>ابحث عن القطعة التي تحتاجها</p></div>
+   </div>
+   <div class="search-box">
+    <input id="searchInput" type="search" placeholder="اسم القطعة أو رقم OEM أو SKU">
+    <button class="btn btn-gold" onclick="renderProducts()">بحث</button>
+   </div>
+   <div class="products" id="productsGrid"></div>
+  </section>
+
+  <section class="section">
+   <div class="section-head">
+    <div><div class="eyebrow">CAR TIPS</div><h2>نصائح تهمك</h2><p>معلومات تساعدك على العناية بسيارتك</p></div>
+   </div>
+   <div class="tips">
+    <article class="tip"><div class="tip-icon">◉</div><h3>افحص زيت المحرك</h3><p>تحقق من مستوى الزيت بانتظام، والتزم بنوع الزيت وفترة التغيير المناسبة لسيارتك.</p></article>
+    <article class="tip"><div class="tip-icon">❄</div><h3>راقب نظام التبريد</h3><p>راقب مؤشر الحرارة وافحص سائل التبريد عند برودة المحرك، ولا تفتح غطاء الرديتر وهو ساخن.</p></article>
+    <article class="tip"><div class="tip-icon">◈</div><h3>اهتم بالإطارات</h3><p>افحص ضغط الإطارات وحالتها بشكل دوري، واستخدم ضغط الهواء الموصى به من الشركة المصنعة.</p></article>
+   </div>
+  </section>
+
+ </div>
+</main>
+
+<section class="portal-screen" id="portalScreen">
+ <div class="container">
+  <div class="eyebrow" id="portalEyebrow">MY ACCOUNT</div>
+  <h1 id="portalTitle">بوابة العميل</h1>
+  <div class="portal-card">
+   <h3 id="portalWelcome">مرحباً بك</h3>
+   <p id="portalDescription">هذه بوابتك الخاصة.</p>
+   <div id="portalContent"></div>
+   <button class="btn" onclick="showHome()">العودة إلى الصفحة الرئيسية</button>
+  </div>
+ </div>
+</section>
+
+<footer class="site-footer">
+ <div class="brand" style="justify-content:center">
+  <span class="brand-logo">M</span>
+  <span><strong>MOHAMMED AUTO PARTS</strong><small>قطع غيار السيارات</small></span>
+ </div>
+ <div class="footer-links">
+  <button onclick="openLogin('employee')">الموظفين</button>
+  <button onclick="openLogin('admin')">الإدارة</button>
+ </div>
+ <small>© جميع الحقوق محفوظة لـ MOHAMMED AUTO PARTS – 2026</small>
+</footer>
+
+<div class="modal" id="loginModal">
+ <div class="modal-card">
+  <div class="modal-head"><h2 id="loginTitle">تسجيل الدخول</h2><button class="close" onclick="closeModal('loginModal')">×</button></div>
+  <p class="notice" id="loginDescription">أدخل بيانات الدخول للمتابعة.</p>
+  <label>رقم الجوال</label>
+  <input id="loginPhone" type="tel" placeholder="05xxxxxxxx" autocomplete="tel">
+  <label>رمز التحقق</label>
+  <input id="loginCode" type="text" inputmode="numeric" placeholder="رمز التحقق">
+  <button class="btn btn-gold" onclick="submitLogin()">متابعة</button>
+  <p class="notice">تسجيل الدخول الفعلي يتطلب ربط Firebase Authentication والتحقق من صلاحية الحساب.</p>
+ </div>
 </div>
 
-<dialog id="authDialog" class="dialog">
-  <form method="dialog" class="dialog-card">
-    <button class="dialog-close" aria-label="إغلاق">×</button>
-    <p class="eyebrow">SECURE ACCESS</p><h2>تسجيل الدخول</h2>
-    <p class="muted">واجهة الدخول جاهزة للربط بمزوّد Firebase Authentication المعتمد.</p>
-    <label>رقم الجوال</label><input type="tel" placeholder="+9665XXXXXXXX" autocomplete="tel">
-    <p class="hint">يلزم تفعيل مزود تسجيل الدخول وإعداد reCAPTCHA من Firebase قبل إرسال رمز تحقق فعلي.</p>
-    <button class="button button-gold" type="button" disabled>إرسال رمز التحقق — يتطلب إعداد Firebase</button>
-  </form>
-</dialog>
-<div class="toast" id="toast" role="status"></div>
+<div class="modal" id="cartModal">
+ <div class="modal-card">
+  <div class="modal-head"><h2>سلة المشتريات</h2><button class="close" onclick="closeModal('cartModal')">×</button></div>
+  <div id="cartItems"></div>
+  <div class="total"><span>الإجمالي</span><span id="cartTotal">0.00 ر.س</span></div>
+  <button class="btn btn-gold" onclick="checkout()">إتمام الطلب</button>
+  <p class="notice">ستبقى القطع في سلتك عند الانتقال لتسجيل الدخول على نفس الجهاز والمتصفح.</p>
+ </div>
+</div>
 
-<script type="module">
-const titles={home:"الرئيسية",catalog:"المنتجات",inventory:"المخزون",orders:"الطلبات",customers:"العملاء والمنشآت",staff:"الموظفون والصلاحيات",shipping:"الشحن والتتبع",finance:"المالية والتقارير",returns:"الاسترجاع والاستبدال",settings:"الإعدادات"};
-const root=document.getElementById("viewRoot");
-const toast=document.getElementById("toast");
-let selectedCategory="";
-function notify(message){toast.textContent=message;toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),2600)}
-function showView(view){
- document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
- document.getElementById("pageTitle").textContent=titles[view]||"الرئيسية";
- if(view==="home"){location.hash="";return}
- const descriptions={
- catalog:"إدارة المنتجات والتصنيفات والأسعار والصور وأرقام OEM وSKU وتوافق المركبات.",
- inventory:"رصيد فعلي ومحجوز ومتاح، استلام وجرد وحركات مخزون وتنبيهات انخفاض الكمية.",
- orders:"متابعة الطلبات والدفع والتجهيز والإلغاء وسجل العمليات والفواتير.",
- customers:"ملفات العملاء الأفراد وحسابات الورش والمحلات وطلبات التسجيل التجاري.",
- staff:"حسابات الموظفين وتوزيع الصلاحيات حسب المنتجات والمستودع والطلبات وخدمة العملاء.",
- shipping:"إعداد شركات الشحن والبوالص وأرقام التتبع وتحديثات التسليم.",
- finance:"المبيعات والتكاليف والرسوم والمرتجعات وصافي الربح التقديري.",
- returns:"طلبات الاسترجاع والاستبدال والأسباب والصور والفحص والاسترداد.",
- settings:"بيانات المتجر والضريبة والفواتير وسياسات الشحن والدفع واللغات والإشعارات."
- };
- root.innerHTML=`<div class="module-header"><p class="eyebrow">MANAGEMENT MODULE</p><h2>${titles[view]}</h2><p class="muted">${descriptions[view]}</p></div><div class="module-placeholder"><span class="module-icon">✦</span><h3>وحدة ${titles[view]}</h3><p>هذه شاشة تأسيسية. تفعيل العمليات الحقيقية يتطلب ربط Firebase وخدمات Cloud Functions والتحقق من الصلاحيات.</p><span class="status-pill">بانتظار إعداد الخدمة</span></div><div class="notice"><strong>تنبيه أمني</strong><span>لا تنفذ عمليات مالية أو تغييرات مخزون مباشرة من المتصفح. يجب تمريرها عبر وظائف خلفية تتحقق من المستخدم والصلاحية وتنفذ معاملات ذرية.</span></div>`;
+<script>
+const products=[
+ {id:1,name:"فلتر زيت المحرك",number:"OEM-001",category:"المحرك",price:35,icon:"⚙",description:"فلتر زيت للمحرك — مثال تجريبي"},
+ {id:2,name:"فحمات فرامل أمامية",number:"OEM-002",category:"الفرامل",price:120,icon:"◉",description:"فحمات فرامل — مثال تجريبي"},
+ {id:3,name:"فلتر هواء",number:"OEM-003",category:"الزيوت والفلاتر",price:55,icon:"▤",description:"فلتر هواء — مثال تجريبي"},
+ {id:4,name:"بطارية سيارة",number:"OEM-004",category:"الكهرباء",price:280,icon:"ϟ",description:"بطارية سيارة — مثال تجريبي"},
+ {id:5,name:"مساعد أمامي",number:"OEM-005",category:"التعليق",price:210,icon:"⌁",description:"مساعد تعليق — مثال تجريبي"},
+ {id:6,name:"حساس حرارة",number:"OEM-006",category:"الكهرباء",price:75,icon:"❖",description:"حساس حرارة — مثال تجريبي"},
+ {id:7,name:"طرمبة ماء",number:"OEM-007",category:"التبريد",price:160,icon:"❄",description:"طرمبة ماء — مثال تجريبي"},
+ {id:8,name:"مرآة جانبية",number:"OEM-008",category:"الهيكل",price:190,icon:"◇",description:"مرآة جانبية — مثال تجريبي"}
+];
+
+let cart=JSON.parse(localStorage.getItem("map_cart")||"[]");
+let loginRole="customer";
+
+function saveCart(){
+ localStorage.setItem("map_cart",JSON.stringify(cart));
+ updateCartCount();
 }
-document.getElementById("mainNav").addEventListener("click",e=>{const b=e.target.closest("[data-view]");if(b)showView(b.dataset.view)});
-document.querySelectorAll(".category-card").forEach(b=>b.addEventListener("click",()=>{selectedCategory=b.dataset.category;document.getElementById("productSearch").value=selectedCategory;notify("تم تحديد تصنيف "+selectedCategory+" — يلزم ربط المنتجات لعرض النتائج.")}));
-document.getElementById("searchButton").addEventListener("click",()=>notify("البحث سيعرض المنتجات المنشورة بعد ربط Firestore."));
-document.getElementById("productSearch").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("searchButton").click()});
-document.getElementById("signInButton").addEventListener("click",()=>document.getElementById("authDialog").showModal());
-document.querySelector(".dialog-close").addEventListener("click",()=>document.getElementById("authDialog").close());
-document.getElementById("menuToggle").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("open"));
-document.getElementById("languageToggle").addEventListener("click",()=>notify("سيتم تفعيل الترجمة الكاملة عند ربط ملفات اللغة."));
-// Firebase integration intentionally remains disabled until the real project configuration,
-// authentication provider, owner identity and backend functions are supplied and verified.
+function updateCartCount(){
+ document.getElementById("cartCount").textContent=cart.reduce((sum,item)=>sum+item.qty,0);
+}
+function renderProducts(){
+ const query=document.getElementById("searchInput").value.trim().toLowerCase();
+ const filtered=products.filter(p=>(p.name+" "+p.number+" "+p.category).toLowerCase().includes(query));
+ const grid=document.getElementById("productsGrid");
+ grid.innerHTML="";
+ if(!filtered.length){
+  grid.innerHTML='<div class="empty">لا توجد قطع مطابقة للبحث.</div>';
+  return;
+ }
+ filtered.forEach(p=>{
+  const card=document.createElement("article");
+  card.className="product";
+  card.innerHTML=`
+   <div class="product-image">${p.icon}</div>
+   <div class="product-info">
+    <span class="tag">${p.category}</span>
+    <h3>${p.name}</h3>
+    <p>${p.description}<br>رقم القطعة: ${p.number}</p>
+    <div class="price">${p.price.toFixed(2)} ر.س</div>
+    <button class="btn btn-gold" onclick="addToCart(${p.id})">أضف إلى السلة</button>
+   </div>`;
+  grid.appendChild(card);
+ });
+}
+function addToCart(id){
+ const product=products.find(p=>p.id===id);
+ const existing=cart.find(i=>i.id===id);
+ if(existing)existing.qty++;
+ else cart.push({id:product.id,name:product.name,price:product.price,qty:1});
+ saveCart();
+ alert("تمت إضافة القطعة إلى سلتك.");
+}
+function openCart(){
+ renderCart();
+ document.getElementById("cartModal").classList.add("open");
+}
+function renderCart(){
+ const area=document.getElementById("cartItems");
+ area.innerHTML="";
+ if(!cart.length)area.innerHTML='<div class="empty">سلتك فارغة حالياً.</div>';
+ cart.forEach(item=>{
+  const row=document.createElement("div");
+  row.className="cart-row";
+  row.innerHTML=`<span>${item.name}<br><small>${item.price} ر.س × ${item.qty}</small></span><span><b>${(item.price*item.qty).toFixed(2)} ر.س</b><br><button onclick="removeItem(${item.id})">حذف</button></span>`;
+  area.appendChild(row);
+ });
+ const total=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
+ document.getElementById("cartTotal").textContent=total.toFixed(2)+" ر.س";
+}
+function removeItem(id){
+ cart=cart.filter(item=>item.id!==id);
+ saveCart();
+ renderCart();
+}
+function checkout(){
+ if(!cart.length){alert("السلة فارغة.");return}
+ closeModal("cartModal");
+ openLogin("customer");
+}
+function openLogin(role){
+ loginRole=role;
+ const titles={customer:"دخول العميل",employee:"دخول الموظفين",admin:"دخول الإدارة"};
+ const descriptions={
+  customer:"سجّل الدخول لمتابعة طلبك وإتمام الشراء.",
+  employee:"هذه المنطقة مخصصة للموظفين المعتمدين.",
+  admin:"هذه المنطقة مخصصة لمالك التطبيق."
+ };
+ document.getElementById("loginTitle").textContent=titles[role];
+ document.getElementById("loginDescription").textContent=descriptions[role];
+ document.getElementById("loginPhone").value="";
+ document.getElementById("loginCode").value="";
+ document.getElementById("loginModal").classList.add("open");
+}
+function submitLogin(){
+ const phone=document.getElementById("loginPhone").value.trim();
+ const code=document.getElementById("loginCode").value.trim();
+ if(!phone){alert("أدخل رقم الجوال.");return}
+ if(!code){alert("أدخل رمز التحقق.");return}
+ alert("واجهة تسجيل الدخول جاهزة للتصميم، لكن التحقق الحقيقي غير مفعّل بعد. يجب ربط Firebase Authentication قبل السماح بالدخول.");
+}
+function showPortal(role){
+ const data={
+  customer:{title:"بوابة العميل",desc:"طلباتك وسلتك وعناوينك وفواتيرك."},
+  employee:{title:"بوابة الموظف",desc:"إدارة المنتجات والمخزون وتجهيز الطلبات حسب صلاحياتك."},
+  admin:{title:"بوابة المالك",desc:"إدارة المتجر والموظفين والصلاحيات والمالية والتقارير."}
+ }[role];
+ document.getElementById("homePage").style.display="none";
+ document.getElementById("portalScreen").classList.add("active");
+ document.getElementById("portalTitle").textContent=data.title;
+ document.getElementById("portalDescription").textContent=data.desc;
+ window.scrollTo(0,0);
+}
+function showHome(){
+ document.getElementById("homePage").style.display="block";
+ document.getElementById("portalScreen").classList.remove("active");
+ window.scrollTo(0,0);
+}
+function closeModal(id){document.getElementById(id).classList.remove("open")}
+document.querySelectorAll(".modal").forEach(modal=>{
+ modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("open")});
+});
+document.getElementById("searchInput").addEventListener("keydown",e=>{if(e.key==="Enter")renderProducts()});
+document.getElementById("partsCounter").textContent=products.length;
+renderProducts();
+updateCartCount();
 </script>
 </body>
 </html>
