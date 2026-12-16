@@ -9,88 +9,96 @@
 <link rel="stylesheet" href="./styles.css">
 <style>
 :root{
- --ivory:#F8F6F0;
- --white:#FFFEFB;
- --gold:#D8BD83;
- --gold-dark:#A88B52;
- --soft:#EEEAE0;
- --text:#514A3E;
- --muted:#8F8779;
- --line:#E8E1D3;
+--bg:#F8F6F0;--white:#FFFEFB;--gold:#D8BD83;
+--gold-dark:#A88B52;--soft:#EEEAE0;--text:#514A3E;
+--muted:#8F8779;--line:#E8E1D3;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--ivory);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
 button,input,select{font:inherit}
 button{cursor:pointer}
-a{color:inherit}
 .site-header{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
-.header-inner{max-width:1200px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none}
-.brand-logo{width:45px;height:45px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold-dark);font-size:23px;font-weight:bold}
-.brand strong{display:block;letter-spacing:1px;font-size:16px}
-.brand small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
-.header-actions{display:flex;align-items:center;gap:10px}
-.btn{border:1px solid var(--line);background:var(--white);color:var(--text);padding:10px 16px;border-radius:9px}
-.btn-gold{background:var(--gold);border-color:var(--gold);color:#fff}
-.cart-button{position:relative}
-.cart-count{background:var(--gold-dark);color:white;border-radius:20px;padding:2px 7px;font-size:11px;margin-right:5px}
+.header-inner{max-width:1200px;width:92%;margin:auto;padding:14px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand-logo{width:44px;height:44px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold-dark);font-size:22px;font-weight:bold}
+.brand strong{display:block;letter-spacing:1px;font-size:15px}
+.brand small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.header-actions{display:flex;align-items:center;gap:9px}
+.btn{border:1px solid var(--line);background:var(--white);color:var(--text);padding:10px 15px;border-radius:9px}
+.btn-gold{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:bold}
+.btn-gold:hover{background:var(--gold-dark)}
+.cart-count{background:var(--gold-dark);color:white;border-radius:20px;padding:2px 7px;font-size:11px;margin-right:4px}
 .container{width:min(1200px,92%);margin:auto}
-.hero{padding:48px 0 28px}
-.hero-box{background:linear-gradient(120deg,#FFFEFB,#F0E9DA);border:1px solid var(--line);border-radius:20px;padding:38px;display:grid;grid-template-columns:1.4fr .6fr;align-items:center;gap:20px;overflow:hidden}
-.eyebrow{color:var(--gold-dark);letter-spacing:2px;font-size:11px;font-weight:bold}
-.hero h1{font-size:clamp(27px,5vw,43px);line-height:1.5;margin:12px 0}
-.hero p{color:var(--muted);line-height:2;max-width:600px}
-.hero-art{height:190px;border:1px solid #E4D5B5;border-radius:18px;display:grid;place-items:center;color:var(--gold-dark);font-size:65px;background:rgba(255,255,255,.45)}
-.section{padding:28px 0}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px}
-.section-head h2{margin:7px 0;font-size:23px}
-.section-head p{margin:0;color:var(--muted);font-size:13px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.stat{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:19px}
-.stat strong{display:block;font-size:27px;color:var(--gold-dark);margin-bottom:7px}
-.stat span{font-size:13px;color:var(--muted)}
-.search-box{display:flex;gap:9px;margin:18px 0}
-.search-box input{flex:1;min-width:0;padding:13px;border:1px solid var(--line);border-radius:10px;background:var(--white);outline-color:var(--gold)}
-.products{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-.product{background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.product-image{height:145px;background:var(--soft);display:grid;place-items:center;font-size:48px;color:var(--gold-dark)}
-.product-info{padding:14px;display:flex;flex-direction:column;gap:9px;flex:1}
-.product-info h3{font-size:15px;margin:0}
-.product-info p{font-size:12px;color:var(--muted);margin:0;line-height:1.8}
-.price{color:var(--gold-dark);font-weight:bold;font-size:17px}
+.hero{padding:38px 0 20px}
+.hero-box{background:linear-gradient(120deg,#FFFEFB,#F0E9DA);border:1px solid var(--line);border-radius:18px;padding:30px;display:grid;grid-template-columns:1.4fr .6fr;align-items:center;gap:20px}
+.hero-label{display:inline-block;background:#FFFEFB;border:1px solid var(--gold);border-radius:7px;padding:7px 14px;font-size:16px;font-weight:bold;color:var(--gold-dark)}
+.hero p{font-size:14px;line-height:2;color:var(--muted);margin:15px 0}
+.hero-art{height:150px;border:1px solid #E4D5B5;border-radius:16px;display:grid;place-items:center;color:var(--gold-dark);font-size:65px;background:rgba(255,255,255,.5)}
+.section{padding:25px 0}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
+.section-head h2{font-size:22px;margin:5px 0}
+.eyebrow{font-size:10px;letter-spacing:2px;color:var(--gold-dark);font-weight:bold}
+.section-head p{font-size:13px;color:var(--muted);margin:0}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.tab{border:1px solid var(--line);background:var(--white);color:var(--text);padding:11px 19px;border-radius:9px}
+.tab.active{background:var(--gold);border-color:var(--gold);color:white}
+.panel{display:none}
+.panel.active{display:block}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.product{background:var(--white);border:1px solid var(--line);border-radius:13px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 5px 18px rgba(168,139,82,.06)}
+.product-image{height:140px;background:var(--soft);display:grid;place-items:center;font-size:48px;color:var(--gold-dark)}
+.product-info{padding:13px;display:flex;flex-direction:column;gap:8px;flex:1}
+.product-info h3{font-size:14px;margin:0}
+.product-info p{font-size:12px;line-height:1.8;color:var(--muted);margin:0}
+.price{color:var(--gold-dark);font-weight:bold;font-size:16px}
+.tag{font-size:10px;color:var(--gold-dark);background:#F5F0E5;border-radius:20px;padding:5px 9px;width:max-content}
 .product-info .btn{margin-top:auto}
-.tag{font-size:11px;color:var(--gold-dark);background:#F5F0E5;border-radius:20px;padding:5px 9px;width:max-content}
-.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.tip{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:20px}
-.tip-icon{font-size:26px;color:var(--gold-dark)}
-.tip h3{font-size:15px}
-.tip p{font-size:13px;color:var(--muted);line-height:2}
 .empty{background:var(--white);border:1px dashed var(--gold);border-radius:12px;padding:25px;text-align:center;color:var(--muted);grid-column:1/-1}
+.car-filter{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:20px;margin-bottom:18px}
+.car-filter h3{font-size:16px;margin:0 0 15px}
+.filter-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.filter-field label{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}
+.filter-field select{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--white);color:var(--text);outline-color:var(--gold)}
+.filter-field select:disabled{background:#F3F0E9;color:#aaa}
+.filter-result{margin:15px 0;color:var(--gold-dark);font-size:13px}
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tip{background:var(--white);border:1px solid var(--line);border-radius:13px;padding:19px}
+.tip h3{font-size:15px}
+.tip p{font-size:13px;line-height:2;color:var(--muted)}
+.tip-icon{font-size:25px;color:var(--gold-dark)}
+.search-box{display:flex;gap:9px;margin:15px 0}
+.search-box input{flex:1;min-width:0;padding:12px;border:1px solid var(--line);border-radius:9px;background:white}
 .site-footer{margin-top:35px;background:var(--white);border-top:1px solid var(--line);padding:28px 15px;text-align:center}
-.footer-links{display:flex;justify-content:center;gap:24px;margin:12px 0 18px}
+.footer-links{display:flex;justify-content:center;gap:24px;margin:15px 0}
 .footer-links button{border:0;background:none;color:var(--gold-dark);text-decoration:underline;text-underline-offset:5px;font-size:13px}
 .site-footer small{color:var(--muted)}
-.modal{display:none;position:fixed;inset:0;background:#514A3E66;z-index:50;align-items:center;justify-content:center;padding:15px}
+.modal{display:none;position:fixed;inset:0;background:rgba(81,74,62,.4);z-index:50;align-items:center;justify-content:center;padding:15px}
 .modal.open{display:flex}
-.modal-card{width:min(440px,100%);background:var(--white);border:1px solid var(--line);border-radius:17px;padding:24px;max-height:90vh;overflow:auto}
+.modal-card{width:min(440px,100%);background:var(--white);border:1px solid var(--line);border-radius:16px;padding:23px;max-height:90vh;overflow:auto}
 .modal-head{display:flex;justify-content:space-between;align-items:center}
-.modal-head h2{font-size:20px}
 .close{border:0;background:none;font-size:25px;color:var(--muted)}
 .modal-card label{display:block;font-size:13px;margin:15px 0 7px}
-.modal-card input{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.modal-card input{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px}
 .modal-card .btn{width:100%;margin-top:15px}
 .cart-row{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}
-.cart-row button{border:0;background:none;color:#A88B52}
+.cart-row button{border:0;background:none;color:var(--gold-dark)}
 .total{display:flex;justify-content:space-between;font-weight:bold;padding:16px 0}
-.notice{font-size:12px;color:var(--muted);line-height:1.8;margin-top:12px}
+.notice{font-size:12px;color:var(--muted);line-height:1.8}
 .portal-screen{display:none;padding:40px 0;min-height:55vh}
 .portal-screen.active{display:block}
 .portal-card{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:25px;margin:15px 0}
-@media(max-width:850px){.products{grid-template-columns:repeat(2,1fr)}.hero-box{grid-template-columns:1fr}.hero-art{height:110px}.tips{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.header-inner{padding:12px}.brand strong{font-size:13px}.brand small{font-size:9px}.header-actions .btn{padding:9px;font-size:12px}.hero-box{padding:23px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.stat span{font-size:11px}.products{gap:9px}.product-image{height:110px}.product-info{padding:10px}.product-info h3{font-size:13px}.tips{grid-template-columns:1fr}.section-head h2{font-size:19px}.footer-links{gap:18px}}
+@media(max-width:850px){.products{grid-template-columns:repeat(2,1fr)}.hero-box{grid-template-columns:1fr}.hero-art{height:100px}.filter-grid{grid-template-columns:repeat(2,1fr)}.tips{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){
+.header-inner{padding:11px 0}.brand strong{font-size:12px}.brand small{font-size:9px}
+.header-actions .btn{padding:8px;font-size:11px}.hero{padding-top:22px}
+.hero-box{padding:20px}.hero-label{font-size:14px}.hero p{font-size:12px}
+.products{gap:9px}.product-image{height:105px}.product-info{padding:9px}
+.product-info h3{font-size:12px}.product-info p{font-size:11px}
+.section-head h2{font-size:19px}.filter-grid{gap:8px}.filter-field select{font-size:12px;padding:10px}
+.tips{grid-template-columns:1fr}.footer-links{gap:18px}
+}
 </style>
 </head>
-
 <body>
 
 <header class="site-header">
@@ -100,58 +108,79 @@ a{color:inherit}
    <span><strong>MOHAMMED</strong><small>AUTO PARTS · قطع غيار السيارات</small></span>
   </a>
   <div class="header-actions">
-   <button class="btn cart-button" onclick="openCart()">السلة <span class="cart-count" id="cartCount">0</span></button>
+   <button class="btn" onclick="openCart()">السلة <span class="cart-count" id="cartCount">0</span></button>
    <button class="btn btn-gold" onclick="openLogin('customer')">دخول العميل</button>
   </div>
  </div>
 </header>
 
 <main id="homePage">
- <div class="container">
+<div class="container">
 
-  <section class="hero">
-   <div class="hero-box">
-    <div>
-     <div class="eyebrow">MOHAMMED AUTO PARTS</div>
-     <h1>كل قطع سيارتك في مكان واحد</h1>
-     <p>اكتشف قطع الغيار، ابحث برقم القطعة، وتعرّف على النصائح التي تساعدك في المحافظة على سيارتك.</p>
-     <button class="btn btn-gold" onclick="document.getElementById('store').scrollIntoView({behavior:'smooth'})">تسوق الآن</button>
-    </div>
-    <div class="hero-art">⚙</div>
-   </div>
-  </section>
-
-  <section class="section">
-   <div class="stats">
-    <div class="stat"><strong id="partsCounter">0</strong><span>قطع غيار معروضة</span></div>
-    <div class="stat"><strong id="categoriesCounter">8</strong><span>أقسام للقطع</span></div>
-    <div class="stat"><strong>24/7</strong><span>تصفح المتجر</span></div>
-   </div>
-  </section>
-
-  <section class="section" id="store">
-   <div class="section-head">
-    <div><div class="eyebrow">OUR STORE</div><h2>متجر قطع الغيار</h2><p>ابحث عن القطعة التي تحتاجها</p></div>
-   </div>
-   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="اسم القطعة أو رقم OEM أو SKU">
-    <button class="btn btn-gold" onclick="renderProducts()">بحث</button>
-   </div>
-   <div class="products" id="productsGrid"></div>
-  </section>
-
-  <section class="section">
-   <div class="section-head">
-    <div><div class="eyebrow">CAR TIPS</div><h2>نصائح تهمك</h2><p>معلومات تساعدك على العناية بسيارتك</p></div>
-   </div>
-   <div class="tips">
-    <article class="tip"><div class="tip-icon">◉</div><h3>افحص زيت المحرك</h3><p>تحقق من مستوى الزيت بانتظام، والتزم بنوع الزيت وفترة التغيير المناسبة لسيارتك.</p></article>
-    <article class="tip"><div class="tip-icon">❄</div><h3>راقب نظام التبريد</h3><p>راقب مؤشر الحرارة وافحص سائل التبريد عند برودة المحرك، ولا تفتح غطاء الرديتر وهو ساخن.</p></article>
-    <article class="tip"><div class="tip-icon">◈</div><h3>اهتم بالإطارات</h3><p>افحص ضغط الإطارات وحالتها بشكل دوري، واستخدم ضغط الهواء الموصى به من الشركة المصنعة.</p></article>
-   </div>
-  </section>
-
+<section class="hero">
+ <div class="hero-box">
+  <div>
+   <div class="hero-label">كل قطع سيارتك في مكان واحد</div>
+   <p>اكتشف قطع الغيار، ابحث برقم القطعة، وتعرّف على النصائح التي تساعدك في المحافظة على سيارتك.</p>
+   <button class="btn btn-gold" onclick="document.getElementById('store').scrollIntoView({behavior:'smooth'})">تسوق الآن</button>
+  </div>
+  <div class="hero-art">⚙</div>
  </div>
+</section>
+
+<section class="section" id="store">
+ <div class="tabs">
+  <button class="tab active" onclick="switchTab('offers',this)">عروضنا</button>
+  <button class="tab" onclick="switchTab('best',this)">الأكثر مبيعاً</button>
+  <button class="tab" onclick="switchTab('cars',this)">تسوق حسب سيارتك</button>
+ </div>
+
+ <div class="panel active" id="offers">
+  <div class="section-head"><div><div class="eyebrow">SPECIAL OFFERS</div><h2>عروضنا</h2><p>اكتشف أحدث العروض والتخفيضات</p></div></div>
+  <div class="products" id="offersGrid"></div>
+ </div>
+
+ <div class="panel" id="best">
+  <div class="section-head"><div><div class="eyebrow">BEST SELLERS</div><h2>الأكثر مبيعاً</h2><p>القطع الأكثر طلباً ومبيعاً</p></div></div>
+  <div class="products" id="bestGrid"></div>
+ </div>
+
+ <div class="panel" id="cars">
+  <div class="section-head"><div><div class="eyebrow">SHOP BY VEHICLE</div><h2>تسوق حسب سيارتك</h2><p>اختر سيارتك للوصول إلى القطع المناسبة لها</p></div></div>
+
+  <div class="car-filter">
+   <h3>حدد سيارتك</h3>
+   <div class="filter-grid">
+    <div class="filter-field"><label>شركة السيارة</label><select id="makeSelect" onchange="selectMake()"><option value="">اختر الشركة</option></select></div>
+    <div class="filter-field"><label>السيارة</label><select id="modelSelect" disabled onchange="selectModel()"><option value="">اختر السيارة</option></select></div>
+    <div class="filter-field"><label>الموديل / سنة الصنع</label><select id="yearSelect" disabled onchange="selectYear()"><option value="">اختر الموديل</option></select></div>
+    <div class="filter-field"><label>نوع القطعة</label><select id="partSelect" disabled onchange="renderCarParts()"><option value="">كل القطع</option></select></div>
+   </div>
+   <div class="filter-result" id="filterResult">اختر شركة سيارتك لعرض القطع المتوافقة معها.</div>
+  </div>
+  <div class="products" id="carProducts"><div class="empty">اختر شركة السيارة للبدء.</div></div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="section-head"><div><div class="eyebrow">FIND YOUR PART</div><h2>ابحث عن قطعة غيار</h2><p>اكتب اسم القطعة أو رقمها</p></div></div>
+ <div class="search-box">
+  <input id="searchInput" type="search" placeholder="اسم القطعة أو رقم OEM أو SKU">
+  <button class="btn btn-gold" onclick="searchProducts()">بحث</button>
+ </div>
+ <div class="products" id="searchResults"></div>
+</section>
+
+<section class="section">
+ <div class="section-head"><div><div class="eyebrow">CAR TIPS</div><h2>نصائح تهمك</h2><p>معلومات تساعدك على العناية بسيارتك</p></div></div>
+ <div class="tips">
+  <article class="tip"><div class="tip-icon">◉</div><h3>افحص زيت المحرك</h3><p>تحقق من مستوى الزيت بانتظام والتزم بنوع الزيت وفترة التغيير المناسبة لسيارتك.</p></article>
+  <article class="tip"><div class="tip-icon">❄</div><h3>راقب نظام التبريد</h3><p>راقب مؤشر الحرارة وافحص سائل التبريد عندما يكون المحرك بارداً.</p></article>
+  <article class="tip"><div class="tip-icon">◈</div><h3>اهتم بالإطارات</h3><p>افحص ضغط الإطارات وحالتها بشكل دوري، واستخدم الضغط الموصى به من الشركة.</p></article>
+ </div>
+</section>
+
+</div>
 </main>
 
 <section class="portal-screen" id="portalScreen">
@@ -160,9 +189,9 @@ a{color:inherit}
   <h1 id="portalTitle">بوابة العميل</h1>
   <div class="portal-card">
    <h3 id="portalWelcome">مرحباً بك</h3>
-   <p id="portalDescription">هذه بوابتك الخاصة.</p>
+   <p id="portalDescription"></p>
    <div id="portalContent"></div>
-   <button class="btn" onclick="showHome()">العودة إلى الصفحة الرئيسية</button>
+   <button class="btn" onclick="showHome()">العودة إلى الرئيسية</button>
   </div>
  </div>
 </section>
@@ -182,11 +211,9 @@ a{color:inherit}
 <div class="modal" id="loginModal">
  <div class="modal-card">
   <div class="modal-head"><h2 id="loginTitle">تسجيل الدخول</h2><button class="close" onclick="closeModal('loginModal')">×</button></div>
-  <p class="notice" id="loginDescription">أدخل بيانات الدخول للمتابعة.</p>
-  <label>رقم الجوال</label>
-  <input id="loginPhone" type="tel" placeholder="05xxxxxxxx" autocomplete="tel">
-  <label>رمز التحقق</label>
-  <input id="loginCode" type="text" inputmode="numeric" placeholder="رمز التحقق">
+  <p class="notice" id="loginDescription"></p>
+  <label>رقم الجوال</label><input id="loginPhone" type="tel" placeholder="05xxxxxxxx">
+  <label>رمز التحقق</label><input id="loginCode" type="text" inputmode="numeric" placeholder="رمز التحقق">
   <button class="btn btn-gold" onclick="submitLogin()">متابعة</button>
   <p class="notice">تسجيل الدخول الفعلي يتطلب ربط Firebase Authentication والتحقق من صلاحية الحساب.</p>
  </div>
@@ -198,61 +225,133 @@ a{color:inherit}
   <div id="cartItems"></div>
   <div class="total"><span>الإجمالي</span><span id="cartTotal">0.00 ر.س</span></div>
   <button class="btn btn-gold" onclick="checkout()">إتمام الطلب</button>
-  <p class="notice">ستبقى القطع في سلتك عند الانتقال لتسجيل الدخول على نفس الجهاز والمتصفح.</p>
+  <p class="notice">تبقى اختياراتك محفوظة على نفس الجهاز والمتصفح حتى تسجيل الدخول.</p>
  </div>
 </div>
 
 <script>
 const products=[
- {id:1,name:"فلتر زيت المحرك",number:"OEM-001",category:"المحرك",price:35,icon:"⚙",description:"فلتر زيت للمحرك — مثال تجريبي"},
- {id:2,name:"فحمات فرامل أمامية",number:"OEM-002",category:"الفرامل",price:120,icon:"◉",description:"فحمات فرامل — مثال تجريبي"},
- {id:3,name:"فلتر هواء",number:"OEM-003",category:"الزيوت والفلاتر",price:55,icon:"▤",description:"فلتر هواء — مثال تجريبي"},
- {id:4,name:"بطارية سيارة",number:"OEM-004",category:"الكهرباء",price:280,icon:"ϟ",description:"بطارية سيارة — مثال تجريبي"},
- {id:5,name:"مساعد أمامي",number:"OEM-005",category:"التعليق",price:210,icon:"⌁",description:"مساعد تعليق — مثال تجريبي"},
- {id:6,name:"حساس حرارة",number:"OEM-006",category:"الكهرباء",price:75,icon:"❖",description:"حساس حرارة — مثال تجريبي"},
- {id:7,name:"طرمبة ماء",number:"OEM-007",category:"التبريد",price:160,icon:"❄",description:"طرمبة ماء — مثال تجريبي"},
- {id:8,name:"مرآة جانبية",number:"OEM-008",category:"الهيكل",price:190,icon:"◇",description:"مرآة جانبية — مثال تجريبي"}
+{id:1,name:"فلتر زيت المحرك",number:"OEM-001",category:"فلاتر",price:35,icon:"⚙",make:"تويوتا",model:"كامري",year:"2022"},
+{id:2,name:"فحمات فرامل أمامية",number:"OEM-002",category:"فرامل",price:120,icon:"◉",make:"تويوتا",model:"كامري",year:"2022"},
+{id:3,name:"فلتر هواء",number:"OEM-003",category:"فلاتر",price:55,icon:"▤",make:"تويوتا",model:"كورولا",year:"2023"},
+{id:4,name:"بطارية سيارة",number:"OEM-004",category:"كهرباء",price:280,icon:"ϟ",make:"هيونداي",model:"سوناتا",year:"2022"},
+{id:5,name:"مساعد أمامي",number:"OEM-005",category:"تعليق",price:210,icon:"⌁",make:"تويوتا",model:"كامري",year:"2023"},
+{id:6,name:"حساس حرارة",number:"OEM-006",category:"كهرباء",price:75,icon:"❖",make:"نيسان",model:"التيما",year:"2022"},
+{id:7,name:"طرمبة ماء",number:"OEM-007",category:"تبريد",price:160,icon:"❄",make:"تويوتا",model:"كامري",year:"2022"},
+{id:8,name:"مرآة جانبية",number:"OEM-008",category:"هيكل",price:190,icon:"◇",make:"كيا",model:"K5",year:"2023"}
 ];
+
+const offers=[1,2,4];
+const bestSellers=[2,1,3,5];
+const carData={
+"تويوتا":{"كامري":["2022","2023","2024"],"كورولا":["2022","2023","2024"],"يارس":["2022","2023"]},
+"هيونداي":{"سوناتا":["2022","2023","2024"],"إلنترا":["2022","2023","2024"],"توسان":["2022","2023"]},
+"نيسان":{"التيما":["2022","2023","2024"],"باترول":["2022","2023"]},
+"كيا":{"K5":["2022","2023","2024"],"سبورتاج":["2022","2023"]}
+};
 
 let cart=JSON.parse(localStorage.getItem("map_cart")||"[]");
 let loginRole="customer";
+let selectedMake="",selectedModel="",selectedYear="";
 
 function saveCart(){
  localStorage.setItem("map_cart",JSON.stringify(cart));
  updateCartCount();
 }
 function updateCartCount(){
- document.getElementById("cartCount").textContent=cart.reduce((sum,item)=>sum+item.qty,0);
+ document.getElementById("cartCount").textContent=cart.reduce((s,i)=>s+i.qty,0);
 }
-function renderProducts(){
- const query=document.getElementById("searchInput").value.trim().toLowerCase();
- const filtered=products.filter(p=>(p.name+" "+p.number+" "+p.category).toLowerCase().includes(query));
- const grid=document.getElementById("productsGrid");
- grid.innerHTML="";
- if(!filtered.length){
-  grid.innerHTML='<div class="empty">لا توجد قطع مطابقة للبحث.</div>';
-  return;
- }
- filtered.forEach(p=>{
-  const card=document.createElement("article");
-  card.className="product";
-  card.innerHTML=`
-   <div class="product-image">${p.icon}</div>
-   <div class="product-info">
-    <span class="tag">${p.category}</span>
-    <h3>${p.name}</h3>
-    <p>${p.description}<br>رقم القطعة: ${p.number}</p>
-    <div class="price">${p.price.toFixed(2)} ر.س</div>
-    <button class="btn btn-gold" onclick="addToCart(${p.id})">أضف إلى السلة</button>
-   </div>`;
-  grid.appendChild(card);
+function productCard(p){
+ return `<article class="product">
+ <div class="product-image">${p.icon}</div>
+ <div class="product-info">
+ <span class="tag">${p.category}</span>
+ <h3>${p.name}</h3>
+ <p>رقم القطعة: ${p.number}</p>
+ <p>${p.make} ${p.model} ${p.year}</p>
+ <div class="price">${p.price.toFixed(2)} ر.س</div>
+ <button class="btn btn-gold" onclick="addToCart(${p.id})">أضف إلى السلة</button>
+ </div></article>`;
+}
+function renderGrid(id,items){
+ const el=document.getElementById(id);
+ el.innerHTML=items.length?items.map(productCard).join(""):'<div class="empty">لا توجد قطع متاحة حالياً.</div>';
+}
+function renderOffers(){renderGrid("offersGrid",products.filter(p=>offers.includes(p.id)))}
+function renderBest(){renderGrid("bestGrid",products.filter(p=>bestSellers.includes(p.id)))}
+
+function switchTab(id,button){
+ document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+ document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+ button.classList.add("active");
+ document.getElementById(id).classList.add("active");
+}
+
+function initCarFilter(){
+ const select=document.getElementById("makeSelect");
+ Object.keys(carData).forEach(make=>{
+  select.add(new Option(make,make));
  });
 }
+function selectMake(){
+ selectedMake=document.getElementById("makeSelect").value;
+ selectedModel="";selectedYear="";
+ const model=document.getElementById("modelSelect");
+ const year=document.getElementById("yearSelect");
+ const part=document.getElementById("partSelect");
+ model.innerHTML='<option value="">اختر السيارة</option>';
+ year.innerHTML='<option value="">اختر الموديل</option>';
+ part.innerHTML='<option value="">كل القطع</option>';
+ model.disabled=!selectedMake;year.disabled=true;part.disabled=true;
+ if(selectedMake)Object.keys(carData[selectedMake]).forEach(m=>model.add(new Option(m,m)));
+ renderCarParts();
+}
+function selectModel(){
+ selectedModel=document.getElementById("modelSelect").value;
+ selectedYear="";
+ const year=document.getElementById("yearSelect");
+ const part=document.getElementById("partSelect");
+ year.innerHTML='<option value="">اختر الموديل</option>';
+ part.innerHTML='<option value="">كل القطع</option>';
+ year.disabled=!selectedModel;part.disabled=true;
+ if(selectedModel)carData[selectedMake][selectedModel].forEach(y=>year.add(new Option(y,y)));
+ renderCarParts();
+}
+function selectYear(){
+ selectedYear=document.getElementById("yearSelect").value;
+ const part=document.getElementById("partSelect");
+ part.innerHTML='<option value="">كل القطع</option>';
+ const matching=products.filter(p=>p.make===selectedMake&&p.model===selectedModel&&p.year===selectedYear);
+ [...new Set(matching.map(p=>p.category))].forEach(c=>part.add(new Option(c,c)));
+ part.disabled=!selectedYear;
+ renderCarParts();
+}
+function renderCarParts(){
+ const category=document.getElementById("partSelect").value;
+ let matching=products.filter(p=>{
+  if(selectedMake&&p.make!==selectedMake)return false;
+  if(selectedModel&&p.model!==selectedModel)return false;
+  if(selectedYear&&p.year!==selectedYear)return false;
+  if(category&&p.category!==category)return false;
+  return true;
+ });
+ let label="اختر شركة سيارتك لعرض القطع المتوافقة معها.";
+ if(selectedMake)label="قطع "+selectedMake;
+ if(selectedModel)label+=" — "+selectedModel;
+ if(selectedYear)label+=" — موديل "+selectedYear;
+ document.getElementById("filterResult").textContent=selectedMake?label+" | عدد القطع: "+matching.length:label;
+ renderGrid("carProducts",matching);
+}
+function searchProducts(){
+ const q=document.getElementById("searchInput").value.trim().toLowerCase();
+ const result=products.filter(p=>(p.name+" "+p.number+" "+p.category+" "+p.make+" "+p.model).toLowerCase().includes(q));
+ renderGrid("searchResults",result);
+}
 function addToCart(id){
- const product=products.find(p=>p.id===id);
- const existing=cart.find(i=>i.id===id);
- if(existing)existing.qty++;
- else cart.push({id:product.id,name:product.name,price:product.price,qty:1});
+ const p=products.find(x=>x.id===id);
+ const old=cart.find(x=>x.id===id);
+ if(old)old.qty++;
+ else cart.push({id:p.id,name:p.name,price:p.price,qty:1});
  saveCart();
  alert("تمت إضافة القطعة إلى سلتك.");
 }
@@ -270,29 +369,19 @@ function renderCart(){
   row.innerHTML=`<span>${item.name}<br><small>${item.price} ر.س × ${item.qty}</small></span><span><b>${(item.price*item.qty).toFixed(2)} ر.س</b><br><button onclick="removeItem(${item.id})">حذف</button></span>`;
   area.appendChild(row);
  });
- const total=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
- document.getElementById("cartTotal").textContent=total.toFixed(2)+" ر.س";
+ document.getElementById("cartTotal").textContent=cart.reduce((s,i)=>s+i.price*i.qty,0).toFixed(2)+" ر.س";
 }
-function removeItem(id){
- cart=cart.filter(item=>item.id!==id);
- saveCart();
- renderCart();
-}
+function removeItem(id){cart=cart.filter(i=>i.id!==id);saveCart();renderCart()}
 function checkout(){
  if(!cart.length){alert("السلة فارغة.");return}
- closeModal("cartModal");
- openLogin("customer");
+ closeModal("cartModal");openLogin("customer");
 }
 function openLogin(role){
  loginRole=role;
  const titles={customer:"دخول العميل",employee:"دخول الموظفين",admin:"دخول الإدارة"};
- const descriptions={
-  customer:"سجّل الدخول لمتابعة طلبك وإتمام الشراء.",
-  employee:"هذه المنطقة مخصصة للموظفين المعتمدين.",
-  admin:"هذه المنطقة مخصصة لمالك التطبيق."
- };
+ const desc={customer:"سجل الدخول لمتابعة طلبك وإتمام الشراء.",employee:"هذه المنطقة للموظفين المعتمدين.",admin:"هذه المنطقة مخصصة لمالك التطبيق."};
  document.getElementById("loginTitle").textContent=titles[role];
- document.getElementById("loginDescription").textContent=descriptions[role];
+ document.getElementById("loginDescription").textContent=desc[role];
  document.getElementById("loginPhone").value="";
  document.getElementById("loginCode").value="";
  document.getElementById("loginModal").classList.add("open");
@@ -300,21 +389,8 @@ function openLogin(role){
 function submitLogin(){
  const phone=document.getElementById("loginPhone").value.trim();
  const code=document.getElementById("loginCode").value.trim();
- if(!phone){alert("أدخل رقم الجوال.");return}
- if(!code){alert("أدخل رمز التحقق.");return}
- alert("واجهة تسجيل الدخول جاهزة للتصميم، لكن التحقق الحقيقي غير مفعّل بعد. يجب ربط Firebase Authentication قبل السماح بالدخول.");
-}
-function showPortal(role){
- const data={
-  customer:{title:"بوابة العميل",desc:"طلباتك وسلتك وعناوينك وفواتيرك."},
-  employee:{title:"بوابة الموظف",desc:"إدارة المنتجات والمخزون وتجهيز الطلبات حسب صلاحياتك."},
-  admin:{title:"بوابة المالك",desc:"إدارة المتجر والموظفين والصلاحيات والمالية والتقارير."}
- }[role];
- document.getElementById("homePage").style.display="none";
- document.getElementById("portalScreen").classList.add("active");
- document.getElementById("portalTitle").textContent=data.title;
- document.getElementById("portalDescription").textContent=data.desc;
- window.scrollTo(0,0);
+ if(!phone||!code){alert("أدخل رقم الجوال ورمز التحقق.");return}
+ alert("تسجيل الدخول الفعلي يحتاج ربط Firebase والتحقق من صلاحية الحساب.");
 }
 function showHome(){
  document.getElementById("homePage").style.display="block";
@@ -322,12 +398,11 @@ function showHome(){
  window.scrollTo(0,0);
 }
 function closeModal(id){document.getElementById(id).classList.remove("open")}
-document.querySelectorAll(".modal").forEach(modal=>{
- modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("open")});
-});
-document.getElementById("searchInput").addEventListener("keydown",e=>{if(e.key==="Enter")renderProducts()});
-document.getElementById("partsCounter").textContent=products.length;
-renderProducts();
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open")}));
+renderOffers();
+renderBest();
+initCarFilter();
+renderCarParts();
 updateCartCount();
 </script>
 </body>
