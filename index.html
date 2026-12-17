@@ -447,6 +447,217 @@ function renderCustomerComplaints(){
 .admin-live-foot{font-size:11px;color:#8f8779;margin-top:12px}
 @media(max-width:760px){.admin-stock-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-stock-kpi{min-height:105px}.admin-stock-kpi strong{font-size:23px}}
 
+
+/* ===== Customer portal: faithful gold showroom design ===== */
+#portalContainer.customer-portal{
+ width:min(1120px,96%);max-width:1120px;padding:14px 0 36px;position:relative;
+}
+#portalScreen:has(#portalContainer.customer-portal){
+ background:
+  radial-gradient(ellipse at 8% 8%,rgba(255,255,255,.95),transparent 38%),
+  radial-gradient(ellipse at 92% 18%,rgba(236,207,151,.34),transparent 35%),
+  linear-gradient(145deg,#f7f0e3 0%,#fffdf8 45%,#ead8b5 100%);
+}
+#portalContainer.customer-portal>.portal-top{display:none!important}
+#portalContainer.customer-portal>.portal-card{
+ position:relative;overflow:hidden;margin:0;padding:20px 18px 30px;
+ border:1px solid rgba(184,143,65,.24);border-radius:30px;
+ background:linear-gradient(145deg,rgba(255,255,255,.91),rgba(250,240,219,.88));
+ box-shadow:0 18px 45px rgba(118,78,24,.13),inset 0 1px 0 #fff;
+}
+#portalContainer.customer-portal #portalWelcome,
+#portalContainer.customer-portal #portalDescription,
+#portalContainer.customer-portal> .portal-card>button[onclick="showHome()"]{display:none!important}
+#portalContainer.customer-portal #portalContent{position:relative;isolation:isolate}
+#portalContainer.customer-portal .customer-masthead{
+ direction:ltr;display:flex;align-items:center;justify-content:space-between;gap:14px;
+ padding:2px 6px 17px;margin-bottom:2px;
+}
+#portalContainer.customer-portal .customer-brand{
+ display:flex;align-items:center;gap:12px;color:#5b3510;text-decoration:none;
+}
+#portalContainer.customer-portal .customer-brand-mark{
+ width:76px;height:76px;flex:0 0 76px;filter:drop-shadow(0 5px 5px rgba(113,69,15,.25));
+}
+#portalContainer.customer-portal .customer-brand-name{
+ font-size:clamp(19px,3.8vw,39px);font-weight:1000;font-style:italic;letter-spacing:1.2px;
+ line-height:1;color:#8d5b18;text-shadow:0 2px 0 #fff1c7,0 4px 5px rgba(96,54,10,.24);
+}
+#portalContainer.customer-portal .customer-brand-sub{
+ display:block;font-size:clamp(11px,1.7vw,19px);letter-spacing:3px;font-weight:900;
+ color:#5c3915;text-align:center;margin-top:5px;
+}
+#portalContainer.customer-portal .customer-account-tag{
+ color:#704713;font-weight:900;letter-spacing:4px;font-size:clamp(11px,1.6vw,18px);
+ white-space:nowrap;padding:9px 0;
+}
+#portalContainer.customer-portal .customer-hero{
+ min-height:170px;padding:27px 25px;border-radius:28px;
+ border:2px solid #c99d4c;
+ background:
+  radial-gradient(ellipse at 10% 0%,rgba(255,255,255,.92),transparent 44%),
+  linear-gradient(115deg,#fffdf7 0%,#f9e9c8 55%,#fff8e9 100%);
+ box-shadow:0 7px 0 rgba(157,105,30,.13),0 12px 24px rgba(143,95,27,.18),
+  inset 0 2px 0 #fff,inset 0 -3px 8px rgba(186,136,51,.13);
+ text-align:right;display:flex;flex-direction:column;justify-content:center;
+}
+#portalContainer.customer-portal .customer-hero:before{
+ width:310px;height:210px;left:-45px;top:-105px;border:2px solid rgba(194,151,75,.28);
+ box-shadow:0 0 0 12px rgba(255,255,255,.17),0 0 0 25px rgba(198,156,80,.08);
+}
+#portalContainer.customer-portal .customer-hero:after{
+ width:220px;height:150px;left:-5px;top:-70px;border:1px solid rgba(194,151,75,.24);
+}
+#portalContainer.customer-portal .customer-welcome-label{
+ position:relative;z-index:1;font-size:clamp(10px,1.7vw,17px);letter-spacing:4px;
+ color:#98702e;font-weight:1000;margin-bottom:12px;
+}
+#portalContainer.customer-portal .customer-hero h2{
+ position:relative;z-index:1;font-size:clamp(24px,4.6vw,48px);line-height:1.35;
+ color:#71420e;margin:0 0 8px;font-weight:1000;
+ text-shadow:0 2px 0 #fff4d8,0 3px 4px rgba(105,65,14,.16);
+}
+#portalContainer.customer-portal .customer-hero p{
+ position:relative;z-index:1;font-size:clamp(13px,2.2vw,23px);line-height:1.8;
+ color:#4e351b;margin:0;
+}
+#portalContainer.customer-portal .customer-menu{
+ position:relative;z-index:2;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:22px 24px;margin-top:27px;
+}
+#portalContainer.customer-portal .customer-tile{
+ min-height:clamp(220px,36vw,390px);padding:22px 18px;border-radius:34px;
+ border:2px solid #c99d4c;
+ background:
+  radial-gradient(ellipse at 20% 8%,rgba(255,255,255,.98),transparent 45%),
+  linear-gradient(145deg,#fffefa 0%,#f9e9cc 58%,#fffdf7 100%);
+ box-shadow:0 5px 0 rgba(145,94,25,.14),0 10px 22px rgba(122,79,20,.17),
+  inset 0 2px 0 #fff,inset 0 -2px 7px rgba(174,126,45,.13);
+ color:#4b2b0e;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ text-align:center;position:relative;overflow:hidden;
+ transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+#portalContainer.customer-portal .customer-tile:before{
+ content:"";position:absolute;inset:8px;border:1px solid rgba(255,255,255,.7);
+ border-radius:26px;pointer-events:none;
+}
+#portalContainer.customer-portal .customer-tile:after{
+ content:"";position:absolute;width:150%;height:65%;left:-25%;bottom:-42%;
+ border-top:1px solid rgba(255,255,255,.8);border-radius:50%;
+ transform:rotate(-8deg);pointer-events:none;
+}
+#portalContainer.customer-portal .customer-tile h3{
+ position:relative;z-index:1;font-size:clamp(18px,2.6vw,31px);font-weight:1000;
+ color:#59320d;margin:12px 0 5px;text-shadow:0 1px 0 #fff1d0;
+}
+#portalContainer.customer-portal .customer-tile p{
+ position:relative;z-index:1;font-size:clamp(12px,1.8vw,20px);line-height:1.8;
+ color:#49331d;margin:0;
+}
+#portalContainer.customer-portal .customer-icon{
+ width:clamp(66px,9vw,112px);height:clamp(66px,9vw,112px);
+ display:grid;place-items:center;color:#a66e1d;
+ filter:drop-shadow(0 5px 3px rgba(101,60,10,.24));
+}
+#portalContainer.customer-portal .customer-icon svg{width:100%;height:100%;overflow:visible}
+#portalContainer.customer-portal .customer-count-badge{
+ display:inline-grid;place-items:center;min-width:clamp(31px,4.5vw,53px);
+ height:clamp(31px,4.5vw,53px);padding:0 8px;border-radius:50%;
+ background:linear-gradient(145deg,#e7b64b,#956018);color:#fff;
+ border:2px solid #ffe6a2;font-size:clamp(15px,2vw,22px);font-weight:1000;
+ box-shadow:0 4px 9px rgba(102,62,11,.32),inset 0 2px 0 rgba(255,255,255,.55);
+}
+#portalContainer.customer-portal .cart-tile{
+ min-height:clamp(250px,38vw,410px);isolation:isolate;overflow:hidden;
+ border:3px solid #f3c65f;
+ background:
+  radial-gradient(ellipse at 50% 42%,rgba(255,244,191,.95) 0%,rgba(250,199,83,.78) 24%,rgba(195,126,24,.9) 62%,rgba(255,238,184,.98) 100%),
+  linear-gradient(145deg,#fff2c8,#b97818);
+ box-shadow:0 0 0 4px rgba(245,197,83,.3),0 0 22px rgba(235,173,45,.58),
+  0 12px 28px rgba(116,69,10,.27),inset 0 2px 0 #fff8d7,inset 0 -5px 15px rgba(111,65,9,.25);
+ animation:customerCartFlash 2s ease-in-out infinite;
+}
+#portalContainer.customer-portal .cart-tile:before{
+ inset:12px;border:1px solid rgba(255,249,216,.75);border-radius:25px;
+ box-shadow:inset 0 0 22px rgba(255,238,168,.42),0 0 16px rgba(255,226,127,.48);
+ animation:customerCartInner 2.2s ease-in-out infinite;
+}
+#portalContainer.customer-portal .cart-tile:after{
+ width:135%;height:42%;left:-17%;top:28%;bottom:auto;
+ border:3px solid rgba(255,235,146,.85);border-radius:50%;
+ box-shadow:0 0 14px #fff1a8,0 0 30px rgba(255,217,95,.85),inset 0 0 20px rgba(255,249,206,.5);
+ transform:none;animation:customerCartOrbit 3s ease-in-out infinite;
+}
+#portalContainer.customer-portal .cart-tile .cart-main-action{
+ position:relative;z-index:2;width:100%;padding:0;border:0;background:transparent;
+ color:inherit;display:flex;flex-direction:column;align-items:center;cursor:pointer;
+}
+#portalContainer.customer-portal .cart-tile .customer-icon{
+ width:clamp(100px,13vw,150px);height:clamp(90px,12vw,140px);
+ color:#74430d;filter:drop-shadow(0 0 9px rgba(255,247,188,.95)) drop-shadow(0 7px 4px rgba(83,46,6,.42));
+ animation:customerCartBounce 1.7s ease-in-out infinite;
+}
+#portalContainer.customer-portal .cart-tile h3{
+ color:#4e2a08;font-size:clamp(21px,3vw,34px);margin:4px 0 4px;
+}
+#portalContainer.customer-portal .cart-tile .customer-count-badge{
+ position:absolute;top:0;right:12%;background:linear-gradient(145deg,#ff5a45,#b80d08);
+ border:2px solid #fff1d5;box-shadow:0 0 0 3px rgba(255,255,255,.24),0 5px 13px rgba(111,14,5,.36);
+ animation:customerCartCount 1.2s ease-in-out infinite;
+}
+#portalContainer.customer-portal .cart-tile p{color:#4b2b0a;font-weight:700}
+#portalContainer.customer-portal .cart-tile .cart-callout{
+ position:relative;z-index:4;display:flex;align-items:center;justify-content:center;gap:12px;
+ width:min(88%,420px);margin:16px auto 0;padding:13px 18px;border-radius:50px;
+ border:2px solid #ffe7a5;background:linear-gradient(180deg,#fff0b8 0%,#d99a2c 42%,#8a4e0c 100%);
+ color:#fff;font-size:clamp(14px,2vw,22px);font-weight:1000;
+ box-shadow:0 5px 0 #70400b,0 8px 17px rgba(96,52,6,.32),inset 0 2px 0 rgba(255,255,255,.8);
+ animation:customerCheckoutGlow 1.7s ease-in-out infinite;
+}
+#portalContainer.customer-portal .cart-tile .cart-callout:before{content:"♧";font-size:23px;color:#fff7d7}
+#portalContainer.customer-portal .cart-tile .cart-checkout-button:active{transform:translateY(3px)}
+#portalContainer.customer-portal .customer-scene{
+ position:relative;z-index:0;margin:-20px -18px -30px;min-height:170px;overflow:hidden;
+ background:linear-gradient(180deg,rgba(246,229,194,0),rgba(216,174,100,.28));
+}
+#portalContainer.customer-portal .customer-scene svg{display:block;width:100%;height:auto;max-height:250px}
+@keyframes customerCartFlash{
+ 0%,100%{box-shadow:0 0 0 3px rgba(245,197,83,.25),0 0 17px rgba(235,173,45,.45),0 12px 28px rgba(116,69,10,.23),inset 0 2px 0 #fff8d7}
+ 50%{box-shadow:0 0 0 7px rgba(255,221,113,.42),0 0 42px rgba(255,193,48,.92),0 15px 34px rgba(116,69,10,.32),inset 0 2px 0 #fff}
+}
+@keyframes customerCartInner{0%,100%{opacity:.55}50%{opacity:1;box-shadow:inset 0 0 35px rgba(255,245,187,.8),0 0 25px rgba(255,241,173,.85)}}
+@keyframes customerCartOrbit{0%,100%{transform:scale(.92) rotate(-3deg);opacity:.55}50%{transform:scale(1.05) rotate(3deg);opacity:1}}
+@keyframes customerCartBounce{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-10px) rotate(-3deg)}65%{transform:translateY(-3px) rotate(2deg)}}
+@keyframes customerCartCount{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+@keyframes customerCheckoutGlow{0%,100%{filter:brightness(1);box-shadow:0 5px 0 #70400b,0 8px 17px rgba(96,52,6,.32),inset 0 2px 0 rgba(255,255,255,.8)}50%{filter:brightness(1.2);box-shadow:0 5px 0 #70400b,0 0 28px rgba(255,236,150,.95),inset 0 2px 0 #fff}}
+@media(max-width:650px){
+ #portalContainer.customer-portal{width:97%;padding:8px 0 22px}
+ #portalContainer.customer-portal>.portal-card{padding:12px 10px 20px;border-radius:23px}
+ #portalContainer.customer-portal .customer-masthead{padding:0 4px 12px}
+ #portalContainer.customer-portal .customer-brand-mark{width:54px;height:54px;flex-basis:54px}
+ #portalContainer.customer-portal .customer-brand-name{font-size:18px;letter-spacing:.5px}
+ #portalContainer.customer-portal .customer-brand-sub{font-size:10px;letter-spacing:1.5px}
+ #portalContainer.customer-portal .customer-account-tag{font-size:10px;letter-spacing:2px}
+ #portalContainer.customer-portal .customer-hero{min-height:145px;padding:20px 15px;border-radius:21px}
+ #portalContainer.customer-portal .customer-menu{gap:13px 12px;margin-top:17px}
+ #portalContainer.customer-portal .customer-tile{min-height:220px;padding:14px 8px;border-radius:24px}
+ #portalContainer.customer-portal .cart-tile{min-height:245px}
+ #portalContainer.customer-portal .customer-tile h3{font-size:17px}
+ #portalContainer.customer-portal .customer-tile p{font-size:11px}
+ #portalContainer.customer-portal .customer-icon{width:68px;height:68px}
+ #portalContainer.customer-portal .cart-tile .customer-icon{width:96px;height:88px}
+ #portalContainer.customer-portal .cart-tile .cart-callout{font-size:12px;padding:10px 8px;gap:7px}
+ #portalContainer.customer-portal .customer-scene{margin:-8px -10px -20px;min-height:100px}
+}
+@media(prefers-reduced-motion:reduce){
+ #portalContainer.customer-portal .cart-tile,
+ #portalContainer.customer-portal .cart-tile:before,
+ #portalContainer.customer-portal .cart-tile:after,
+ #portalContainer.customer-portal .cart-tile .customer-icon,
+ #portalContainer.customer-portal .cart-tile .customer-count-badge,
+ #portalContainer.customer-portal .cart-tile .cart-callout{animation:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -870,6 +1081,20 @@ document.getElementById("portalEyebrow").textContent="CUSTOMER EXPERIENCE";docum
 document.getElementById("portalWelcome").textContent="مرحباً بك في حسابك";document.getElementById("portalDescription").textContent="تسوق، تابع طلباتك، وتحكم في بيانات حسابك بسهولة.";
 document.getElementById("portalUser").textContent="أهلاً "+(profile.name||"بك")+" | "+profile.phone;
 document.getElementById("portalContent").innerHTML=`
+<div class="customer-masthead">
+ <div class="customer-brand">
+  <svg class="customer-brand-mark" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+   <defs><linearGradient id="customerGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b2"/><stop offset=".42" stop-color="#c58a2c"/><stop offset="1" stop-color="#70400d"/></linearGradient></defs>
+   <path d="M50 4 59 10 70 8 75 19 86 24 84 36 96 45 91 57 96 68 84 76 82 88 69 89 61 98 50 93 39 98 31 89 18 88 16 76 4 68 9 57 4 45 16 36 14 24 25 19 30 8 41 10Z" fill="url(#customerGold)" stroke="#70400d" stroke-width="2"/>
+   <circle cx="50" cy="51" r="31" fill="#fff2cf" stroke="#80500f" stroke-width="3"/>
+   <path d="M20 57h13l7-12h25l12 9 9 3-2 8H20Z" fill="url(#customerGold)" stroke="#70400d" stroke-width="2.5" stroke-linejoin="round"/>
+   <path d="M44 47h17l8 8H38Z" fill="#fff7e4" stroke="#80500d" stroke-width="1.5"/>
+   <circle cx="39" cy="65" r="5" fill="#5a390f" stroke="#f7d98c" stroke-width="2"/><circle cx="74" cy="65" r="5" fill="#5a390f" stroke="#f7d98c" stroke-width="2"/>
+  </svg>
+  <span><span class="customer-brand-name">MOHAMMED</span><span class="customer-brand-sub">AUTO PARTS</span></span>
+ </div>
+ <div class="customer-account-tag">MY ACCOUNT</div>
+</div>
 <div class="customer-hero"><div class="customer-welcome-label">MOHAMMED AUTO PARTS · MY ACCOUNT</div><h2>كل مشترياتك في مكان واحد</h2><p>مرحباً ${escapeHTML(profile.name||"بك")}، يسعدنا خدمتك. اختر القسم الذي تريد الدخول إليه.</p></div>
 <div class="customer-menu">
 <article class="customer-tile cart-tile" aria-label="سلة مشترياتي">
@@ -880,10 +1105,24 @@ document.getElementById("portalContent").innerHTML=`
  </button>
  <button type="button" class="cart-callout cart-checkout-button" onclick="checkout()">إتمام عملية الشراء</button>
 </article>
-<button class="customer-tile" onclick="showCustomerPage('account')"><span class="customer-icon">♙</span><h3>حسابي</h3><p>بياناتك الشخصية وتعديلها</p></button>
-<button class="customer-tile" onclick="showCustomerPage('orders')"><span class="customer-icon">▧</span><h3>طلباتي <span class="customer-count-badge">${orders.length}</span></h3><p>جميع طلباتك السابقة والحالية</p></button>
-<button class="customer-tile" onclick="showCustomerPage('tracking')"><span class="customer-icon">⌖</span><h3>متابعة الطلب</h3><p>تابع حالة طلبك ومراحل التوصيل</p></button>
-<button class="customer-tile" onclick="showCustomerPage('complaint')"><span class="customer-icon">✉</span><h3>الشكاوى والدعم</h3><p>أرسل شكواك للإدارة وتابع معالجتها</p></button>
+<button class="customer-tile" onclick="showCustomerPage('account')"><span class="customer-icon"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><circle cx="50" cy="31" r="18" fill="#D8A84B" stroke="#80500F" stroke-width="4"/><path d="M17 83c2-22 14-33 33-33s31 11 33 33Z" fill="#B77C25" stroke="#80500F" stroke-width="4"/><path d="M34 29c3-13 27-18 33 0" stroke="#FFF0B9" stroke-width="4" stroke-linecap="round"/></svg></span><h3>حسابي</h3><p>بياناتك الشخصية وتعديلها</p></button>
+<button class="customer-tile" onclick="showCustomerPage('orders')"><span class="customer-icon"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><rect x="22" y="13" width="56" height="74" rx="7" fill="#D7A64B" stroke="#80500F" stroke-width="4"/><path d="M34 33h32M34 47h32M34 61h23" stroke="#FFF5D8" stroke-width="5" stroke-linecap="round"/><path d="M30 13h40" stroke="#FFF2C5" stroke-width="5"/></svg></span><h3>طلباتي <span class="customer-count-badge">${orders.length}</span></h3><p>جميع طلباتك السابقة والحالية</p></button>
+<button class="customer-tile" onclick="showCustomerPage('tracking')"><span class="customer-icon"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><circle cx="50" cy="43" r="31" fill="#D8A84B" stroke="#80500F" stroke-width="4"/><circle cx="50" cy="43" r="17" stroke="#FFF3C9" stroke-width="5"/><path d="M50 5v17M50 64v17M12 43h17M71 43h17" stroke="#80500F" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="43" r="5" fill="#80500F"/></svg></span><h3>متابعة الطلب</h3><p>تابع حالة طلبك ومراحل التوصيل</p></button>
+<button class="customer-tile" onclick="showCustomerPage('complaint')"><span class="customer-icon"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><rect x="12" y="24" width="76" height="54" rx="8" fill="#D8A84B" stroke="#80500F" stroke-width="4"/><path d="m16 30 34 27 34-27" stroke="#FFF3CE" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="m17 72 23-20M83 72 60 52" stroke="#80500F" stroke-width="3"/></svg></span><h3>الشكاوى والدعم</h3><p>أرسل شكواك للإدارة وتابع معالجتها</p></button>
+</div>
+<div class="customer-scene" aria-hidden="true">
+ <svg viewBox="0 0 1100 240" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="sceneGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff5d9" stop-opacity=".1"/><stop offset="1" stop-color="#b9822c" stop-opacity=".5"/></linearGradient></defs>
+  <path d="M0 170 1100 170V240H0Z" fill="url(#sceneGold)"/>
+  <g fill="#d8bd83" opacity=".34"><path d="M0 70h48v100H0zM56 45h38v125H56zM102 83h55v87h-55zM915 50h38v120h-38zM960 20h54v150h-54zM1020 65h80v105h-80z"/></g>
+  <g transform="translate(20 68)" stroke="#9b702e" stroke-width="5" stroke-linejoin="round">
+   <path d="M10 94 34 50q9-18 34-22l145-8q28 0 43 23l30 48 22 12v25H0v-20Z" fill="#f9e8c5" opacity=".82"/>
+   <path d="m75 31-27 42h95V25Z" fill="#fff8e8"/><path d="m153 25 54 2q18 1 29 20l17 26h-100Z" fill="#fff8e8"/>
+   <path d="M20 91h265" stroke="#80500f"/><circle cx="69" cy="128" r="24" fill="#5d482c"/><circle cx="69" cy="128" r="11" fill="#f3d58c"/><circle cx="226" cy="128" r="24" fill="#5d482c"/><circle cx="226" cy="128" r="11" fill="#f3d58c"/>
+   <path d="M8 94h20M250 91h23" stroke="#fff0c0" stroke-width="8"/>
+  </g>
+  <path d="M0 210Q300 165 550 208T1100 200" fill="none" stroke="#fff2ce" stroke-width="5" opacity=".8"/>
+ </svg>
 </div>
 <div class="customer-subpage" id="customerAccountPage"><div class="portal-card"><div class="customer-subhead"><h2>حسابي</h2><button class="customer-back" onclick="backCustomerHome()">رجوع</button></div>
 <div class="customer-field"><label>اسم العميل</label><input id="profileName" type="text" maxlength="70" placeholder="اكتب اسمك" value="${escapeAttr(profile.name)}"></div>
