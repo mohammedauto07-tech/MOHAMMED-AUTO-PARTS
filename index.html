@@ -1,4 +1,4 @@
-DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -407,6 +407,24 @@ function renderCustomerComplaints(){
 .admin-pill{display:inline-block;border-radius:20px;padding:4px 9px;background:#f2e6ce;color:#79521f;font-size:11px}
 @media(max-width:560px){.admin-stats{grid-template-columns:1fr}.admin-form{grid-template-columns:1fr}.admin-form .full,.admin-form-actions{grid-column:1}.admin-workspace{padding:12px}.admin-work-head h2{font-size:18px}}
 
+
+/* Admin inventory live report */
+.admin-live-note{display:flex;align-items:center;gap:9px;color:#537b50;font-size:12px;margin:8px 0 15px}
+.admin-live-dot{width:9px;height:9px;border-radius:50%;background:#42a65a;box-shadow:0 0 0 4px #42a65a22;display:inline-block}
+.admin-stock-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0 18px}
+.admin-stock-kpi{min-width:0;min-height:120px;padding:15px 10px;border-radius:16px;text-align:center;background:linear-gradient(145deg,#fffefa,#f1e4ca);border:1px solid #d8bd83;box-shadow:0 8px 18px #8d68221c,inset 0 1px #fff;display:flex;flex-direction:column;justify-content:center;gap:7px}
+.admin-stock-kpi span{font-size:12px;color:#795b2b;line-height:1.6}
+.admin-stock-kpi strong{font-size:27px;color:#9a7131;overflow-wrap:anywhere}
+.admin-stock-kpi small{font-size:10px;color:#8d806b}
+.admin-stock-kpi .admin-best-name{font-size:18px}
+.admin-stock-table{min-width:940px}
+.admin-stock-table td{white-space:nowrap}
+.admin-stock-sub{display:block;color:#988a73;font-size:10px;margin-top:4px}
+.admin-profit{color:#39804a!important;font-weight:bold}
+.admin-loss{color:#b44c43!important;font-weight:bold}
+.admin-live-foot{font-size:11px;color:#8f8779;margin-top:12px}
+@media(max-width:760px){.admin-stock-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-stock-kpi{min-height:105px}.admin-stock-kpi strong{font-size:23px}}
+
 </style>
 </head>
 <body>
@@ -688,34 +706,69 @@ function adminProducts(){
 }
 function adminRenderProducts(){
  const b=document.getElementById("adminSectionBody");if(!b)return;
- const list=adminProducts(),qty=list.reduce((a,p)=>a+p.stock,0),sold=list.reduce((a,p)=>a+p.sold,0),profit=list.reduce((a,p)=>a+(p.price-p.purchasePrice)*p.sold,0);
- b.innerHTML=`<div class="admin-stats"><div class="admin-stat"><b>${list.length}</b><span>عدد القطع المسجلة</span></div><div class="admin-stat"><b>${qty}</b><span>الكمية المتبقية</span></div><div class="admin-stat"><b>${sold}</b><span>إجمالي القطع المباعة</span></div></div>
- <div class="admin-stat"><b>${profit.toFixed(2)} ر.س</b><span>إجمالي الربح التقديري من القطع المباعة</span></div>
- <div class="admin-form"><input type="hidden" id="adProductId"><div><label>اسم القطعة</label><input id="adName"></div><div><label>رقم القطعة</label><input id="adNumber"></div><div><label>الشركة</label><input id="adCompany"></div><div><label>السيارة / الموديل</label><input id="adModel"></div><div><label>سنة الصنع</label><input id="adYear"></div><div><label>التصنيف</label><input id="adCategory"></div><div><label>سعر الشراء للقطعة (ر.س)</label><input id="adPurchase" type="number" min="0" step=".01"></div><div><label>سعر البيع للقطعة (ر.س)</label><input id="adPrice" type="number" min="0" step=".01"></div><div><label>الكمية المتبقية بالمخزون</label><input id="adStock" type="number" min="0" step="1"></div><div><label>عدد القطع المباعة</label><input id="adSold" type="number" min="0" step="1"></div><div class="admin-form-actions"><button class="btn btn-gold" onclick="adminSaveProduct()">حفظ القطعة</button><button class="btn btn-outline" onclick="adminClearProduct()">تفريغ الحقول</button></div></div>
- <div class="admin-filter-row"><input id="adProductSearch" placeholder="ابحث باسم القطعة أو رقمها" oninput="adminFilterProducts()"></div><div id="adProductTable"></div>`;
+ b.innerHTML=`
+ <div class="admin-live-note"><span class="admin-live-dot"></span> تحديث تلقائي مباشر من سجل الموظفين</div>
+ <div class="admin-stock-kpis" id="adminStockKpis"></div>
+ <div class="admin-filter-row"><input id="adProductSearch" placeholder="ابحث باسم القطعة أو رقمها" oninput="adminFilterProducts()"></div>
+ <div id="adProductTable"></div>
+ <p class="admin-live-foot">التحديث تلقائي كل ثانيتين، وكذلك عند تغيّر بيانات المخزون من تبويب آخر.</p>`;
  adminFilterProducts();
+ if(window.adminProductsRefreshTimer)clearInterval(window.adminProductsRefreshTimer);
+ window.adminProductsRefreshTimer=setInterval(()=>{
+   if(document.getElementById("adminSectionBody")&&document.getElementById("adProductTable")){
+     products=readStorage("map_employee_products",products);
+     adminFilterProducts();
+   }else{clearInterval(window.adminProductsRefreshTimer);window.adminProductsRefreshTimer=null;}
+ },2000);
+ if(!window.adminProductsStorageListener){
+   window.addEventListener("storage",function(e){
+     if(e.key==="map_employee_products"&&document.getElementById("adProductTable")){
+       products=readStorage("map_employee_products",products);adminFilterProducts();
+     }
+   });
+   window.adminProductsStorageListener=true;
+ }
 }
 function adminFilterProducts(){
  const target=document.getElementById("adProductTable");if(!target)return;
- const q=(document.getElementById("adProductSearch")?.value||"").toLowerCase();
- const list=adminProducts().filter(p=>(p.name+" "+p.number+" "+(p.company||p.make||"")).toLowerCase().includes(q));
- target.innerHTML=list.length?`<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>القطعة</th><th>المتبقي</th><th>المباع</th><th>شراء</th><th>بيع</th><th>ربح القطعة</th><th>إجمالي الربح</th><th>إجراء</th></tr></thead><tbody>${list.map(p=>`<tr><td>${escapeHTML(p.name)}<br><small>${escapeHTML(p.number)}</small></td><td>${p.stock}</td><td>${p.sold}</td><td>${p.purchasePrice.toFixed(2)}</td><td>${p.price.toFixed(2)}</td><td>${(p.price-p.purchasePrice).toFixed(2)}</td><td>${((p.price-p.purchasePrice)*p.sold).toFixed(2)}</td><td><button class="btn btn-outline" onclick="adminEditProduct(${p.id})">تعديل</button></td></tr>`).join("")}</tbody></table></div>`:'<div class="admin-empty">لا توجد قطع مطابقة.</div>';
+ products=readStorage("map_employee_products",products);
+ const list=adminProducts(),q=(document.getElementById("adProductSearch")?.value||"").trim().toLowerCase();
+ const filtered=list.filter(p=>(String(p.name||"")+" "+String(p.number||"")+" "+String(p.company||p.make||"")).toLowerCase().includes(q));
+ const registered=list.reduce((sum,p)=>sum+Number(p.stock||0)+Number(p.sold||0),0);
+ const sold=list.reduce((sum,p)=>sum+Number(p.sold||0),0);
+ const remaining=list.reduce((sum,p)=>sum+Number(p.stock||0),0);
+ const best=[...list].sort((x,y)=>Number(y.sold||0)-Number(x.sold||0))[0];
+ const kpis=document.getElementById("adminStockKpis");
+ if(kpis)kpis.innerHTML=`
+ <div class="admin-stock-kpi"><span>عدد القطع المسجلة في النظام</span><strong>${registered.toLocaleString("ar-SA")}</strong><small>إجمالي الكميات المسجلة</small></div>
+ <div class="admin-stock-kpi"><span>عدد القطع المباعة</span><strong>${sold.toLocaleString("ar-SA")}</strong><small>إجمالي المبيعات بالقطع</small></div>
+ <div class="admin-stock-kpi"><span>عدد القطع المتبقية</span><strong>${remaining.toLocaleString("ar-SA")}</strong><small>المتوفر في المخزون</small></div>
+ <div class="admin-stock-kpi"><span>أكثر القطع مبيعاً</span><strong class="admin-best-name">${best&&sold>0?escapeHTML(best.name):"—"}</strong><small>${best&&sold>0?Number(best.sold||0)+" قطعة مباعة":"لا توجد مبيعات بعد"}</small></div>`;
+ target.innerHTML=filtered.length?`<div class="admin-table-wrap"><table class="admin-table admin-stock-table"><thead><tr>
+ <th>اسم القطعة</th><th>المسجل بالنظام</th><th>المباعة</th><th>المتبقية</th><th>سعر الشراء</th><th>سعر البيع</th><th>الربح الإجمالي</th><th>تعديل الأسعار فقط</th>
+ </tr></thead><tbody>${filtered.map(p=>{
+ const soldCount=Number(p.sold||0),stockCount=Number(p.stock||0),totalCount=soldCount+stockCount;
+ const buy=Number(p.purchasePrice||0),sell=Number(p.price||0),profit=(sell-buy)*soldCount;
+ return `<tr><td><b>${escapeHTML(p.name||"—")}</b><small class="admin-stock-sub">${escapeHTML(p.number||"")}</small></td>
+ <td>${totalCount}</td><td>${soldCount}</td><td>${stockCount}</td><td>${buy.toFixed(2)} ر.س</td><td>${sell.toFixed(2)} ر.س</td><td class="${profit>=0?"admin-profit":"admin-loss"}">${profit.toFixed(2)} ر.س</td>
+ <td><button class="btn btn-outline" onclick="adminEditProductPrices(${JSON.stringify(String(p.id))})">تعديل السعر</button></td></tr>`;
+ }).join("")}</tbody></table></div>`:'<div class="admin-empty">لا توجد قطع مسجلة تطابق البحث.</div>';
 }
-function adminSaveProduct(){
- const id=Number(document.getElementById("adProductId").value),name=document.getElementById("adName").value.trim(),number=document.getElementById("adNumber").value.trim(),company=document.getElementById("adCompany").value.trim(),model=document.getElementById("adModel").value.trim(),year=document.getElementById("adYear").value.trim(),category=document.getElementById("adCategory").value.trim(),purchasePrice=Number(document.getElementById("adPurchase").value),price=Number(document.getElementById("adPrice").value),stock=Number(document.getElementById("adStock").value),sold=Number(document.getElementById("adSold").value);
- if(!name||!number||!company||!model||!category||![purchasePrice,price,stock,sold].every(Number.isFinite)||purchasePrice<0||price<0||stock<0||sold<0||!Number.isInteger(stock)||!Number.isInteger(sold)){alert("أكمل بيانات القطعة وتأكد من الأسعار والكميات.");return}
- if(products.some(p=>String(p.number).toLowerCase()===number.toLowerCase()&&p.id!==id)){alert("رقم القطعة مستخدم مسبقاً.");return}
- const item={id:id||Date.now(),name,number,company,make:company,model,year,category,purchasePrice,price,stock,sold,icon:"⚙"};
- if(id){const i=products.findIndex(p=>p.id===id);if(i<0)return;products[i]={...products[i],...item}}else products.unshift(item);
- saveData("map_employee_products",products);adminRenderProducts();refreshStore();alert("تم حفظ بيانات القطعة.");
+function adminEditProductPrices(id){
+ products=readStorage("map_employee_products",products);
+ const p=products.find(x=>String(x.id)===String(id));if(!p)return;
+ const buy=prompt("أدخل سعر الشراء الجديد للقطعة:",Number(p.purchasePrice||0));
+ if(buy===null)return;
+ const sell=prompt("أدخل سعر البيع الجديد للقطعة:",Number(p.price||0));
+ if(sell===null)return;
+ const purchasePrice=Number(buy),price=Number(sell);
+ if(!Number.isFinite(purchasePrice)||purchasePrice<0||!Number.isFinite(price)||price<0){alert("أدخل أسعاراً صحيحة لا تقل عن صفر.");return}
+ p.purchasePrice=purchasePrice;p.price=price;
+ saveData("map_employee_products",products);
+ adminFilterProducts();
+ refreshStore();
+ alert("تم تحديث سعر الشراء والبيع فقط.");
 }
-function adminEditProduct(id){
- const p=products.find(x=>x.id===id);if(!p)return;
- const values={adProductId:p.id,adName:p.name,adNumber:p.number,adCompany:p.company||p.make,adModel:p.model,adYear:p.year,adCategory:p.category,adPurchase:p.purchasePrice||0,adPrice:p.price,adStock:p.stock||0,adSold:p.sold||0};
- Object.entries(values).forEach(([k,v])=>document.getElementById(k).value=v);
- document.getElementById("adName").scrollIntoView({behavior:"smooth",block:"center"});
-}
-function adminClearProduct(){["adProductId","adName","adNumber","adCompany","adModel","adYear","adCategory","adPurchase","adPrice","adStock","adSold"].forEach(id=>{const e=document.getElementById(id);if(e)e.value=""})}
 function adminRenderOrders(tab){
  const b=document.getElementById("adminSectionBody");if(!b)return;
  const tabs=[["new","الطلبات الجديدة"],["current","الطلبات الحالية"],["success","الطلبات الناجحة"]];
