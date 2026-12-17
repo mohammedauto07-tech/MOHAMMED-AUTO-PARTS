@@ -99,6 +99,100 @@ button{cursor:pointer}
 .portal-user{font-size:13px;color:var(--muted);margin:8px 0}
 .portal-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .logout-btn{color:#9b5c4e;border-color:#dfc9c1}
+
+/* بوابة العميل الجديدة */
+.customer-portal{padding-top:25px;padding-bottom:45px}
+.customer-hero{
+ position:relative;overflow:hidden;
+ background:linear-gradient(135deg,#fffefa 0%,#f5efdf 55%,#e8d7b4 100%);
+ border:1px solid #dfc995;border-radius:25px;padding:27px 25px;
+ box-shadow:0 16px 35px rgba(168,139,82,.13),inset 0 1px 0 white;
+}
+.customer-hero:before,.customer-hero:after{
+ content:"";position:absolute;border-radius:50%;pointer-events:none;
+}
+.customer-hero:before{width:220px;height:220px;border:1px solid rgba(185,154,93,.2);left:-75px;top:-100px}
+.customer-hero:after{width:150px;height:150px;border:1px solid rgba(185,154,93,.18);left:-35px;top:-65px}
+.customer-hero h2{font-size:25px;color:#927344;margin:0 0 8px}
+.customer-hero p{font-size:13px;color:#8f8779;margin:0;line-height:1.9}
+.customer-welcome-label{font-size:10px;letter-spacing:2px;color:#a88b52;font-weight:bold;margin-bottom:8px}
+.customer-menu{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;margin-top:22px;
+}
+.customer-tile{
+ min-height:190px;position:relative;overflow:hidden;
+ background:linear-gradient(145deg,#fffefa,#f7f1e4);
+ border:1px solid #e4d6b8;border-radius:22px;
+ padding:18px 15px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ text-align:center;cursor:pointer;color:var(--text);
+ box-shadow:0 10px 20px rgba(168,139,82,.09),inset 0 1px 0 #fff;
+ transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.customer-tile:active{transform:scale(.97)}
+.customer-tile:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 15px 28px rgba(168,139,82,.16)}
+.customer-tile h3{font-size:16px;color:#8e7449;margin:9px 0 3px}
+.customer-tile p{font-size:11px;color:var(--muted);margin:0}
+.customer-icon{
+ width:88px;height:78px;display:grid;place-items:center;position:relative;
+ color:#a88b52;filter:drop-shadow(0 8px 5px rgba(140,108,53,.16));
+}
+.customer-icon svg{width:76px;height:76px;overflow:visible}
+.customer-tile.cart-tile{
+ background:linear-gradient(145deg,#fffefa,#f2e5c8,#fffaf0);
+ border:1px solid #c9a866;
+ box-shadow:0 0 0 3px rgba(216,189,131,.12),0 12px 28px rgba(168,139,82,.17);
+}
+.cart-tile .customer-icon{animation:cartGlow 2.1s ease-in-out infinite}
+.cart-tile .customer-icon:before{
+ content:"";position:absolute;inset:4px;border-radius:50%;
+ background:radial-gradient(circle,rgba(255,238,188,.85),rgba(216,189,131,.12) 55%,transparent 72%);
+ animation:lightPulse 2.1s ease-in-out infinite;z-index:0;
+}
+.cart-tile svg{position:relative;z-index:1}
+.cart-tile h3{font-size:18px;color:#9b7940}
+.cart-tile .cart-callout{
+ display:inline-block;margin-top:8px;padding:7px 13px;border-radius:30px;
+ background:linear-gradient(135deg,#d8bd83,#a88b52);color:white;font-size:11px;font-weight:bold;
+ box-shadow:0 4px 12px rgba(168,139,82,.22);
+}
+@keyframes cartGlow{
+ 0%,100%{transform:translateY(0) scale(1);filter:drop-shadow(0 5px 4px rgba(140,108,53,.13))}
+ 50%{transform:translateY(-5px) scale(1.08);filter:drop-shadow(0 0 13px rgba(218,181,105,.9))}
+}
+@keyframes lightPulse{
+ 0%,100%{opacity:.35;transform:scale(.88)}
+ 50%{opacity:1;transform:scale(1.13)}
+}
+.customer-subpage{display:none;margin-top:22px}
+.customer-subpage.active{display:block}
+.customer-subpage .portal-card{margin:0;padding:22px;border-radius:20px;box-shadow:0 9px 24px rgba(168,139,82,.07)}
+.customer-subhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px}
+.customer-subhead h2{font-size:19px;color:#947749;margin:0}
+.customer-back{border:1px solid #dfc995;background:#fffefa;color:#987b48;border-radius:10px;padding:8px 13px;font-size:12px}
+.customer-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.customer-field{margin-bottom:12px}
+.customer-field label{display:block;font-size:12px;color:#8f8779;margin-bottom:6px}
+.customer-field input{width:100%;padding:12px;border:1px solid #e5dcc9;border-radius:11px;background:#fffefa;color:#514a3e}
+.customer-field input:focus{outline:none;border-color:#c9aa6c;box-shadow:0 0 0 3px rgba(216,189,131,.15)}
+.customer-save{width:100%;margin-top:8px}
+.customer-order{
+ background:#fffefa;border:1px solid #eee5d4;border-radius:14px;
+ padding:15px;margin:12px 0;box-shadow:0 5px 13px rgba(168,139,82,.05)
+}
+.customer-order-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.customer-order h3{font-size:14px;margin:0;color:#8e7449}
+.order-status{font-size:11px;background:#f4eddd;color:#947749;padding:5px 10px;border-radius:20px}
+.customer-order p{font-size:12px;color:#8f8779;line-height:1.9;margin:9px 0}
+.order-track-steps{display:flex;align-items:center;gap:5px;margin:17px 0 8px}
+.order-step{flex:1;text-align:center;font-size:10px;color:#a69b87;position:relative}
+.order-step:before{content:"";display:block;width:13px;height:13px;border-radius:50%;background:#e8e1d3;margin:0 auto 7px;border:2px solid #e8e1d3}
+.order-step.done{color:#927344;font-weight:bold}
+.order-step.done:before{background:#c9aa6c;border-color:#c9aa6c;box-shadow:0 0 0 3px #f4ead4}
+.order-step.current:before{background:#fff;border-color:#a88b52;box-shadow:0 0 0 4px #f4ead4}
+.customer-empty{padding:28px 15px;text-align:center;background:#fffefa;border:1px dashed #d8bd83;border-radius:15px;color:#978d7c;font-size:13px;line-height:2}
+.customer-empty-icon{font-size:35px;margin-bottom:8px;color:#c2a66f}
+.customer-account-note{font-size:11px;color:#a09685;line-height:1.8;margin-top:12px}
+.customer-count-badge{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:30px;background:#a88b52;color:white;font-size:11px;margin-right:5px}
 @media(max-width:850px){
 .products{grid-template-columns:repeat(2,1fr)}
 .filter-grid{grid-template-columns:repeat(2,1fr)}
@@ -124,6 +218,21 @@ button{cursor:pointer}
 .footer-links{gap:18px}
 .locations-grid{grid-template-columns:1fr}
 .hero-art img{max-height:300px}
+.customer-portal{padding-top:18px}
+.customer-hero{padding:22px 18px;border-radius:20px}
+.customer-hero h2{font-size:21px}
+.customer-menu{gap:11px;margin-top:16px}
+.customer-tile{min-height:165px;padding:13px 8px;border-radius:18px}
+.customer-icon{width:72px;height:68px}
+.customer-icon svg{width:66px;height:66px}
+.customer-tile h3{font-size:14px}
+.customer-tile p{font-size:10px}
+.cart-tile h3{font-size:15px}
+.cart-tile .cart-callout{font-size:10px;padding:6px 10px}
+.customer-form-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+.cart-tile .customer-icon,.cart-tile .customer-icon:before{animation:none}
 }
 </style>
 </head>
@@ -146,8 +255,7 @@ button{cursor:pointer}
 <div class="container">
 
 <div class="hero-art">
- <img src="./a_clean_modern_warmly_lit_promotional_storyboard.png"
- alt="الراجحي دليفري - رحلة الطلب والتوصيل">
+ <img src="./a_clean_modern_warmly_lit_promotional_storyboard.png" alt="رحلة الطلب والتوصيل">
 </div>
 
 <div class="hero-label-wrap">
@@ -205,28 +313,20 @@ button{cursor:pointer}
 </section>
 
 <section class="section location-section" id="branches">
- <div class="section-head">
-  <div><div class="eyebrow">OUR BRANCHES</div><h2>فروعنا</h2><p>تعرّف على فروعنا ومواقعها الجغرافية</p></div>
- </div>
- <div class="locations-grid" id="branchesGrid">
-  <div class="location-note">ستظهر فروعنا وعناوينها ومواقعها هنا بعد إضافتها من الإدارة.</div>
- </div>
+ <div class="section-head"><div><div class="eyebrow">OUR BRANCHES</div><h2>فروعنا</h2><p>تعرّف على فروعنا ومواقعها الجغرافية</p></div></div>
+ <div class="locations-grid" id="branchesGrid"><div class="location-note">ستظهر فروعنا وعناوينها ومواقعها هنا بعد إضافتها من الإدارة.</div></div>
 </section>
 
 <section class="section location-section" id="workshops">
- <div class="section-head">
-  <div><div class="eyebrow">OUR WORKSHOPS</div><h2>ورش الصيانة</h2><p>تعرّف على ورشنا وخدماتها ومواقعها</p></div>
- </div>
- <div class="locations-grid" id="workshopsGrid">
-  <div class="location-note">ستظهر ورشنا وخدماتها وعناوينها هنا بعد إضافتها من الإدارة.</div>
- </div>
+ <div class="section-head"><div><div class="eyebrow">OUR WORKSHOPS</div><h2>ورش الصيانة</h2><p>تعرّف على ورشنا وخدماتها ومواقعها</p></div></div>
+ <div class="locations-grid" id="workshopsGrid"><div class="location-note">ستظهر ورشنا وخدماتها وعناوينها هنا بعد إضافتها من الإدارة.</div></div>
 </section>
 
 </div>
 </main>
 
 <section class="portal-screen" id="portalScreen">
- <div class="container">
+ <div class="container" id="portalContainer">
   <div class="portal-top">
    <div>
     <div class="eyebrow" id="portalEyebrow">CUSTOMER PORTAL</div>
@@ -258,10 +358,7 @@ button{cursor:pointer}
 
 <div class="modal" id="loginModal">
  <div class="modal-card">
-  <div class="modal-head">
-   <h2 id="loginTitle">تسجيل الدخول</h2>
-   <button class="close" onclick="closeModal('loginModal')">×</button>
-  </div>
+  <div class="modal-head"><h2 id="loginTitle">تسجيل الدخول</h2><button class="close" onclick="closeModal('loginModal')">×</button></div>
   <p class="notice" id="loginDescription"></p>
   <label>رقم الجوال</label>
   <input id="loginPhone" type="tel" placeholder="05xxxxxxxx" autocomplete="tel">
@@ -278,7 +375,7 @@ button{cursor:pointer}
   <div id="cartItems"></div>
   <div class="total"><span>الإجمالي</span><span id="cartTotal">0.00 ر.س</span></div>
   <button class="btn btn-gold" onclick="checkout()">إتمام الطلب</button>
-  <p class="notice">تبقى اختياراتك محفوظة على نفس الجهاز والمتصفح حتى تسجيل الدخول.</p>
+  <p class="notice">تبقى اختياراتك محفوظة على نفس الجهاز والمتصفح.</p>
  </div>
 </div>
 
@@ -305,12 +402,21 @@ const carData={
 
 const DEMO_PHONE="05012312312";
 const DEMO_CODE="123456";
-
 let cart=JSON.parse(localStorage.getItem("map_cart")||"[]");
 let loginRole="customer";
 let currentUser=null;
 let selectedMake="",selectedModel="",selectedYear="";
+let pendingCheckout=false;
 
+function readStorage(key,fallback){
+ try{return JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback))}
+ catch(e){return fallback}
+}
+function saveData(key,value){localStorage.setItem(key,JSON.stringify(value))}
+function getCustomer(){
+ return readStorage("map_customer_profile",{name:"",phone:DEMO_PHONE,email:""});
+}
+function getOrders(){return readStorage("map_customer_orders",[])}
 function goToSection(id){
  const el=document.getElementById(id);
  if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
@@ -326,10 +432,8 @@ function productCard(p){
  return `<article class="product">
  <div class="product-image">${p.icon}</div>
  <div class="product-info">
- <span class="tag">${p.category}</span>
- <h3>${p.name}</h3>
- <p>رقم القطعة: ${p.number}</p>
- <p>${p.make} ${p.model} ${p.year}</p>
+ <span class="tag">${p.category}</span><h3>${p.name}</h3>
+ <p>رقم القطعة: ${p.number}</p><p>${p.make} ${p.model} ${p.year}</p>
  <div class="price">${p.price.toFixed(2)} ر.س</div>
  <button class="btn btn-gold" onclick="addToCart(${p.id})">أضف إلى السلة</button>
  </div></article>`;
@@ -343,45 +447,34 @@ function renderBest(){renderGrid("bestGrid",products.filter(p=>bestSellers.inclu
 function switchTab(id,button){
  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
- button.classList.add("active");
- document.getElementById(id).classList.add("active");
+ button.classList.add("active");document.getElementById(id).classList.add("active");
 }
 function initCarFilter(){
  const select=document.getElementById("makeSelect");
  Object.keys(carData).forEach(make=>select.add(new Option(make,make)));
 }
 function selectMake(){
- selectedMake=document.getElementById("makeSelect").value;
- selectedModel="";selectedYear="";
- const model=document.getElementById("modelSelect");
- const year=document.getElementById("yearSelect");
- const part=document.getElementById("partSelect");
- model.innerHTML='<option value="">اختر السيارة</option>';
- year.innerHTML='<option value="">اختر الموديل</option>';
- part.innerHTML='<option value="">كل القطع</option>';
+ selectedMake=document.getElementById("makeSelect").value;selectedModel="";selectedYear="";
+ const model=document.getElementById("modelSelect"),year=document.getElementById("yearSelect"),part=document.getElementById("partSelect");
+ model.innerHTML='<option value="">اختر السيارة</option>';year.innerHTML='<option value="">اختر الموديل</option>';part.innerHTML='<option value="">كل القطع</option>';
  model.disabled=!selectedMake;year.disabled=true;part.disabled=true;
  if(selectedMake)Object.keys(carData[selectedMake]).forEach(m=>model.add(new Option(m,m)));
  renderCarParts();
 }
 function selectModel(){
- selectedModel=document.getElementById("modelSelect").value;
- selectedYear="";
- const year=document.getElementById("yearSelect");
- const part=document.getElementById("partSelect");
- year.innerHTML='<option value="">اختر الموديل</option>';
- part.innerHTML='<option value="">كل القطع</option>';
+ selectedModel=document.getElementById("modelSelect").value;selectedYear="";
+ const year=document.getElementById("yearSelect"),part=document.getElementById("partSelect");
+ year.innerHTML='<option value="">اختر الموديل</option>';part.innerHTML='<option value="">كل القطع</option>';
  year.disabled=!selectedModel;part.disabled=true;
  if(selectedModel)carData[selectedMake][selectedModel].forEach(y=>year.add(new Option(y,y)));
  renderCarParts();
 }
 function selectYear(){
  selectedYear=document.getElementById("yearSelect").value;
- const part=document.getElementById("partSelect");
- part.innerHTML='<option value="">كل القطع</option>';
+ const part=document.getElementById("partSelect");part.innerHTML='<option value="">كل القطع</option>';
  const matching=products.filter(p=>p.make===selectedMake&&p.model===selectedModel&&p.year===selectedYear);
  [...new Set(matching.map(p=>p.category))].forEach(c=>part.add(new Option(c,c)));
- part.disabled=!selectedYear;
- renderCarParts();
+ part.disabled=!selectedYear;renderCarParts();
 }
 function renderCarParts(){
  const category=document.getElementById("partSelect").value;
@@ -405,42 +498,52 @@ function searchProducts(){
  renderGrid("searchResults",result);
 }
 function addToCart(id){
- const p=products.find(x=>x.id===id);
- const old=cart.find(x=>x.id===id);
- if(old)old.qty++;
- else cart.push({id:p.id,name:p.name,price:p.price,qty:1});
- saveCart();
- alert("تمت إضافة القطعة إلى سلتك.");
+ const p=products.find(x=>x.id===id),old=cart.find(x=>x.id===id);
+ if(old)old.qty++;else cart.push({id:p.id,name:p.name,price:p.price,qty:1});
+ saveCart();alert("تمت إضافة القطعة إلى سلتك.");
 }
-function openCart(){
- renderCart();
- document.getElementById("cartModal").classList.add("open");
-}
+function openCart(){renderCart();document.getElementById("cartModal").classList.add("open")}
 function renderCart(){
- const area=document.getElementById("cartItems");
- area.innerHTML="";
+ const area=document.getElementById("cartItems");area.innerHTML="";
  if(!cart.length)area.innerHTML='<div class="empty">سلتك فارغة حالياً.</div>';
  cart.forEach(item=>{
-  const row=document.createElement("div");
-  row.className="cart-row";
+  const row=document.createElement("div");row.className="cart-row";
   row.innerHTML=`<span>${item.name}<br><small>${item.price} ر.س × ${item.qty}</small></span><span><b>${(item.price*item.qty).toFixed(2)} ر.س</b><br><button onclick="removeItem(${item.id})">حذف</button></span>`;
   area.appendChild(row);
  });
  document.getElementById("cartTotal").textContent=cart.reduce((s,i)=>s+i.price*i.qty,0).toFixed(2)+" ر.س";
 }
 function removeItem(id){cart=cart.filter(i=>i.id!==id);saveCart();renderCart()}
+
 function checkout(){
  if(!cart.length){alert("السلة فارغة.");return}
- closeModal("cartModal");openLogin("customer");
+ closeModal("cartModal");
+ if(!currentUser||currentUser.role!=="customer"){
+  pendingCheckout=true;openLogin("customer");return;
+ }
+ createCustomerOrder();
+}
+function createCustomerOrder(){
+ if(!cart.length){alert("السلة فارغة.");return}
+ const orders=getOrders();
+ const order={
+  id:"MAP-"+Date.now().toString().slice(-8),
+  date:new Date().toLocaleDateString("ar-SA"),
+  items:cart.map(i=>({...i})),
+  total:cart.reduce((s,i)=>s+i.price*i.qty,0),
+  status:"قيد التجهيز",
+  stage:1
+ };
+ orders.unshift(order);saveData("map_customer_orders",orders);
+ cart=[];saveCart();pendingCheckout=false;
+ renderCustomerOrders();
+ showCustomerPage("orders");
+ alert("تم إنشاء طلبك التجريبي بنجاح.");
 }
 function openLogin(role){
  loginRole=role;
  const titles={customer:"دخول العميل",employee:"دخول الموظفين",admin:"دخول الإدارة"};
- const desc={
-  customer:"سجل الدخول لمتابعة طلبك وإتمام الشراء.",
-  employee:"هذه المنطقة للموظفين المعتمدين.",
-  admin:"هذه المنطقة مخصصة لمالك التطبيق."
- };
+ const desc={customer:"سجل الدخول لمتابعة طلبك وإتمام الشراء.",employee:"هذه المنطقة للموظفين المعتمدين.",admin:"هذه المنطقة مخصصة لمالك التطبيق."};
  document.getElementById("loginTitle").textContent=titles[role];
  document.getElementById("loginDescription").textContent=desc[role];
  document.getElementById("loginPhone").value="";
@@ -450,135 +553,225 @@ function openLogin(role){
 function submitLogin(){
  const phone=document.getElementById("loginPhone").value.trim().replace(/\s/g,"");
  const code=document.getElementById("loginCode").value.trim();
-
- if(!phone||!code){
-  alert("أدخل رقم الجوال ورمز التحقق.");
-  return;
- }
-
- if(phone!==DEMO_PHONE||code!==DEMO_CODE){
-  alert("رقم الجوال أو رمز التحقق غير صحيح.");
-  return;
- }
+ if(!phone||!code){alert("أدخل رقم الجوال ورمز التحقق.");return}
+ if(phone!==DEMO_PHONE||code!==DEMO_CODE){alert("رقم الجوال أو رمز التحقق غير صحيح.");return}
 
  const portals={
   customer:{
-   eyebrow:"CUSTOMER PORTAL",
-   title:"بوابة العميل",
+   eyebrow:"CUSTOMER PORTAL",title:"بوابة العميل",
    welcome:"مرحباً بك في MOHAMMED AUTO PARTS",
-   description:"تم تسجيل دخولك إلى حساب العميل التجريبي.",
-   content:`
-    <div class="portal-card">
-     <h3>حسابي</h3>
-     <p>رقم الجوال: ${DEMO_PHONE}</p>
-     <p>حالة الحساب: نشط تجريبياً</p>
-    </div>
-    <div class="portal-card">
-     <h3>سلة المشتريات</h3>
-     <p>عدد القطع في سلتك: ${cart.reduce((s,i)=>s+i.qty,0)}</p>
-     <button class="btn btn-outline" onclick="openCart()">عرض السلة</button>
-    </div>
-    <div class="portal-card">
-     <h3>طلباتي</h3>
-     <p>لا توجد طلبات تجريبية حتى الآن.</p>
-    </div>
-    <div class="portal-card">
-     <h3>متابعة الطلبات</h3>
-     <p>ستظهر هنا مراحل تجهيز وشحن وتسليم طلباتك.</p>
-    </div>
-   `
+   description:"كل ما تحتاجه لإدارة حسابك ومشترياتك في مكان واحد.",
+   content:""
   },
   employee:{
-   eyebrow:"EMPLOYEE PORTAL",
-   title:"بوابة الموظفين",
+   eyebrow:"EMPLOYEE PORTAL",title:"بوابة الموظفين",
    welcome:"مرحباً بك في بوابة الموظفين",
    description:"تم تسجيل دخول الموظف التجريبي بنجاح.",
-   content:`
-    <div class="portal-card">
-     <h3>إدارة المنتجات</h3>
-     <p>إضافة المنتجات وتعديل بياناتها وأرقام القطع.</p>
-    </div>
-    <div class="portal-card">
-     <h3>المخزون</h3>
-     <p>الاطلاع على كميات المنتجات المتوفرة.</p>
-    </div>
-    <div class="portal-card">
-     <h3>الطلبات</h3>
-     <p>عرض الطلبات وتجهيزها ومتابعة حالتها.</p>
-    </div>
-   `
+   content:`<div class="portal-card"><h3>إدارة المنتجات</h3><p>إضافة المنتجات وتعديل بياناتها وأرقام القطع.</p></div>
+   <div class="portal-card"><h3>المخزون</h3><p>الاطلاع على كميات المنتجات المتوفرة.</p></div>
+   <div class="portal-card"><h3>الطلبات</h3><p>عرض الطلبات وتجهيزها ومتابعة حالتها.</p></div>`
   },
   admin:{
-   eyebrow:"ADMIN PORTAL",
-   title:"بوابة الإدارة",
+   eyebrow:"ADMIN PORTAL",title:"بوابة الإدارة",
    welcome:"مرحباً بك في لوحة إدارة المتجر",
    description:"تم تسجيل دخول الإدارة التجريبي بنجاح.",
-   content:`
-    <div class="portal-card">
-     <h3>إدارة المنتجات والمخزون</h3>
-     <p>متابعة المنتجات والكميات والأسعار.</p>
-    </div> 
-    <div class="portal-card">
-     <h3>إدارة الطلبات والفواتير</h3>
-     <p>متابعة الطلبات والفواتير التجريبية.</p>
-    </div>
-    <div class="portal-card">
-     <h3>إدارة العملاء والموظفين</h3>
-     <p>عرض حسابات العملاء والموظفين.</p>
-    </div>
-    <div class="portal-card">
-     <h3>إعدادات المتجر</h3>
-     <p>إدارة إعدادات المتجر والفروع والورش.</p>
-    </div>
-   `
+   content:`<div class="portal-card"><h3>إدارة المنتجات والمخزون</h3><p>متابعة المنتجات والكميات والأسعار.</p></div>
+   <div class="portal-card"><h3>إدارة الطلبات والفواتير</h3><p>متابعة الطلبات والفواتير التجريبية.</p></div>
+   <div class="portal-card"><h3>إدارة العملاء والموظفين</h3><p>عرض حسابات العملاء والموظفين.</p></div>
+   <div class="portal-card"><h3>إعدادات المتجر</h3><p>إدارة إعدادات المتجر والفروع والورش.</p></div>`
   }
  };
-
  const portal=portals[loginRole];
- if(!portal){
-  alert("نوع الدخول غير معروف.");
-  return;
- }
-
+ if(!portal){alert("نوع الدخول غير معروف.");return}
  currentUser={phone:DEMO_PHONE,role:loginRole};
-
  document.getElementById("portalEyebrow").textContent=portal.eyebrow;
  document.getElementById("portalTitle").textContent=portal.title;
  document.getElementById("portalWelcome").textContent=portal.welcome;
  document.getElementById("portalDescription").textContent=portal.description;
  document.getElementById("portalContent").innerHTML=portal.content;
  document.getElementById("portalUser").textContent="الجوال: "+DEMO_PHONE+" | دخول تجريبي";
-
  closeModal("loginModal");
  document.getElementById("homePage").style.display="none";
  document.getElementById("portalScreen").classList.add("active");
+ document.getElementById("portalContainer").classList.toggle("customer-portal",loginRole==="customer");
+ if(loginRole==="customer"){
+  buildCustomerPortal();
+  if(pendingCheckout&&cart.length){createCustomerOrder()}
+ }
  window.scrollTo(0,0);
 }
+
+/* بناء بوابة العميل */
+function buildCustomerPortal(){
+ const profile=getCustomer();
+ const orders=getOrders();
+ document.getElementById("portalEyebrow").textContent="CUSTOMER EXPERIENCE";
+ document.getElementById("portalTitle").textContent="بوابة العميل";
+ document.getElementById("portalWelcome").textContent="مرحباً بك في حسابك";
+ document.getElementById("portalDescription").textContent="تسوق، تابع طلباتك، وتحكم في بيانات حسابك بسهولة.";
+ document.getElementById("portalUser").textContent="أهلاً "+(profile.name||"بك")+" | "+profile.phone;
+ document.getElementById("portalContent").innerHTML=`
+ <div class="customer-hero">
+  <div class="customer-welcome-label">MOHAMMED AUTO PARTS · MY ACCOUNT</div>
+  <h2>كل مشترياتك في مكان واحد</h2>
+  <p>مرحباً ${escapeHTML(profile.name||"بك")}، يسعدنا خدمتك. اختر القسم الذي تريد الدخول إليه.</p>
+ </div>
+ <div class="customer-menu">
+  <button class="customer-tile cart-tile" onclick="customerCart()">
+   <span class="customer-icon">
+    <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+     <path d="M13 19h10l9 47h43l12-34H27" stroke="#A88B52" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+     <path d="M35 42h46M39 53h38" stroke="#D8BD83" stroke-width="3" stroke-linecap="round"/>
+     <circle cx="40" cy="77" r="7" fill="#A88B52"/><circle cx="71" cy="77" r="7" fill="#A88B52"/>
+     <path d="M48 17l5-7 5 7M65 17l5-7 5 7" stroke="#D8BD83" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+   </span>
+   <h3>سلة مشترياتي <span class="customer-count-badge">${cart.reduce((s,i)=>s+i.qty,0)}</span></h3>
+   <p>راجع القطع التي اخترتها</p>
+   <span class="cart-callout">إتمام عملية الشراء</span>
+  </button>
+  <button class="customer-tile" onclick="showCustomerPage('account')">
+   <span class="customer-icon">
+    <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+     <circle cx="50" cy="34" r="19" fill="#E9D9B5" stroke="#A88B52" stroke-width="3"/>
+     <path d="M17 87c2-19 15-30 33-30s31 11 33 30" fill="#F3E8D0" stroke="#A88B52" stroke-width="4" stroke-linecap="round"/>
+     <path d="M42 34h16M50 26v16" stroke="#A88B52" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+   </span>
+   <h3>حسابي</h3><p>بياناتك الشخصية وتعديلها</p>
+  </button>
+  <button class="customer-tile" onclick="showCustomerPage('orders')">
+   <span class="customer-icon">
+    <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+     <path d="M18 36l32-18 32 18v43H18V36z" fill="#F1E5CC" stroke="#A88B52" stroke-width="3" stroke-linejoin="round"/>
+     <path d="M18 36l32 18 32-18M50 54v25" stroke="#A88B52" stroke-width="3" stroke-linejoin="round"/>
+     <path d="M34 27l32 18" stroke="#D8BD83" stroke-width="3"/>
+    </svg>
+   </span>
+   <h3>طلباتي <span class="customer-count-badge">${orders.length}</span></h3><p>جميع طلباتك السابقة والحالية</p>
+  </button>
+  <button class="customer-tile" onclick="showCustomerPage('tracking')">
+   <span class="customer-icon">
+    <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+     <path d="M50 88s29-27 29-51a29 29 0 10-58 0c0 24 29 51 29 51z" fill="#F1E5CC" stroke="#A88B52" stroke-width="3"/>
+     <circle cx="50" cy="37" r="11" fill="#fffefa" stroke="#A88B52" stroke-width="3"/>
+     <path d="M23 83h54" stroke="#D8BD83" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+   </span>
+   <h3>متابعة الطلب</h3><p>تابع حالة طلبك ومراحل التوصيل</p>
+  </button>
+ </div>
+ <div class="customer-subpage" id="customerAccountPage">
+  <div class="portal-card">
+   <div class="customer-subhead"><h2>حسابي</h2><button class="customer-back" onclick="backCustomerHome()">رجوع</button></div>
+   <div class="customer-field"><label>اسم العميل</label><input id="profileName" type="text" maxlength="70" placeholder="اكتب اسمك" value="${escapeAttr(profile.name)}"></div>
+   <div class="customer-form-grid">
+    <div class="customer-field"><label>رقم الجوال</label><input id="profilePhone" type="tel" value="${escapeAttr(profile.phone)}" readonly></div>
+    <div class="customer-field"><label>البريد الإلكتروني</label><input id="profileEmail" type="email" maxlength="120" placeholder="example@email.com" value="${escapeAttr(profile.email)}"></div>
+   </div>
+   <button class="btn btn-gold customer-save" onclick="saveCustomerProfile()">حفظ التعديلات</button>
+   <p class="customer-account-note">رقم الجوال مرتبط ببيانات الدخول التجريبية ولا يمكن تغييره من هذه الصفحة حالياً.</p>
+  </div>
+ </div>
+ <div class="customer-subpage" id="customerOrdersPage">
+  <div class="portal-card">
+   <div class="customer-subhead"><h2>طلباتي</h2><button class="customer-back" onclick="backCustomerHome()">رجوع</button></div>
+   <div id="customerOrdersList"></div>
+  </div>
+ </div>
+ <div class="customer-subpage" id="customerTrackingPage">
+  <div class="portal-card">
+   <div class="customer-subhead"><h2>متابعة الطلب</h2><button class="customer-back" onclick="backCustomerHome()">رجوع</button></div>
+   <div id="customerTrackingList"></div>
+  </div>
+ </div>`;
+ renderCustomerOrders();
+ renderCustomerTracking();
+}
+function escapeHTML(value){
+ return String(value||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function escapeAttr(value){return escapeHTML(value)}
+function showCustomerPage(page){
+ document.querySelectorAll(".customer-subpage").forEach(el=>el.classList.remove("active"));
+ const ids={account:"customerAccountPage",orders:"customerOrdersPage",tracking:"customerTrackingPage"};
+ if(ids[page])document.getElementById(ids[page]).classList.add("active");
+ if(page==="orders")renderCustomerOrders();
+ if(page==="tracking")renderCustomerTracking();
+ const menu=document.querySelector(".customer-menu");
+ if(menu)menu.style.display="none";
+ const hero=document.querySelector(".customer-hero");
+ if(hero)hero.style.display="none";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function backCustomerHome(){
+ document.querySelectorAll(".customer-subpage").forEach(el=>el.classList.remove("active"));
+ const menu=document.querySelector(".customer-menu"),hero=document.querySelector(".customer-hero");
+ if(menu)menu.style.display="grid";
+ if(hero)hero.style.display="block";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function saveCustomerProfile(){
+ const name=document.getElementById("profileName").value.trim();
+ const email=document.getElementById("profileEmail").value.trim();
+ if(!name){alert("يرجى كتابة اسم العميل.");return}
+ if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert("يرجى إدخال بريد إلكتروني صحيح.");return}
+ const profile={...getCustomer(),name,email};
+ saveData("map_customer_profile",profile);
+ document.getElementById("portalUser").textContent="أهلاً "+name+" | "+profile.phone;
+ alert("تم حفظ بيانات حسابك على هذا الجهاز.");
+}
+function customerCart(){
+ openCart();
+}
+function renderCustomerOrders(){
+ const area=document.getElementById("customerOrdersList");
+ if(!area)return;
+ const orders=getOrders();
+ if(!orders.length){
+  area.innerHTML='<div class="customer-empty"><div class="customer-empty-icon">◇</div>لا توجد طلبات حتى الآن.<br>عندما تنشئ طلباً جديداً سيظهر هنا.</div>';
+  return;
+ }
+ area.innerHTML=orders.map(o=>`
+ <div class="customer-order">
+  <div class="customer-order-top"><h3>طلب رقم ${escapeHTML(o.id)}</h3><span class="order-status">${escapeHTML(o.status)}</span></div>
+  <p>التاريخ: ${escapeHTML(o.date)}<br>عدد القطع: ${o.items.reduce((s,i)=>s+i.qty,0)}<br>الإجمالي: ${Number(o.total).toFixed(2)} ر.س</p>
+  <button class="btn btn-outline" onclick="showCustomerPage('tracking')">متابعة هذا الطلب</button>
+ </div>`).join("");
+}
+function renderCustomerTracking(){
+ const area=document.getElementById("customerTrackingList");
+ if(!area)return;
+ const orders=getOrders();
+ if(!orders.length){
+  area.innerHTML='<div class="customer-empty"><div class="customer-empty-icon">⌖</div>لا توجد طلبات لمتابعتها حالياً.</div>';
+  return;
+ }
+ area.innerHTML=orders.map(o=>{
+  const stages=["تم استلام الطلب","قيد التجهيز","خرج للتوصيل","تم التسليم"];
+  const stage=Math.max(1,Math.min(4,Number(o.stage)||1));
+  return `<div class="customer-order">
+   <div class="customer-order-top"><h3>طلب ${escapeHTML(o.id)}</h3><span class="order-status">${escapeHTML(o.status)}</span></div>
+   <p>تاريخ الطلب: ${escapeHTML(o.date)}</p>
+   <div class="order-track-steps">${stages.map((s,i)=>`<div class="order-step ${i+1<stage?"done":""} ${i+1===stage?"current":""}">${s}</div>`).join("")}</div>
+  </div>`;
+ }).join("");
+}
+
 function logout(){
- currentUser=null;
- showHome();
- alert("تم تسجيل الخروج.");
+ currentUser=null;pendingCheckout=false;showHome();alert("تم تسجيل الخروج.");
 }
 function showHome(){
  document.getElementById("homePage").style.display="block";
  document.getElementById("portalScreen").classList.remove("active");
- closeModal("loginModal");
- closeModal("cartModal");
- window.scrollTo(0,0);
+ document.getElementById("portalContainer").classList.remove("customer-portal");
+ closeModal("loginModal");closeModal("cartModal");window.scrollTo(0,0);
 }
-function closeModal(id){
- document.getElementById(id).classList.remove("open");
-}
+function closeModal(id){document.getElementById(id).classList.remove("open")}
 document.querySelectorAll(".modal").forEach(m=>{
- m.addEventListener("click",e=>{
-  if(e.target===m)m.classList.remove("open");
- });
+ m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open")});
 });
-renderOffers();
-renderBest();
-initCarFilter();
-renderCarParts();
-updateCartCount();
+renderOffers();renderBest();initCarFilter();renderCarParts();updateCartCount();
 </script>
 </body>
 </html>
