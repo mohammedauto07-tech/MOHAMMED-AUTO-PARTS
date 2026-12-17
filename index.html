@@ -658,6 +658,91 @@ function renderCustomerComplaints(){
  #portalContainer.customer-portal .cart-tile .cart-callout{animation:none!important}
 }
 
+
+
+/* ===== Customer portal: larger layout and remove bottom white gap ===== */
+#portalScreen:has(#portalContainer.customer-portal){
+  padding-top:0!important;
+  padding-bottom:0!important;
+  min-height:0!important;
+  margin-bottom:0!important;
+}
+#portalContainer.customer-portal{
+  width:100%!important;
+  max-width:none!important;
+  padding:12px 0 0!important;
+  margin:0 auto!important;
+}
+#portalContainer.customer-portal>.portal-card{
+  margin:0!important;
+  padding:18px 18px 0!important;
+  border-radius:0 0 28px 28px!important;
+}
+#portalContainer.customer-portal .customer-menu{
+  gap:24px 26px!important;
+  margin-top:30px!important;
+}
+#portalContainer.customer-portal .customer-tile{
+  min-height:clamp(245px,39vw,420px)!important;
+  padding:26px 20px!important;
+}
+#portalContainer.customer-portal .cart-tile{
+  min-height:clamp(275px,42vw,445px)!important;
+}
+#portalContainer.customer-portal .customer-scene{
+  margin:0 -18px 0!important;
+  min-height:170px;
+}
+#portalScreen:has(#portalContainer.customer-portal) + .site-footer{
+  margin-top:0!important;
+}
+@media(max-width:650px){
+  #portalContainer.customer-portal{
+    width:100%!important;
+    padding:6px 0 0!important;
+  }
+  #portalContainer.customer-portal>.portal-card{
+    padding:12px 12px 0!important;
+    border-radius:0 0 22px 22px!important;
+  }
+  #portalContainer.customer-portal .customer-menu{
+    gap:16px 14px!important;
+    margin-top:20px!important;
+  }
+  #portalContainer.customer-portal .customer-tile{
+    min-height:245px!important;
+    padding:18px 10px!important;
+    border-radius:26px!important;
+  }
+  #portalContainer.customer-portal .cart-tile{
+    min-height:275px!important;
+  }
+  #portalContainer.customer-portal .customer-tile h3{
+    font-size:clamp(17px,4.5vw,22px)!important;
+  }
+  #portalContainer.customer-portal .customer-tile p{
+    font-size:clamp(11px,3vw,14px)!important;
+  }
+  #portalContainer.customer-portal .customer-icon{
+    width:78px!important;height:78px!important;
+  }
+  #portalContainer.customer-portal .cart-tile .customer-icon{
+    width:112px!important;height:104px!important;
+  }
+  #portalContainer.customer-portal .cart-tile .cart-callout{
+    width:92%!important;
+    font-size:14px!important;
+    padding:12px 10px!important;
+  }
+  #portalContainer.customer-portal .customer-scene{
+    margin:0 -12px 0!important;
+    min-height:125px!important;
+  }
+  #portalScreen:has(#portalContainer.customer-portal) + .site-footer{
+    margin-top:0!important;
+  }
+}
+
 </style>
 </head>
 <body>
