@@ -743,6 +743,32 @@ function renderCustomerComplaints(){
   }
 }
 
+
+/* ===== Customer portal: remove the public footer and use the full screen ===== */
+#portalScreen:has(#portalContainer.customer-portal){
+  width:100%;
+  min-height:calc(100vh - 64px)!important;
+  min-height:calc(100dvh - 64px)!important;
+  padding:0!important;
+  margin:0!important;
+  overflow-x:hidden;
+}
+#portalContainer.customer-portal{
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+}
+#portalContainer.customer-portal>.portal-card{
+  width:100%;
+  min-height:100%;
+  margin:0!important;
+  border-radius:0!important;
+}
+#portalScreen:has(#portalContainer.customer-portal) + .site-footer{
+  display:none!important;
+}
+
 </style>
 </head>
 <body>
