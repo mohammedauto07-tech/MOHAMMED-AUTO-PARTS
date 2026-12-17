@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -160,6 +160,50 @@ button{cursor:pointer}
  50%{transform:translateY(-5px) scale(1.08);filter:drop-shadow(0 0 13px rgba(218,181,105,.9))}
 }
 @keyframes lightPulse{0%,100%{opacity:.35;transform:scale(.88)}50%{opacity:1;transform:scale(1.13)}}
+/* إبراز سلة مشتريات العميل بحركة وإضاءة مستمرة */
+.customer-tile.cart-tile{
+ min-height:215px;isolation:isolate;overflow:visible;
+ background:linear-gradient(145deg,#fffdf7 0%,#f8e8c5 42%,#fffaf0 100%);
+ border:2px solid #c49b4f;
+ box-shadow:0 0 0 3px rgba(219,181,99,.18),0 10px 24px rgba(157,111,35,.18),inset 0 1px 0 #fff;
+ animation:cartCardPulse 2.4s ease-in-out infinite;
+}
+.customer-tile.cart-tile:before{
+ content:"";position:absolute;inset:-5px;border-radius:26px;z-index:-1;pointer-events:none;
+ border:2px solid rgba(232,190,94,.0);box-shadow:0 0 0 0 rgba(232,190,94,0);
+ animation:cartHalo 2.4s ease-out infinite;
+}
+.customer-tile.cart-tile:after{
+ content:"";position:absolute;top:-45%;left:-70%;width:45%;height:190%;
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.78),transparent);
+ transform:rotate(24deg);pointer-events:none;z-index:0;
+ animation:cartShimmer 3.2s ease-in-out infinite;
+}
+.cart-tile .customer-icon{width:100px;height:92px;animation:cartIconBounce 1.8s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(205,153,54,.62))}
+.cart-tile .customer-icon svg{width:88px;height:88px}
+.cart-tile h3{font-size:19px;color:#80591d;margin:7px 0 2px}
+.cart-tile .customer-count-badge{min-width:30px;height:30px;font-size:14px;background:linear-gradient(145deg,#b98a35,#80551b);box-shadow:0 0 0 3px rgba(255,245,214,.9),0 0 16px rgba(214,164,65,.65);animation:countPop 1.5s ease-in-out infinite}
+.cart-tile .cart-callout{
+ position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ margin-top:12px;padding:11px 19px;border:1px solid #f8e5ad;border-radius:30px;
+ background:linear-gradient(135deg,#e7c879 0%,#b48632 48%,#80591e 100%);color:#fff;
+ font-size:13px;font-weight:bold;letter-spacing:.1px;
+ box-shadow:0 5px 0 #80591e,0 9px 20px rgba(143,96,25,.28),inset 0 1px 0 rgba(255,255,255,.65);
+ animation:checkoutGlow 1.8s ease-in-out infinite;
+}
+.cart-tile .cart-callout:before{content:"🛍";font-size:17px;line-height:1}
+.cart-tile .cart-main-action{position:relative;z-index:1;width:100%;border:0;background:transparent;color:inherit;display:flex;flex-direction:column;align-items:center;cursor:pointer;padding:0}
+.cart-tile .cart-checkout-button{position:relative;z-index:3;border:0;cursor:pointer;font:inherit}
+.cart-tile .cart-checkout-button:active{transform:translateY(3px);box-shadow:0 2px 0 #80591e,0 5px 12px rgba(143,96,25,.2)}
+@keyframes cartCardPulse{0%,100%{box-shadow:0 0 0 3px rgba(219,181,99,.16),0 10px 24px rgba(157,111,35,.16),inset 0 1px 0 #fff}50%{box-shadow:0 0 0 5px rgba(239,199,107,.27),0 0 30px rgba(224,174,73,.5),0 14px 30px rgba(157,111,35,.22),inset 0 1px 0 #fff}}
+@keyframes cartHalo{0%{transform:scale(.98);opacity:.85;box-shadow:0 0 0 0 rgba(232,190,94,.34)}75%,100%{transform:scale(1.045);opacity:0;box-shadow:0 0 0 12px rgba(232,190,94,0)}}
+@keyframes cartShimmer{0%,22%{left:-75%;opacity:0}38%{opacity:.9}62%,100%{left:140%;opacity:0}}
+@keyframes cartIconBounce{0%,100%{transform:translateY(0) rotate(0) scale(1)}35%{transform:translateY(-7px) rotate(-3deg) scale(1.07)}65%{transform:translateY(-2px) rotate(2deg) scale(1.03)}}
+@keyframes countPop{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+@keyframes checkoutGlow{0%,100%{filter:brightness(1);box-shadow:0 5px 0 #80591e,0 7px 15px rgba(143,96,25,.22),inset 0 1px 0 rgba(255,255,255,.65)}50%{filter:brightness(1.16);box-shadow:0 5px 0 #80591e,0 0 22px rgba(255,208,103,.82),inset 0 1px 0 rgba(255,255,255,.8)}}
+@media(max-width:560px){.customer-tile.cart-tile{min-height:190px}.cart-tile .customer-icon{width:82px;height:78px}.cart-tile .customer-icon svg{width:76px;height:76px}.cart-tile h3{font-size:15px}.cart-tile .cart-callout{font-size:11px;padding:9px 13px}}
+@media(prefers-reduced-motion:reduce){.customer-tile.cart-tile,.customer-tile.cart-tile:before,.customer-tile.cart-tile:after,.cart-tile .customer-icon,.cart-tile .customer-count-badge,.cart-tile .cart-callout{animation:none}}
+
 .customer-subpage,.employee-subpage{display:none;margin-top:22px}
 .customer-subpage.active,.employee-subpage.active{display:block}
 .customer-subpage .portal-card,.employee-subpage .portal-card{margin:0;padding:22px;border-radius:20px;box-shadow:0 9px 24px rgba(168,139,82,.07)}
@@ -403,110 +447,6 @@ function renderCustomerComplaints(){
 .admin-live-foot{font-size:11px;color:#8f8779;margin-top:12px}
 @media(max-width:760px){.admin-stock-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-stock-kpi{min-height:105px}.admin-stock-kpi strong{font-size:23px}}
 
-
-
-/* ===== EMPLOYEE PORTAL — premium black & gold visual theme ===== */
-#portalScreen:has(.employee-design){
-  min-height:100vh;padding:12px 0 26px;box-sizing:border-box;
-  background:
-    radial-gradient(ellipse at 50% 0%,rgba(255,250,238,.98),transparent 48%),
-    linear-gradient(145deg,#d8b98c 0%,#fff4e3 38%,#e4c89f 72%,#f9edda 100%);
-}
-#portalContainer.employee-portal{width:min(1120px,97%);max-width:1120px;padding-bottom:0}
-.employee-portal .portal-top{display:none}
-.employee-portal .portal-card{background:transparent;border:0;border-radius:0;padding:0;margin:0;box-shadow:none}
-.employee-portal #portalWelcome,.employee-portal #portalDescription{display:none}
-.employee-design{max-width:1180px;margin:0 auto;padding:0 10px 16px;color:#2b1b0d;font-family:Tahoma,Arial,sans-serif}
-.employee-brand{min-height:112px;display:flex;align-items:center;justify-content:center;gap:16px;position:relative;direction:ltr;margin:0 auto 16px}
-.employee-brand-emblem{width:100px;height:100px;flex:0 0 100px;border-radius:50%;display:grid;place-items:center;
-  background:linear-gradient(145deg,#fff4d1 0%,#e8b957 43%,#8e5516 100%);border:5px solid #d8a84c;
-  box-shadow:0 8px 16px #75440c55,inset 0 3px 6px #fff;font-size:57px;text-shadow:0 3px 3px #71430b88}
-.employee-brand-word{text-align:center;color:#99631c;text-shadow:1px 2px 0 #fff,2px 5px 5px #80501c66}
-.employee-brand-word strong{display:block;font-size:clamp(29px,5vw,55px);font-weight:1000;font-style:italic;letter-spacing:2px;line-height:1.08}
-.employee-brand-word span{display:block;font-size:clamp(14px,2.3vw,24px);font-weight:900;letter-spacing:5px;color:#513414;margin-top:4px}
-.employee-user-chip{position:absolute;right:0;top:0;direction:rtl;min-width:180px;text-align:center;padding:9px 17px;border:2px solid #f8df9a;border-radius:45px;
-  background:linear-gradient(145deg,#3c2b1b,#130d08);color:#ffe5a9;box-shadow:0 5px 12px #4b2c0b55}
-.employee-user-chip b,.employee-user-chip span{display:block}.employee-user-chip span{font-size:13px;color:#f4d18a;margin-top:3px}
-.employee-welcome-panel{max-width:820px;margin:8px auto 16px;padding:19px 20px 21px;text-align:center;color:#f8d991;
-  border:4px solid #d9ad57;border-radius:29px;background:linear-gradient(145deg,#17100a,#49321a 52%,#1d140b);
-  box-shadow:0 12px 24px #603a1055,inset 0 2px 5px #fff5;position:relative;overflow:hidden}
-.employee-welcome-panel:before{content:"";position:absolute;inset:6px;border:1px solid #e8c477;border-radius:22px;pointer-events:none}
-.employee-welcome-panel:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #e8c47733;border-radius:50%;left:-90px;top:-140px;box-shadow:0 0 0 18px #e8c47712,0 0 0 38px #e8c4770c}
-.employee-welcome-panel h1{position:relative;z-index:1;font-size:clamp(29px,5.5vw,51px);margin:5px 0 7px;color:#f6d48b;text-shadow:0 3px 8px #000}
-.employee-welcome-panel p{position:relative;z-index:1;margin:0;font-size:clamp(14px,2vw,20px);line-height:1.8;color:#fff1d5}
-.employee-welcome-panel .employee-crown{font-size:39px;line-height:1.1;text-shadow:0 3px 10px #d49a2b}
-.employee-section-label{width:max-content;max-width:96%;margin:0 auto 15px;padding:10px 27px;border:2px solid #b98028;border-radius:40px;
-  background:linear-gradient(180deg,#ffe9b4,#d89a36);box-shadow:0 6px 12px #7c4b1455,inset 0 2px 3px white;
-  color:#38230d;font-weight:1000;font-size:clamp(15px,2.2vw,21px);text-align:center}
-.employee-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 auto}
-.employee-tile{min-height:178px;display:flex;align-items:center;gap:12px;padding:17px 16px;position:relative;overflow:hidden;
-  border:3px solid #fff9ed;border-radius:25px;background:linear-gradient(145deg,#fff9ee 0%,#f5dfbd 67%,#e8c58e 100%);
-  box-shadow:0 12px 25px rgba(76,43,9,.2),inset 0 2px 3px rgba(255,255,255,.98);transition:transform .18s,box-shadow .18s,border-color .18s;
-  text-align:right;color:#2b1b0d;cursor:pointer}
-.employee-tile:before{content:"";position:absolute;inset:5px;border:1px solid #d4ad6c;border-radius:19px;pointer-events:none;opacity:.55}
-.employee-tile:hover{transform:translateY(-4px);border-color:#e5bd68;box-shadow:0 17px 28px #80501c44,inset 0 2px 3px white}
-.employee-tile:active{transform:scale(.985)}
-.employee-tile .employee-icon{flex:0 0 34%;width:auto;height:auto;min-height:90px;display:grid;place-items:center;font-size:clamp(49px,7vw,78px);
-  filter:drop-shadow(0 7px 5px #7c4a1c66);color:#9b681e;transition:transform .25s}
-.employee-tile:hover .employee-icon{transform:translateY(-4px) scale(1.06)}
-.employee-tile h3{font-size:clamp(16px,2.3vw,24px);font-weight:1000;color:#38230d;margin:0 0 10px;line-height:1.5}
-.employee-tile p{font-size:clamp(12px,1.65vw,17px);color:#4c3822;line-height:1.7;margin:0}
-.employee-tile-copy{flex:1;min-width:0;padding-left:26px}
-.employee-tile:after{content:"›";position:absolute;bottom:10px;left:11px;width:43px;height:43px;border-radius:50%;display:grid;place-items:center;
-  background:linear-gradient(145deg,#ffe8a5,#a96d16);border:4px solid #fff2c9;color:#35210b;font-size:27px;font-weight:1000;
-  box-shadow:0 4px 8px #70420d66}
-.employee-tile.primary-tile{background:linear-gradient(145deg,#fff8e9,#f0d3a0 70%,#e7bd79);border-color:#f9e7c4}
-.employee-tile:nth-child(3){grid-column:2}
-.employee-subpage{margin-top:20px}
-.employee-subpage .portal-card{border:2px solid #d5ad65;background:linear-gradient(145deg,#fffaf0,#f1dfbf);box-shadow:0 12px 25px #5c381b22}
-.employee-subhead h2{color:#79501d}
-.employee-subpage .customer-back{border-color:#b98a43;background:#fff8e9;color:#68451c;font-weight:bold}
-.employee-subpage .employee-table-wrap{border-color:#d9c294}
-.employee-subpage .employee-table{background:#fffdf7}
-.employee-subpage .employee-table th{background:linear-gradient(135deg,#f8e7c5,#e8c98e);color:#68451c}
-.employee-subpage .employee-table td{border-color:#eee0c4}
-.employee-subpage .employee-form{background:#fff8e9;border-color:#e7d2aa}
-.employee-subpage .employee-form input,.employee-subpage .employee-form select,.employee-subpage .employee-search input,.employee-subpage .employee-search select{border-color:#dfc99d;background:#fffdf8}
-.employee-subpage .employee-tab{border-color:#d8bd83;color:#79501d;background:#fffaf0}
-.employee-subpage .employee-tab.active{background:linear-gradient(135deg,#d8bd83,#a88b52);color:#fff}
-.employee-subpage .employee-order-card,.employee-subpage .employee-stat{border-color:#e0c99f;background:#fffdf7}
-.employee-subpage .employee-order-card h3,.employee-subpage .employee-stat strong{color:#91631f}
-.employee-subpage .customer-empty{background:#fffaf0;border-color:#d8bd83;color:#806b4b}
-.employee-logout-wrap{text-align:center;margin:26px 0 0}
-.employee-logout{min-width:320px;max-width:90%;padding:14px 30px;border:4px solid #e7bf6c;border-radius:50px;background:linear-gradient(145deg,#49321c,#17100a);
-  color:#f8d99b;font-size:clamp(20px,2.8vw,29px);font-weight:1000;box-shadow:0 8px 16px #603a1055,inset 0 2px 4px #fff4}
-@media(max-width:680px){
- #portalScreen:has(.employee-design){padding-top:7px}
- #portalContainer.employee-portal{width:98%}
- .employee-design{padding:0 4px 18px}
- .employee-brand{gap:8px;min-height:82px;padding-top:2px;margin-bottom:12px}
- .employee-brand-emblem{width:68px;height:68px;flex-basis:68px;font-size:38px;border-width:3px}
- .employee-brand-word strong{font-size:clamp(23px,6.7vw,37px)}
- .employee-brand-word span{font-size:12px;letter-spacing:3px}
- .employee-user-chip{position:static;min-width:0;padding:7px 9px;font-size:11px}
- .employee-user-chip b{font-size:12px}.employee-user-chip span{font-size:11px}
- .employee-welcome-panel{padding:16px 13px;border-radius:22px;margin:7px auto 13px}
- .employee-welcome-panel h1{font-size:clamp(27px,7vw,39px)}
- .employee-section-label{padding:9px 17px;margin-bottom:11px}
- .employee-menu{gap:10px}
- .employee-tile{min-height:145px;padding:12px 9px;gap:5px;border-radius:19px}
- .employee-tile:before{inset:4px;border-radius:14px}
- .employee-tile .employee-icon{flex-basis:29%;font-size:clamp(37px,10vw,54px);min-height:68px}
- .employee-tile-copy{padding-left:20px}
- .employee-tile h3{font-size:clamp(13px,3.6vw,17px);margin-bottom:7px}
- .employee-tile p{font-size:clamp(10px,2.8vw,13px)}
- .employee-tile:after{width:34px;height:34px;font-size:21px;bottom:7px;left:6px;border-width:3px}
- .employee-tile:nth-child(3){grid-column:2}
- .employee-logout{min-width:240px;padding:11px 17px}
-}
-@media(max-width:370px){
- .employee-menu{grid-template-columns:1fr}
- .employee-tile:nth-child(3){grid-column:auto}
- .employee-tile{min-height:125px}
- .employee-tile .employee-icon{font-size:48px}
- .employee-tile h3{font-size:16px}.employee-tile p{font-size:12px}
-}
-
 </style>
 </head>
 <body>
@@ -653,7 +593,11 @@ function getCustomer(){return readStorage("map_customer_profile",{name:"",phone:
 function getOrders(){return readStorage("map_customer_orders",[])}
 function goToSection(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}
 function saveCart(){saveData("map_cart",cart);updateCartCount()}
-function updateCartCount(){document.getElementById("cartCount").textContent=cart.reduce((s,i)=>s+i.qty,0)}
+function updateCartCount(){
+ const count=cart.reduce((s,i)=>s+i.qty,0);
+ const headerCount=document.getElementById("cartCount");if(headerCount)headerCount.textContent=count;
+ const portalCount=document.getElementById("customerCartCount");if(portalCount)portalCount.textContent=count;
+}
 function productCard(p){
 return `<article class="product"><div class="product-image">${p.icon||"⚙"}</div><div class="product-info"><span class="tag">${escapeHTML(p.category)}</span><h3>${escapeHTML(p.name)}</h3><p>رقم القطعة: ${escapeHTML(p.number)}</p><p>${escapeHTML(p.make)} ${escapeHTML(p.model)} ${escapeHTML(p.year)}</p><div class="price">${Number(p.price).toFixed(2)} ر.س</div><button class="btn btn-gold" onclick="addToCart(${p.id})" ${Number(p.stock)<=0?'disabled':''}>${Number(p.stock)<=0?'غير متوفر':'أضف إلى السلة'}</button></div></article>`;
 }
@@ -928,7 +872,14 @@ document.getElementById("portalUser").textContent="أهلاً "+(profile.name||"
 document.getElementById("portalContent").innerHTML=`
 <div class="customer-hero"><div class="customer-welcome-label">MOHAMMED AUTO PARTS · MY ACCOUNT</div><h2>كل مشترياتك في مكان واحد</h2><p>مرحباً ${escapeHTML(profile.name||"بك")}، يسعدنا خدمتك. اختر القسم الذي تريد الدخول إليه.</p></div>
 <div class="customer-menu">
-<button class="customer-tile cart-tile" onclick="customerCart()"><span class="customer-icon"><svg viewBox="0 0 100 100" fill="none"><path d="M13 19h10l9 47h43l12-34H27" stroke="#A88B52" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M35 42h46M39 53h38" stroke="#D8BD83" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="77" r="7" fill="#A88B52"/><circle cx="71" cy="77" r="7" fill="#A88B52"/></svg></span><h3>سلة مشترياتي <span class="customer-count-badge">${cart.reduce((s,i)=>s+i.qty,0)}</span></h3><p>راجع القطع التي اخترتها</p><span class="cart-callout">إتمام عملية الشراء</span></button>
+<article class="customer-tile cart-tile" aria-label="سلة مشترياتي">
+ <button type="button" class="cart-main-action" onclick="customerCart()" aria-label="فتح سلة مشترياتي">
+  <span class="customer-icon"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M13 19h10l9 47h43l12-34H27" stroke="#A88B52" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M35 42h46M39 53h38" stroke="#D8BD83" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="77" r="7" fill="#A88B52"/><circle cx="71" cy="77" r="7" fill="#A88B52"/></svg></span>
+  <h3>سلة مشترياتي <span class="customer-count-badge" id="customerCartCount">${cart.reduce((s,i)=>s+i.qty,0)}</span></h3>
+  <p>راجع القطع التي اخترتها</p>
+ </button>
+ <button type="button" class="cart-callout cart-checkout-button" onclick="checkout()">إتمام عملية الشراء</button>
+</article>
 <button class="customer-tile" onclick="showCustomerPage('account')"><span class="customer-icon">♙</span><h3>حسابي</h3><p>بياناتك الشخصية وتعديلها</p></button>
 <button class="customer-tile" onclick="showCustomerPage('orders')"><span class="customer-icon">▧</span><h3>طلباتي <span class="customer-count-badge">${orders.length}</span></h3><p>جميع طلباتك السابقة والحالية</p></button>
 <button class="customer-tile" onclick="showCustomerPage('tracking')"><span class="customer-icon">⌖</span><h3>متابعة الطلب</h3><p>تابع حالة طلبك ومراحل التوصيل</p></button>
@@ -944,7 +895,7 @@ document.getElementById("portalContent").innerHTML=`
 <div class="customer-field"><label>عنوان الشكوى / الموضوع</label><input id="customerComplaintSubject" maxlength="100" placeholder="اكتب موضوع الشكوى"></div>
 <div class="customer-field"><label>تفاصيل الشكوى</label><input id="customerComplaintText" maxlength="1000" placeholder="اشرح المشكلة التي واجهتك"></div>
 <button class="btn btn-gold customer-save" onclick="customerSubmitComplaint()">إرسال الشكوى للإدارة</button><div id="customerMyComplaints"></div></div></div>`;
-renderCustomerOrders();renderCustomerTracking();
+renderCustomerOrders();renderCustomerTracking();updateCartCount();
 }
 function saveCustomerProfile(){
 const name=document.getElementById("profileName").value.trim(),email=document.getElementById("profileEmail").value.trim();
@@ -966,44 +917,16 @@ return `<div class="customer-order"><div class="customer-order-top"><h3>طلب $
 
 /* بوابة الموظفين */
 function buildEmployeePortal(){
-const container=document.getElementById("portalContainer");
-container.classList.remove("customer-portal","admin-portal");
-container.classList.add("employee-portal");
-const top=container.querySelector(".portal-top");if(top)top.style.display="none";
-["portalWelcome","portalDescription"].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display="none"});
-const shell=document.getElementById("portalContent").parentElement;
-const back=shell.querySelector("button[onclick='showHome()']");if(back)back.style.display="none";
-const siteFooter=document.querySelector(".site-footer");if(siteFooter)siteFooter.style.display="none";
-document.getElementById("portalEyebrow").textContent="EMPLOYEE PORTAL";
+document.getElementById("portalEyebrow").textContent="EMPLOYEE EXPERIENCE";
 document.getElementById("portalTitle").textContent="بوابة الموظفين";
-document.getElementById("portalUser").textContent="الموظف · أهلاً بك";
+document.getElementById("portalWelcome").textContent="مرحباً عزيزي الموظف";
+document.getElementById("portalDescription").textContent="من هنا يمكنك إدارة المنتجات والمخزون وتجهيز طلبات العملاء.";
 document.getElementById("portalContent").innerHTML=`
-<div class="employee-design" id="employeeHome">
-  <div class="employee-brand">
-    <div class="employee-brand-emblem">🚘</div>
-    <div class="employee-brand-word"><strong>MOHAMMED</strong><span>AUTO PARTS</span></div>
-    <div class="employee-user-chip"><b>EMPLOYEE</b><span>مرحباً عزيزي الموظف</span></div>
-  </div>
-  <section class="employee-welcome-panel">
-    <div class="employee-crown">♛</div>
-    <h1>مرحباً عزيزي الموظف</h1>
-    <p>إدارة المنتجات والمخزون والطلبات من مكان واحد. اختر القسم الذي تريد العمل عليه.</p>
-  </section>
-  <div class="employee-menu">
-    <button class="employee-tile primary-tile" onclick="showEmployeePage('products')">
-      <span class="employee-icon">📦📈</span>
-      <span class="employee-tile-copy"><h3>إدارة المنتجات</h3><p>إضافة القطع وتعديل بياناتها وأرقامها</p></span>
-    </button>
-    <button class="employee-tile" onclick="showEmployeePage('inventory')">
-      <span class="employee-icon">▤</span>
-      <span class="employee-tile-copy"><h3>المخزون</h3><p>البحث والاستعلام عن القطع والكميات</p></span>
-    </button>
-    <button class="employee-tile" onclick="showEmployeePage('orders')">
-      <span class="employee-icon">🛒</span>
-      <span class="employee-tile-copy"><h3>الطلبات</h3><p>الجديدة والحالية والطلبات التي خرجت</p></span>
-    </button>
-  </div>
-  <div class="employee-logout-wrap"><button class="employee-logout" onclick="logout()">تسجيل الخروج ⇥</button></div>
+<div class="employee-hero"><div class="customer-welcome-label">MOHAMMED AUTO PARTS · EMPLOYEE</div><h2>مرحباً عزيزي الموظف</h2><p>إدارة المنتجات والمخزون والطلبات من مكان واحد. اختر القسم الذي تريد العمل عليه.</p></div>
+<div class="employee-menu">
+<button class="employee-tile primary-tile" onclick="showEmployeePage('products')"><span class="employee-icon">⚙</span><h3>إدارة المنتجات</h3><p>إضافة القطع وتعديل بياناتها وأرقامها</p></button>
+<button class="employee-tile" onclick="showEmployeePage('inventory')"><span class="employee-icon">▤</span><h3>المخزون</h3><p>البحث والاستعلام عن القطع والكميات</p></button>
+<button class="employee-tile" onclick="showEmployeePage('orders')"><span class="employee-icon">▧</span><h3>الطلبات</h3><p>الجديدة والحالية والطلبات التي خرجت</p></button>
 </div>
 <div class="employee-subpage" id="employeeProductsPage"><div class="portal-card">
 <div class="employee-subhead"><h2>إدارة المنتجات</h2><button class="customer-back" onclick="backEmployeeHome()">رجوع</button></div>
