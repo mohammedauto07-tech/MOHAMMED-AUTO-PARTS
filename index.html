@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -188,6 +188,21 @@ button{cursor:pointer}
 .customer-account-note{font-size:11px;color:#a09685;line-height:1.8;margin-top:12px}
 .customer-count-badge{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:30px;background:#a88b52;color:white;font-size:11px;margin-right:5px}
 
+function customerSubmitComplaint(){
+ const subject=document.getElementById("customerComplaintSubject")?.value.trim(),details=document.getElementById("customerComplaintText")?.value.trim();
+ if(!subject||!details){alert("اكتب موضوع الشكوى وتفاصيلها.");return}
+ const profile=getCustomer(),all=readStorage("map_customer_complaints",[]);
+ all.unshift({id:String(Date.now()),name:profile.name||"عميل",phone:currentUser?.phone||profile.phone,subject,text:details,date:new Date().toLocaleString("ar-SA"),resolved:false});
+ saveData("map_customer_complaints",all);
+ document.getElementById("customerComplaintSubject").value="";document.getElementById("customerComplaintText").value="";
+ renderCustomerComplaints();alert("تم إرسال الشكوى للإدارة.");
+}
+function renderCustomerComplaints(){
+ const area=document.getElementById("customerMyComplaints");if(!area)return;
+ const phone=currentUser?.phone||getCustomer().phone,all=readStorage("map_customer_complaints",[]).filter(c=>c.phone===phone);
+ area.innerHTML=all.length?'<h3>شكاواي السابقة</h3>'+all.map(c=>`<article class="customer-order"><b>${escapeHTML(c.subject||"شكوى")}</b><p>${escapeHTML(c.text)}<br><span class="order-status">${c.resolved?"تمت المعالجة":"قيد المراجعة"}</span></p></article>`).join(""):'<div class="customer-empty">لا توجد شكاوى سابقة.</div>';
+}
+
 /* بوابة الموظفين */
 .employee-portal{padding-top:25px;padding-bottom:45px}
 .employee-hero{background:linear-gradient(135deg,#fffefa 0%,#f3ead6 55%,#e5d0a8 100%)}
@@ -361,6 +376,36 @@ button{cursor:pointer}
  .admin-transfer-row code{order:1;flex-basis:100%}
  .admin-copy{order:2;flex:1}
 }
+
+
+/* ===== Admin working screens ===== */
+.admin-workspace{margin-top:20px;background:linear-gradient(145deg,#fffaf0,#f1dfbf);border:2px solid #d5ad65;border-radius:22px;padding:18px;box-shadow:0 12px 25px #5c381b22}
+.admin-work-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.admin-work-head h2{margin:0;color:#79501d;font-size:22px}
+.admin-back{border:1px solid #b98a43;border-radius:12px;background:#fff8e9;padding:10px 15px;color:#68451c;font-weight:bold}
+.admin-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.admin-stat{padding:13px;border:1px solid #e0c99f;border-radius:14px;background:#fffdf7;text-align:center}
+.admin-stat b{display:block;font-size:22px;color:#91631f}.admin-stat span{font-size:12px;color:#78684f}
+.admin-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px;background:#fffdf8;border:1px solid #e7d6b7;border-radius:15px;margin:14px 0}
+.admin-form label{display:block;font-size:12px;color:#7e6949;margin-bottom:5px}
+.admin-form input,.admin-form select,.admin-form textarea{width:100%;padding:11px;border:1px solid #dfcfb2;border-radius:9px;background:#fff;color:#40301c;min-width:0}
+.admin-form textarea{min-height:75px;resize:vertical}
+.admin-form .full{grid-column:1/-1}
+.admin-form-actions{display:flex;gap:8px;flex-wrap:wrap;grid-column:1/-1}
+.admin-form-actions button{flex:1}
+.admin-table-wrap{overflow-x:auto;border:1px solid #e5d4b5;border-radius:13px;background:#fff}
+.admin-table{width:100%;min-width:760px;border-collapse:collapse;font-size:12px}
+.admin-table th{background:#e9d4ad;color:#68451c;text-align:right;padding:11px;white-space:nowrap}
+.admin-table td{padding:10px;border-top:1px solid #eee5d5;color:#51422e;vertical-align:middle}
+.admin-table button{margin:2px;padding:7px 10px;font-size:11px}
+.admin-filter-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.admin-filter-row input,.admin-filter-row select{flex:1;min-width:150px;padding:11px;border:1px solid #dfcfb2;border-radius:9px;background:#fff}
+.admin-empty{padding:22px;text-align:center;color:#8a795e;background:#fffdf8;border:1px dashed #d7b879;border-radius:13px;margin:12px 0}
+.admin-item-card{background:#fffdf8;border:1px solid #e6d5b5;border-radius:14px;padding:14px;margin:10px 0}
+.admin-item-card h3{margin:0 0 8px;color:#80571f;font-size:15px}
+.admin-item-card p{margin:5px 0;color:#6f6049;font-size:12px;line-height:1.8}
+.admin-pill{display:inline-block;border-radius:20px;padding:4px 9px;background:#f2e6ce;color:#79521f;font-size:11px}
+@media(max-width:560px){.admin-stats{grid-template-columns:1fr}.admin-form{grid-template-columns:1fr}.admin-form .full,.admin-form-actions{grid-column:1}.admin-workspace{padding:12px}.admin-work-head h2{font-size:18px}}
 
 </style>
 </head>
@@ -565,7 +610,10 @@ if(!currentUser||currentUser.role!=="customer"){pendingCheckout=true;openLogin("
 }
 function createCustomerOrder(){
 if(!cart.length)return;
-const orders=getOrders(),order={id:"MAP-"+Date.now().toString().slice(-8),date:new Date().toLocaleDateString("ar-SA"),items:cart.map(i=>({...i})),total:cart.reduce((s,i)=>s+i.price*i.qty,0),status:"طلب جديد",stage:1};
+for(const item of cart){const product=products.find(p=>p.id===item.id);if(!product||Number(product.stock)<item.qty){alert("الكمية غير كافية للقطعة: "+item.name);return}}
+ cart.forEach(item=>{const product=products.find(p=>p.id===item.id);product.stock=Number(product.stock)-item.qty;product.sold=(Number(product.sold)||0)+item.qty});
+ saveData("map_employee_products",products);
+ const orders=getOrders(),order={id:"MAP-"+Date.now().toString().slice(-8),date:new Date().toLocaleDateString("ar-SA"),items:cart.map(i=>({...i})),total:cart.reduce((s,i)=>s+i.price*i.qty,0),status:"طلب جديد",stage:1};
 orders.unshift(order);saveData("map_customer_orders",orders);cart=[];saveCart();pendingCheckout=false;renderCustomerOrders();showCustomerPage("orders");alert("تم إنشاء طلبك التجريبي بنجاح.");
 }
 function openLogin(role){
@@ -591,96 +639,138 @@ function buildAdminPortal(){
   const container=document.getElementById("portalContainer");
   container.classList.remove("customer-portal","employee-portal");
   container.classList.add("admin-portal");
-
-  const top=container.querySelector(".portal-top");
-  if(top)top.style.display="none";
-
+  const top=container.querySelector(".portal-top"); if(top)top.style.display="none";
   const shell=document.getElementById("portalContent").parentElement;
-  const heading=document.getElementById("portalWelcome");
-  const description=document.getElementById("portalDescription");
-  const backButton=shell.querySelector("button[onclick='showHome()']");
-  if(heading)heading.style.display="none";
-  if(description)description.style.display="none";
-  if(backButton)backButton.style.display="none";
-
+  ["portalWelcome","portalDescription"].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display="none"});
+  const back=shell.querySelector("button[onclick='showHome()']");if(back)back.style.display="none";
   document.getElementById("portalEyebrow").textContent="ADMIN PORTAL";
   document.getElementById("portalTitle").textContent="بوابة الإدارة";
   document.getElementById("portalUser").textContent="مدير النظام · أهلاً بك";
-
   document.getElementById("portalContent").innerHTML=`
-    <div class="admin-design">
-      <div class="admin-brand">
-        <div class="admin-brand-emblem">🚘</div>
-        <div class="admin-brand-word">
-          <strong>MOHAMMED</strong>
-          <span>AUTO PARTS</span>
-        </div>
-        <div class="admin-user-chip"><b>مدير النظام</b><span>أهلاً بك　♟</span></div>
-      </div>
-
-      <section class="admin-welcome">
-        <div class="admin-crown">♛</div>
-        <h1>بوابة الإدارة</h1>
-        <p>مرحباً بك في لوحة إدارة المتجر</p>
-      </section>
-
-      <div class="admin-section-label">إدارة المنتجات والمخزون والأرباح</div>
-
-      <div class="admin-menu">
-        <button class="admin-tile" type="button" onclick="adminOpenSection('products')">
-          <span class="admin-tile-icon">📦📈</span>
-          <span class="admin-tile-copy"><b>إدارة المنتجات والمخزون</b><small>عرض الكميات والأسعار والربح لكل قطعة</small></span>
-          <i>›</i>
-        </button>
-        <button class="admin-tile" type="button" onclick="adminOpenSection('orders')">
-          <span class="admin-tile-icon">🛒</span>
-          <span class="admin-tile-copy"><b>إدارة الطلبات</b><small>متابعة الطلبات حسب حالتها<br>(جديدة - قيد التنفيذ - ناجحة)</small></span>
-          <i>‹</i>
-        </button>
-        <button class="admin-tile" type="button" onclick="adminOpenSection('people')">
-          <span class="admin-tile-icon">👥</span>
-          <span class="admin-tile-copy"><b>إدارة العملاء والموظفين</b><small>عرض الشكاوى وحلها</small></span>
-          <i>›</i>
-        </button>
-        <button class="admin-tile" type="button" onclick="adminOpenSection('invoices')">
-          <span class="admin-tile-icon">🧾💰</span>
-          <span class="admin-tile-copy"><b>الفواتير</b><small>جميع فواتير المشتريات الخاصة بالإدارة</small></span>
-          <i>‹</i>
-        </button>
-        <button class="admin-tile admin-wide" type="button" onclick="adminOpenSection('settings')">
-          <span class="admin-tile-icon">⚙️</span>
-          <span class="admin-tile-copy"><b>إعدادات المتجر والفروع والورش</b><small>إدارة إعدادات المتجر والفروع والورش</small></span>
-          <i>‹</i>
-        </button>
-      </div>
-
-      <section class="admin-transfer">
-        <b class="admin-transfer-title">رمز الانتقال</b>
-        <div class="admin-transfer-row">
-          <span class="admin-lock">🔒</span>
-          <code id="adminTransferCode">MOHAMMED-ADMIN-3D-8264</code>
-          <button type="button" class="admin-copy" onclick="copyAdminTransferCode()">نسخ الرمز　▢</button>
-        </div>
-        <p>انسخ النص التالي وأرسله في حسابك الثاني　ⓘ</p>
-      </section>
-
-      <div class="admin-logout-wrap">
-        <button type="button" class="admin-logout" onclick="logout()">تسجيل الخروج　⇥</button>
-      </div>
-    </div>`;
+  <div class="admin-design" id="adminHome">
+    <div class="admin-brand"><div class="admin-brand-emblem">🚘</div><div class="admin-brand-word"><strong>MOHAMMED</strong><span>AUTO PARTS</span></div><div class="admin-user-chip"><b>مدير النظام</b><span>أهلاً بك ♟</span></div></div>
+    <section class="admin-welcome"><div class="admin-crown">♛</div><h1>بوابة الإدارة</h1><p>مرحباً بك في لوحة إدارة المتجر</p></section>
+    <div class="admin-section-label">لوحة التحكم والإدارة</div>
+    <div class="admin-menu">
+      <button class="admin-tile" onclick="adminOpenSection('products')"><span class="admin-tile-icon">📦📈</span><span class="admin-tile-copy"><b>إدارة المنتجات والمخزون</b><small>المتبقي والمباع وسعر الشراء والبيع والربح</small></span><i>›</i></button>
+      <button class="admin-tile" onclick="adminOpenSection('orders')"><span class="admin-tile-icon">🛒</span><span class="admin-tile-copy"><b>إدارة الطلبات</b><small>جديدة وحالية وناجحة في شاشات منفصلة</small></span><i>‹</i></button>
+      <button class="admin-tile" onclick="adminOpenSection('people')"><span class="admin-tile-icon">👥</span><span class="admin-tile-copy"><b>العملاء والموظفون</b><small>شكاوى العملاء ومتابعة حلها</small></span><i>›</i></button>
+      <button class="admin-tile" onclick="adminOpenSection('invoices')"><span class="admin-tile-icon">🧾💰</span><span class="admin-tile-copy"><b>فواتير المشتريات</b><small>سجل كل عملية شراء للمخزون</small></span><i>‹</i></button>
+      <button class="admin-tile admin-wide" onclick="adminOpenSection('settings')"><span class="admin-tile-icon">⚙️</span><span class="admin-tile-copy"><b>إعدادات المتجر والفروع والورش</b><small>إضافة وتعديل بيانات الفروع وورش الصيانة</small></span><i>‹</i></button>
+    </div>
+    <section class="admin-transfer"><b class="admin-transfer-title">رمز الانتقال</b><div class="admin-transfer-row"><span class="admin-lock">🔒</span><code id="adminTransferCode">MOHAMMED-ADMIN-3D-8264</code><button class="admin-copy" onclick="copyAdminTransferCode()">نسخ الرمز ▢</button></div><p>انسخ الرمز وأرسله في حسابك الثاني</p></section>
+    <div class="admin-logout-wrap"><button class="admin-logout" onclick="logout()">تسجيل الخروج ⇥</button></div>
+  </div><div id="adminSectionHost"></div>`;
+  adminEnsureData();
 }
-
+function adminEnsureData(){
+  products=products.map(p=>({...p,purchasePrice:Number(p.purchasePrice)||0,sold:Number(p.sold)||0,stock:Number(p.stock)||0}));
+  saveData("map_employee_products",products);
+  if(!Array.isArray(readStorage("map_admin_invoices",null)))saveData("map_admin_invoices",[]);
+  if(!Array.isArray(readStorage("map_customer_complaints",null)))saveData("map_customer_complaints",[]);
+  if(!Array.isArray(readStorage("map_admin_branches",null)))saveData("map_admin_branches",[]);
+  if(!Array.isArray(readStorage("map_admin_workshops",null)))saveData("map_admin_workshops",[]);
+}
 function adminOpenSection(section){
-  const names={
-    products:"إدارة المنتجات والمخزون",
-    orders:"إدارة الطلبات",
-    people:"إدارة العملاء والموظفين والشكاوى",
-    invoices:"الفواتير",
-    settings:"إعدادات المتجر والفروع والورش"
-  };
-  alert("القسم المحدد: "+names[section]+"\nواجهة هذا القسم تحتاج ربطها بوظائف الإدارة الفعلية.");
+ const host=document.getElementById("adminSectionHost");if(!host)return;
+ const titles={products:"إدارة المنتجات والمخزون",orders:"إدارة الطلبات",people:"شكاوى العملاء والموظفون",invoices:"فواتير المشتريات",settings:"إعدادات المتجر والفروع والورش"};
+ host.innerHTML=`<section class="admin-workspace"><div class="admin-work-head"><h2>${titles[section]}</h2><button class="admin-back" onclick="adminBackHome()">العودة للوحة الإدارة ←</button></div><div id="adminSectionBody"></div></section>`;
+ if(section==="products")adminRenderProducts();
+ if(section==="orders")adminRenderOrders("new");
+ if(section==="people")adminRenderComplaints();
+ if(section==="invoices")adminRenderInvoices();
+ if(section==="settings")adminRenderSettings();
+ host.scrollIntoView({behavior:"smooth",block:"start"});
 }
-
+function adminBackHome(){document.getElementById("adminSectionHost").innerHTML="";document.getElementById("adminHome")?.scrollIntoView({behavior:"smooth",block:"start"})}
+function adminProducts(){
+ return products.map(p=>({...p,purchasePrice:Number(p.purchasePrice)||0,sold:Number(p.sold)||0,stock:Number(p.stock)||0,price:Number(p.price)||0}));
+}
+function adminRenderProducts(){
+ const b=document.getElementById("adminSectionBody");if(!b)return;
+ const list=adminProducts(),qty=list.reduce((a,p)=>a+p.stock,0),sold=list.reduce((a,p)=>a+p.sold,0),profit=list.reduce((a,p)=>a+(p.price-p.purchasePrice)*p.sold,0);
+ b.innerHTML=`<div class="admin-stats"><div class="admin-stat"><b>${list.length}</b><span>عدد القطع المسجلة</span></div><div class="admin-stat"><b>${qty}</b><span>الكمية المتبقية</span></div><div class="admin-stat"><b>${sold}</b><span>إجمالي القطع المباعة</span></div></div>
+ <div class="admin-stat"><b>${profit.toFixed(2)} ر.س</b><span>إجمالي الربح التقديري من القطع المباعة</span></div>
+ <div class="admin-form"><input type="hidden" id="adProductId"><div><label>اسم القطعة</label><input id="adName"></div><div><label>رقم القطعة</label><input id="adNumber"></div><div><label>الشركة</label><input id="adCompany"></div><div><label>السيارة / الموديل</label><input id="adModel"></div><div><label>سنة الصنع</label><input id="adYear"></div><div><label>التصنيف</label><input id="adCategory"></div><div><label>سعر الشراء للقطعة (ر.س)</label><input id="adPurchase" type="number" min="0" step=".01"></div><div><label>سعر البيع للقطعة (ر.س)</label><input id="adPrice" type="number" min="0" step=".01"></div><div><label>الكمية المتبقية بالمخزون</label><input id="adStock" type="number" min="0" step="1"></div><div><label>عدد القطع المباعة</label><input id="adSold" type="number" min="0" step="1"></div><div class="admin-form-actions"><button class="btn btn-gold" onclick="adminSaveProduct()">حفظ القطعة</button><button class="btn btn-outline" onclick="adminClearProduct()">تفريغ الحقول</button></div></div>
+ <div class="admin-filter-row"><input id="adProductSearch" placeholder="ابحث باسم القطعة أو رقمها" oninput="adminFilterProducts()"></div><div id="adProductTable"></div>`;
+ adminFilterProducts();
+}
+function adminFilterProducts(){
+ const target=document.getElementById("adProductTable");if(!target)return;
+ const q=(document.getElementById("adProductSearch")?.value||"").toLowerCase();
+ const list=adminProducts().filter(p=>(p.name+" "+p.number+" "+(p.company||p.make||"")).toLowerCase().includes(q));
+ target.innerHTML=list.length?`<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>القطعة</th><th>المتبقي</th><th>المباع</th><th>شراء</th><th>بيع</th><th>ربح القطعة</th><th>إجمالي الربح</th><th>إجراء</th></tr></thead><tbody>${list.map(p=>`<tr><td>${escapeHTML(p.name)}<br><small>${escapeHTML(p.number)}</small></td><td>${p.stock}</td><td>${p.sold}</td><td>${p.purchasePrice.toFixed(2)}</td><td>${p.price.toFixed(2)}</td><td>${(p.price-p.purchasePrice).toFixed(2)}</td><td>${((p.price-p.purchasePrice)*p.sold).toFixed(2)}</td><td><button class="btn btn-outline" onclick="adminEditProduct(${p.id})">تعديل</button></td></tr>`).join("")}</tbody></table></div>`:'<div class="admin-empty">لا توجد قطع مطابقة.</div>';
+}
+function adminSaveProduct(){
+ const id=Number(document.getElementById("adProductId").value),name=document.getElementById("adName").value.trim(),number=document.getElementById("adNumber").value.trim(),company=document.getElementById("adCompany").value.trim(),model=document.getElementById("adModel").value.trim(),year=document.getElementById("adYear").value.trim(),category=document.getElementById("adCategory").value.trim(),purchasePrice=Number(document.getElementById("adPurchase").value),price=Number(document.getElementById("adPrice").value),stock=Number(document.getElementById("adStock").value),sold=Number(document.getElementById("adSold").value);
+ if(!name||!number||!company||!model||!category||![purchasePrice,price,stock,sold].every(Number.isFinite)||purchasePrice<0||price<0||stock<0||sold<0||!Number.isInteger(stock)||!Number.isInteger(sold)){alert("أكمل بيانات القطعة وتأكد من الأسعار والكميات.");return}
+ if(products.some(p=>String(p.number).toLowerCase()===number.toLowerCase()&&p.id!==id)){alert("رقم القطعة مستخدم مسبقاً.");return}
+ const item={id:id||Date.now(),name,number,company,make:company,model,year,category,purchasePrice,price,stock,sold,icon:"⚙"};
+ if(id){const i=products.findIndex(p=>p.id===id);if(i<0)return;products[i]={...products[i],...item}}else products.unshift(item);
+ saveData("map_employee_products",products);adminRenderProducts();refreshStore();alert("تم حفظ بيانات القطعة.");
+}
+function adminEditProduct(id){
+ const p=products.find(x=>x.id===id);if(!p)return;
+ const values={adProductId:p.id,adName:p.name,adNumber:p.number,adCompany:p.company||p.make,adModel:p.model,adYear:p.year,adCategory:p.category,adPurchase:p.purchasePrice||0,adPrice:p.price,adStock:p.stock||0,adSold:p.sold||0};
+ Object.entries(values).forEach(([k,v])=>document.getElementById(k).value=v);
+ document.getElementById("adName").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function adminClearProduct(){["adProductId","adName","adNumber","adCompany","adModel","adYear","adCategory","adPurchase","adPrice","adStock","adSold"].forEach(id=>{const e=document.getElementById(id);if(e)e.value=""})}
+function adminRenderOrders(tab){
+ const b=document.getElementById("adminSectionBody");if(!b)return;
+ const tabs=[["new","الطلبات الجديدة"],["current","الطلبات الحالية"],["success","الطلبات الناجحة"]];
+ b.innerHTML=`<div class="admin-filter-row">${tabs.map(([k,t])=>`<button class="btn ${tab===k?"btn-gold":"btn-outline"}" onclick="adminRenderOrders('${k}')">${t} (${adminOrderList(k).length})</button>`).join("")}</div><div id="adminOrdersList"></div>`;
+ const list=adminOrderList(tab),area=document.getElementById("adminOrdersList");
+ area.innerHTML=list.length?list.map(o=>`<article class="admin-item-card"><h3>طلب ${escapeHTML(o.id)} <span class="admin-pill">${escapeHTML(o.status||"طلب جديد")}</span></h3><p>التاريخ: ${escapeHTML(o.date)} | الإجمالي: ${Number(o.total||0).toFixed(2)} ر.س</p><p>${(o.items||[]).map(i=>escapeHTML(i.name)+" × "+Number(i.qty)).join("، ")}</p><div class="admin-form-actions">${o.status==="طلب جديد"||o.status==="جديد"?`<button class="btn btn-gold" onclick="adminSetOrder('${o.id}','قيد التجهيز',2)">بدء التجهيز</button>`:""}${o.status==="قيد التجهيز"?`<button class="btn btn-gold" onclick="adminSetOrder('${o.id}','خرج للتوصيل',3)">خرج للتوصيل</button>`:""}${o.status==="خرج للتوصيل"?`<button class="btn btn-gold" onclick="adminSetOrder('${o.id}','تم التسليم',4)">تأكيد التسليم</button>`:""}</div></article>`).join(""):'<div class="admin-empty">لا توجد طلبات في هذا التصنيف.</div>';
+}
+function adminOrderList(tab){return getOrders().filter(o=>{const s=o.status||"طلب جديد";return tab==="new"?(s==="طلب جديد"||s==="جديد"):tab==="current"?(s==="قيد التجهيز"||s==="خرج للتوصيل"):(s==="تم التسليم"||s==="ناجح"||s==="مكتمل")})}
+function adminSetOrder(id,status,stage){const orders=getOrders(),o=orders.find(x=>x.id===id);if(!o)return;o.status=status;o.stage=stage;saveData("map_customer_orders",orders);adminRenderOrders(status==="طلب جديد"?"new":status==="تم التسليم"?"success":"current");}
+function adminRenderComplaints(){
+ const b=document.getElementById("adminSectionBody");if(!b)return;const list=readStorage("map_customer_complaints",[]);
+ b.innerHTML=`<div class="admin-form"><div><label>اسم العميل</label><input id="cmpName"></div><div><label>رقم الجوال</label><input id="cmpPhone" type="tel"></div><div class="full"><label>تفاصيل الشكوى</label><textarea id="cmpText"></textarea></div><div class="admin-form-actions"><button class="btn btn-gold" onclick="adminAddComplaint()">إضافة شكوى</button></div></div><div id="adminComplaintList"></div>`;
+ document.getElementById("adminComplaintList").innerHTML=list.length?list.map(c=>`<article class="admin-item-card"><h3>${escapeHTML(c.name)} <span class="admin-pill">${c.resolved?"تم الحل":"بانتظار الحل"}</span></h3><p>الجوال: ${escapeHTML(c.phone)}<br>${escapeHTML(c.text)}<br>التاريخ: ${escapeHTML(c.date)}</p>${c.resolved?"":`<button class="btn btn-gold" onclick="adminResolveComplaint('${c.id}')">تحديد كمحلولة</button>`}</article>`).join(""):'<div class="admin-empty">لا توجد شكاوى مسجلة. يمكنك إضافة شكوى من هنا.</div>';
+}
+function adminAddComplaint(){const name=document.getElementById("cmpName").value.trim(),phone=document.getElementById("cmpPhone").value.trim(),txt=document.getElementById("cmpText").value.trim();if(!name||!txt){alert("اكتب اسم العميل وتفاصيل الشكوى.");return}const a=readStorage("map_customer_complaints",[]);a.unshift({id:String(Date.now()),name,phone,text:txt,date:new Date().toLocaleString("ar-SA"),resolved:false});saveData("map_customer_complaints",a);adminRenderComplaints()}
+function adminResolveComplaint(id){const a=readStorage("map_customer_complaints",[]),c=a.find(x=>x.id===id);if(c)c.resolved=true;saveData("map_customer_complaints",a);adminRenderComplaints()}
+function adminRenderInvoices(){
+ const b=document.getElementById("adminSectionBody");if(!b)return;const invoices=readStorage("map_admin_invoices",[]);
+ b.innerHTML=`<p class="employee-info">سجّل كل عملية شراء مخزون هنا؛ ستُضاف الكمية تلقائياً إلى المنتج ويُحفظ سجل الفاتورة.</p><div class="admin-form"><div><label>القطعة</label><select id="invProduct">${products.map(p=>`<option value="${p.id}">${escapeHTML(p.name)} — ${escapeHTML(p.number)}</option>`).join("")}</select></div><div><label>المورد / جهة الشراء</label><input id="invSupplier" placeholder="اسم المورد"></div><div><label>الكمية المشتراة</label><input id="invQty" type="number" min="1" step="1" value="1"></div><div><label>سعر الشراء للقطعة</label><input id="invPrice" type="number" min="0" step=".01" placeholder="ر.س"></div><div><label>رقم الفاتورة</label><input id="invNumber" placeholder="اختياري"></div><div><label>ملاحظات</label><input id="invNote"></div><div class="admin-form-actions"><button class="btn btn-gold" onclick="adminAddInvoice()">تسجيل عملية الشراء</button></div></div><div id="adminInvoiceList"></div>`;
+ document.getElementById("adminInvoiceList").innerHTML=invoices.length?invoices.map(v=>`<article class="admin-item-card"><h3>فاتورة ${escapeHTML(v.number||v.id)}</h3><p>القطعة: ${escapeHTML(v.productName)} | المورد: ${escapeHTML(v.supplier||"—")}<br>الكمية: ${v.qty} | سعر القطعة: ${Number(v.unitPrice).toFixed(2)} ر.س | الإجمالي: ${Number(v.total).toFixed(2)} ر.س<br>${escapeHTML(v.date)} ${escapeHTML(v.note||"")}</p></article>`).join(""):'<div class="admin-empty">لا توجد فواتير مشتريات مسجلة بعد.</div>';
+}
+function adminAddInvoice(){
+ const id=Number(document.getElementById("invProduct").value),qty=Number(document.getElementById("invQty").value),unitPrice=Number(document.getElementById("invPrice").value),supplier=document.getElementById("invSupplier").value.trim(),number=document.getElementById("invNumber").value.trim(),note=document.getElementById("invNote").value.trim(),p=products.find(x=>x.id===id);
+ if(!p||!Number.isInteger(qty)||qty<1||!Number.isFinite(unitPrice)||unitPrice<0){alert("حدد القطعة والكمية وسعر الشراء بشكل صحيح.");return}
+ p.stock=(Number(p.stock)||0)+qty;p.purchasePrice=unitPrice;saveData("map_employee_products",products);
+ const a=readStorage("map_admin_invoices",[]);a.unshift({id:String(Date.now()),number,productName:p.name,productId:p.id,qty,unitPrice,total:qty*unitPrice,supplier,note,date:new Date().toLocaleString("ar-SA")});saveData("map_admin_invoices",a);adminRenderInvoices();refreshStore();alert("تم تسجيل الفاتورة وزيادة المخزون.");
+}
+function adminRenderSettings(){
+ const b=document.getElementById("adminSectionBody");if(!b)return;
+ b.innerHTML=`<div class="admin-form"><div class="full"><label>اسم المتجر</label><input id="storeNameSetting" value="${escapeAttr(readStorage("map_admin_settings",{storeName:"MOHAMMED AUTO PARTS"}).storeName||"MOHAMMED AUTO PARTS")}"></div><div class="full"><label>وصف المتجر</label><textarea id="storeDescSetting">${escapeHTML(readStorage("map_admin_settings",{description:""}).description||"")}</textarea></div><div class="admin-form-actions"><button class="btn btn-gold" onclick="adminSaveSettings()">حفظ إعدادات المتجر</button></div></div>
+ <h3>إضافة فرع</h3><div class="admin-form"><div><label>اسم الفرع</label><input id="branchName"></div><div><label>المدينة</label><input id="branchCity"></div><div><label>العنوان</label><input id="branchAddress"></div><div><label>رقم التواصل</label><input id="branchPhone"></div><div class="admin-form-actions"><button class="btn btn-gold" onclick="adminAddLocation('branch')">إضافة الفرع</button></div></div><div id="adminBranches"></div>
+ <h3>إضافة ورشة</h3><div class="admin-form"><div><label>اسم الورشة</label><input id="workName"></div><div><label>المدينة</label><input id="workCity"></div><div><label>العنوان</label><input id="workAddress"></div><div><label>رقم التواصل</label><input id="workPhone"></div><div class="full"><label>الخدمات</label><input id="workServices"></div><div class="admin-form-actions"><button class="btn btn-gold" onclick="adminAddLocation('workshop')">إضافة الورشة</button></div></div><div id="adminWorkshops"></div>`;
+ adminRenderLocations();
+}
+function adminSaveSettings(){saveData("map_admin_settings",{storeName:document.getElementById("storeNameSetting").value.trim(),description:document.getElementById("storeDescSetting").value.trim()});alert("تم حفظ إعدادات المتجر على هذا الجهاز.")}
+function adminAddLocation(type){
+ const branch=type==="branch",prefix=branch?"branch":"work",name=document.getElementById(prefix+(branch?"Name":"Name")).value.trim();
+ const city=document.getElementById(prefix+"City").value.trim(),address=document.getElementById(prefix+"Address").value.trim(),phone=document.getElementById(prefix+"Phone").value.trim(),services=branch?"":document.getElementById("workServices").value.trim();
+ if(!name||!city||!address){alert("أدخل الاسم والمدينة والعنوان.");return}
+ const key=branch?"map_admin_branches":"map_admin_workshops",a=readStorage(key,[]);a.push({id:String(Date.now()),name,city,address,phone,services});saveData(key,a);
+ ["Name","City","Address","Phone"].forEach(k=>document.getElementById(prefix+k).value="");if(!branch)document.getElementById("workServices").value="";
+ adminRenderLocations();adminPublishLocations();
+}
+function adminRenderLocations(){
+ const branches=readStorage("map_admin_branches",[]),workshops=readStorage("map_admin_workshops",[]);
+ const render=(a,type)=>a.length?a.map(x=>`<article class="admin-item-card"><h3>${escapeHTML(x.name)}</h3><p>${escapeHTML(x.city)} — ${escapeHTML(x.address)}<br>التواصل: ${escapeHTML(x.phone||"—")}<br>${escapeHTML(x.services||"")}</p><button class="btn btn-outline" onclick="adminDeleteLocation('${type}','${x.id}')">حذف</button></article>`).join(""):'<div class="admin-empty">لا توجد بيانات مضافة بعد.</div>';
+ document.getElementById("adminBranches").innerHTML="<h3>الفروع المسجلة</h3>"+render(branches,"branch");document.getElementById("adminWorkshops").innerHTML="<h3>الورش المسجلة</h3>"+render(workshops,"workshop");
+}
+function adminDeleteLocation(type,id){const key=type==="branch"?"map_admin_branches":"map_admin_workshops";saveData(key,readStorage(key,[]).filter(x=>x.id!==id));adminRenderLocations();adminPublishLocations()}
+function adminPublishLocations(){
+ const b=readStorage("map_admin_branches",[]),w=readStorage("map_admin_workshops",[]);
+ const bg=document.getElementById("branchesGrid"),wg=document.getElementById("workshopsGrid");
+ if(bg)bg.innerHTML=b.length?b.map(x=>`<article class="location-card"><h3>${escapeHTML(x.name)}</h3><p>${escapeHTML(x.city)} — ${escapeHTML(x.address)}<br>${escapeHTML(x.phone||"")}</p></article>`).join(""):'<div class="location-note">ستظهر فروعنا هنا بعد إضافتها من الإدارة.</div>';
+ if(wg)wg.innerHTML=w.length?w.map(x=>`<article class="location-card"><h3>${escapeHTML(x.name)}</h3><p>${escapeHTML(x.city)} — ${escapeHTML(x.address)}<br>${escapeHTML(x.services||"")}<br>${escapeHTML(x.phone||"")}</p></article>`).join(""):'<div class="location-note">ستظهر ورشنا هنا بعد إضافتها من الإدارة.</div>';
+}
 async function copyAdminTransferCode(){
   const code=document.getElementById("adminTransferCode")?.textContent?.trim();
   if(!code)return;
@@ -703,8 +793,8 @@ function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":
 function escapeAttr(value){return escapeHTML(value)}
 function showCustomerPage(page){
 document.querySelectorAll(".customer-subpage").forEach(el=>el.classList.remove("active"));
-const ids={account:"customerAccountPage",orders:"customerOrdersPage",tracking:"customerTrackingPage"};if(ids[page])document.getElementById(ids[page]).classList.add("active");
-if(page==="orders")renderCustomerOrders();if(page==="tracking")renderCustomerTracking();
+const ids={account:"customerAccountPage",orders:"customerOrdersPage",tracking:"customerTrackingPage",complaint:"customerComplaintPage"};if(ids[page])document.getElementById(ids[page]).classList.add("active");
+if(page==="orders")renderCustomerOrders();if(page==="tracking")renderCustomerTracking();if(page==="complaint")renderCustomerComplaints();
 const menu=document.querySelector(".customer-menu"),hero=document.querySelector(".customer-hero");if(menu)menu.style.display="none";if(hero)hero.style.display="none";window.scrollTo({top:0,behavior:"smooth"});
 }
 function backCustomerHome(){
@@ -723,13 +813,18 @@ document.getElementById("portalContent").innerHTML=`
 <button class="customer-tile" onclick="showCustomerPage('account')"><span class="customer-icon">♙</span><h3>حسابي</h3><p>بياناتك الشخصية وتعديلها</p></button>
 <button class="customer-tile" onclick="showCustomerPage('orders')"><span class="customer-icon">▧</span><h3>طلباتي <span class="customer-count-badge">${orders.length}</span></h3><p>جميع طلباتك السابقة والحالية</p></button>
 <button class="customer-tile" onclick="showCustomerPage('tracking')"><span class="customer-icon">⌖</span><h3>متابعة الطلب</h3><p>تابع حالة طلبك ومراحل التوصيل</p></button>
+<button class="customer-tile" onclick="showCustomerPage('complaint')"><span class="customer-icon">✉</span><h3>الشكاوى والدعم</h3><p>أرسل شكواك للإدارة وتابع معالجتها</p></button>
 </div>
 <div class="customer-subpage" id="customerAccountPage"><div class="portal-card"><div class="customer-subhead"><h2>حسابي</h2><button class="customer-back" onclick="backCustomerHome()">رجوع</button></div>
 <div class="customer-field"><label>اسم العميل</label><input id="profileName" type="text" maxlength="70" placeholder="اكتب اسمك" value="${escapeAttr(profile.name)}"></div>
 <div class="customer-form-grid"><div class="customer-field"><label>رقم الجوال</label><input id="profilePhone" type="tel" value="${escapeAttr(profile.phone)}" readonly></div><div class="customer-field"><label>البريد الإلكتروني</label><input id="profileEmail" type="email" maxlength="120" placeholder="example@email.com" value="${escapeAttr(profile.email)}"></div></div>
 <button class="btn btn-gold customer-save" onclick="saveCustomerProfile()">حفظ التعديلات</button><p class="customer-account-note">رقم الجوال مرتبط ببيانات الدخول التجريبية ولا يمكن تغييره من هذه الصفحة حالياً.</p></div></div>
 <div class="customer-subpage" id="customerOrdersPage"><div class="portal-card"><div class="customer-subhead"><h2>طلباتي</h2><button class="customer-back" onclick="backCustomerHome()">رجوع</button></div><div id="customerOrdersList"></div></div></div>
-<div class="customer-subpage" id="customerTrackingPage"><div class="portal-card"><div class="customer-subhead"><h2>متابعة الطلب</h2><button class="customer-back" onclick="backCustomerHome()">رجوع</button></div><div id="customerTrackingList"></div></div></div>`;
+<div class="customer-subpage" id="customerTrackingPage"><div class="portal-card"><div class="customer-subhead"><h2>متابعة الطلب</h2><button class="customer-back" onclick="backCustomerHome()">رجوع</button></div><div id="customerTrackingList"></div></div></div>
+<div class="customer-subpage" id="customerComplaintPage"><div class="portal-card"><div class="customer-subhead"><h2>الشكاوى والدعم</h2><button class="customer-back" onclick="backCustomerHome()">رجوع</button></div>
+<div class="customer-field"><label>عنوان الشكوى / الموضوع</label><input id="customerComplaintSubject" maxlength="100" placeholder="اكتب موضوع الشكوى"></div>
+<div class="customer-field"><label>تفاصيل الشكوى</label><input id="customerComplaintText" maxlength="1000" placeholder="اشرح المشكلة التي واجهتك"></div>
+<button class="btn btn-gold customer-save" onclick="customerSubmitComplaint()">إرسال الشكوى للإدارة</button><div id="customerMyComplaints"></div></div></div>`;
 renderCustomerOrders();renderCustomerTracking();
 }
 function saveCustomerProfile(){
@@ -777,7 +872,7 @@ document.getElementById("portalContent").innerHTML=`
 <div><label>الموديل / سنة الصنع</label><input id="epYear" placeholder="مثال: 2024"></div>
 <div><label>رقم القطعة</label><input id="epNumber" placeholder="OEM / SKU"></div>
 <div><label>نوع القطعة</label><input id="epCategory" placeholder="مثال: فلاتر"></div>
-<div><label>السعر بالريال</label><input id="epPrice" type="number" min="0" step="0.01" placeholder="السعر"></div>
+<div><label>سعر البيع بالريال</label><input id="epPrice" type="number" min="0" step="0.01" placeholder="السعر"></div>
 <div><label>الكمية المتوفرة</label><input id="epStock" type="number" min="0" step="1" placeholder="الكمية"></div>
 <div class="employee-form-actions"><button class="btn btn-gold" onclick="saveEmployeeProduct()">حفظ المنتج</button><button class="btn btn-outline" onclick="clearEmployeeProductForm()">إلغاء التعديل</button></div>
 </div></div></div>
@@ -828,7 +923,7 @@ const id=Number(document.getElementById("editProductId").value),name=document.ge
 if(!name||!company||!model||!year||!number||!category){alert("أكمل بيانات القطعة المطلوبة.");return}
 if(!Number.isFinite(price)||price<0||!Number.isInteger(stock)||stock<0){alert("تحقق من السعر والكمية.");return}
 if(products.some(p=>p.number.toLowerCase()===number.toLowerCase()&&p.id!==id)){alert("رقم القطعة مستخدم لمنتج آخر.");return}
-const data={id:id||Date.now(),name,company,make:company,model,year,number,category,price,stock,icon:"⚙"};
+const old=id?products.find(p=>p.id===id):null;const data={id:id||Date.now(),name,company,make:company,model,year,number,category,price,stock,purchasePrice:Number(old?.purchasePrice)||0,sold:Number(old?.sold)||0,icon:"⚙"};
 if(id){const index=products.findIndex(p=>p.id===id);if(index<0){alert("لم يتم العثور على المنتج.");return}products[index]={...products[index],...data}}
 else products.unshift(data);
 saveData("map_employee_products",products);clearEmployeeProductForm();refreshStore();renderEmployeeProducts();renderEmployeeInventory();alert(id?"تم تعديل بيانات المنتج.":"تمت إضافة المنتج بنجاح.");
@@ -889,7 +984,7 @@ closeModal("loginModal");closeModal("cartModal");window.scrollTo(0,0);
 }
 function closeModal(id){document.getElementById(id).classList.remove("open")}
 document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open")}));
-renderOffers();renderBest();initCarFilter();renderCarParts();updateCartCount();
+renderOffers();renderBest();initCarFilter();renderCarParts();updateCartCount();adminPublishLocations();
 </script>
 </body>
 </html>
