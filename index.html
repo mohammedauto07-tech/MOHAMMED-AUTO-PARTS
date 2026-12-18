@@ -770,6 +770,16 @@ function renderCustomerComplaints(){
 }
 
 
+
+/* دليل ألوان المخزون المصغر أسفل الجدول */
+.stock-legend{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px 18px;margin:12px 0 4px;padding:10px 12px;border:1px solid #e8dcc6;border-radius:12px;background:#fffdf8;color:#51432e;font-size:11px;line-height:1.6}
+.stock-legend-title{font-weight:900;color:#795b2b}
+.stock-legend-item{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.stock-legend-item b{font-weight:900}
+.stock-legend-dot{display:inline-block;width:11px;height:11px;min-width:11px;border-radius:50%;box-shadow:0 0 0 3px rgba(0,0,0,.045)}
+.stock-legend-dot.empty{background:#c90000}.stock-legend-dot.red{background:#e32636}.stock-legend-dot.yellow{background:#f0bd20}.stock-legend-dot.green{background:#20a85a}
+@media(max-width:600px){.stock-legend{justify-content:flex-start;gap:7px 13px;padding:9px;font-size:10px}.stock-legend-title{width:100%}}
+
 /* ===== التطوير النهائي لأقسام الإدارة ===== */
 .admin-alert-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
 .admin-alert{border-radius:15px;padding:13px;text-align:center;font-weight:900;border:2px solid;animation:stockPulse 2s infinite}
@@ -1432,11 +1442,20 @@ function stockClass(q){q=Number(q)||0;return q<=0?'empty':q<=50?'red':q<=100?'ye
 function stockLabel(q){q=Number(q)||0;return q<=0?'نفد المخزون':q<=50?'خطر — مخزون منخفض جداً':q<=100?'مخزون منخفض':'مخزون جيد'}
 function adminFilterProducts(){
  const target=document.getElementById('adProductTable');if(!target)return;
- products=readStorage('map_employee_products',products);const list=adminProducts(),q=(document.getElementById('adProductSearch')?.value||'').trim().toLowerCase();
+ products=readStorage('map_employee_products',products);
+ const list=adminProducts(),q=(document.getElementById('adProductSearch')?.value||'').trim().toLowerCase();
  const filtered=list.filter(p=>(String(p.name||'')+' '+String(p.number||'')+' '+String(p.company||p.make||'')).toLowerCase().includes(q));
- const groups={empty:list.filter(p=>Number(p.stock)<=0).length,red:list.filter(p=>Number(p.stock)>0&&Number(p.stock)<=50).length,yellow:list.filter(p=>Number(p.stock)>50&&Number(p.stock)<=100).length,green:list.filter(p=>Number(p.stock)>100).length};
- const k=document.getElementById('adminStockKpis');if(k)k.innerHTML=`<div class="admin-stock-kpi"><span>إجمالي المنتجات</span><strong>${list.length}</strong></div><div class="admin-stock-kpi"><span>إجمالي الكمية المتبقية</span><strong>${list.reduce((a,p)=>a+(Number(p.stock)||0),0)}</strong></div><div class="admin-stock-kpi"><span>القطع المباعة</span><strong>${list.reduce((a,p)=>a+(Number(p.sold)||0),0)}</strong></div><div class="admin-stock-kpi"><span>تحديث تلقائي</span><strong>مباشر</strong><small>كل ثانيتين</small></div>`;
- target.innerHTML=`<div class="admin-alert-grid"><div class="admin-alert empty">🚨<b>${groups.empty}</b><small>نفد المخزون</small></div><div class="admin-alert red">🔴<b>${groups.red}</b><small>50 قطعة أو أقل</small></div><div class="admin-alert yellow">🟡<b>${groups.yellow}</b><small>من 51 إلى 100</small></div><div class="admin-alert green">🟢<b>${groups.green}</b><small>أكثر من 100</small></div></div>`+(filtered.length?`<div class="admin-table-wrap"><table class="admin-table admin-stock-table"><thead><tr><th>اسم القطعة</th><th>الكمية المتبقية</th><th>حالة المخزون</th><th>المباعة</th><th>سعر الشراء</th><th>سعر البيع</th><th>الربح الإجمالي</th><th>إجراء</th></tr></thead><tbody>${filtered.map(p=>{let q=Number(p.stock)||0,buy=Number(p.purchasePrice)||0,sell=Number(p.price)||0;return `<tr><td><b>${escapeHTML(p.name)}</b><small class="admin-stock-sub">${escapeHTML(p.number||'')}</small></td><td><b>${q}</b></td><td><span class="stock-state ${stockClass(q)}">${stockLabel(q)}</span></td><td>${Number(p.sold)||0}</td><td>${buy.toFixed(2)} ر.س</td><td>${sell.toFixed(2)} ر.س</td><td class="${sell>=buy?'admin-profit':'admin-loss'}">${((sell-buy)*(Number(p.sold)||0)).toFixed(2)} ر.س</td><td><button class="btn btn-outline" onclick="adminEditProductPrices(${JSON.stringify(String(p.id))})">تعديل السعر</button></td></tr>`}).join('')}</tbody></table></div>`:'<div class="admin-empty">لا توجد قطع مطابقة.</div>');
+ const groups={
+  empty:list.filter(p=>(Number(p.stock)||0)<=0).length,
+  red:list.filter(p=>(Number(p.stock)||0)>0&&(Number(p.stock)||0)<=50).length,
+  yellow:list.filter(p=>(Number(p.stock)||0)>50&&(Number(p.stock)||0)<=100).length,
+  green:list.filter(p=>(Number(p.stock)||0)>100).length
+ };
+ const k=document.getElementById('adminStockKpis');
+ if(k)k.innerHTML=`<div class="admin-stock-kpi"><span>إجمالي المنتجات</span><strong>${list.length}</strong></div><div class="admin-stock-kpi"><span>إجمالي الكمية المتبقية</span><strong>${list.reduce((a,p)=>a+(Number(p.stock)||0),0)}</strong></div><div class="admin-stock-kpi"><span>القطع المباعة</span><strong>${list.reduce((a,p)=>a+(Number(p.sold)||0),0)}</strong></div><div class="admin-stock-kpi"><span>تحديث تلقائي</span><strong>مباشر</strong><small>كل ثانيتين</small></div>`;
+ const table=filtered.length?`<div class="admin-table-wrap"><table class="admin-table admin-stock-table"><thead><tr><th>اسم القطعة</th><th>الكمية المتبقية</th><th>حالة المخزون</th><th>المباعة</th><th>سعر الشراء</th><th>سعر البيع</th><th>الربح الإجمالي</th><th>إجراء</th></tr></thead><tbody>${filtered.map(p=>{const qty=Number(p.stock)||0,buy=Number(p.purchasePrice)||0,sell=Number(p.price)||0;return `<tr><td><b>${escapeHTML(p.name)}</b><small class="admin-stock-sub">${escapeHTML(p.number||'')}</small></td><td><b>${qty}</b></td><td><span class="stock-state ${stockClass(qty)}">${stockLabel(qty)}</span></td><td>${Number(p.sold)||0}</td><td>${buy.toFixed(2)} ر.س</td><td>${sell.toFixed(2)} ر.س</td><td class="${sell>=buy?'admin-profit':'admin-loss'}">${((sell-buy)*(Number(p.sold)||0)).toFixed(2)} ر.س</td><td><button class="btn btn-outline" onclick="adminEditProductPrices(${JSON.stringify(String(p.id))})">تعديل السعر</button></td></tr>`}).join('')}</tbody></table></div>`:'<div class="admin-empty">لا توجد قطع مطابقة.</div>';
+ const legend=`<div class="stock-legend" aria-label="دليل ألوان حالة المخزون"><span class="stock-legend-title">دليل ألوان المخزون:</span><span class="stock-legend-item"><i class="stock-legend-dot empty"></i><b>${groups.empty}</b> نفد المخزون</span><span class="stock-legend-item"><i class="stock-legend-dot red"></i><b>${groups.red}</b> أحمر: 50 قطعة أو أقل</span><span class="stock-legend-item"><i class="stock-legend-dot yellow"></i><b>${groups.yellow}</b> أصفر: من 51 إلى 100 قطعة</span><span class="stock-legend-item"><i class="stock-legend-dot green"></i><b>${groups.green}</b> أخضر: أكثر من 100 قطعة</span></div>`;
+ target.innerHTML=table+legend;
 }
 function adminOrderList(tab){return getOrders().filter(o=>{let s=o.status||'طلب جديد';return tab==='new'?(s==='طلب جديد'||s==='جديد'):tab==='current'?(s==='قيد التجهيز'||s==='خرج للتوصيل'):(s==='تم التسليم'||s==='ناجح'||s==='مكتمل')})}
 function adminRenderOrders(tab='new'){
