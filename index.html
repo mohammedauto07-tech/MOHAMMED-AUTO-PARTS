@@ -818,6 +818,30 @@ function renderCustomerComplaints(){
 .admin-section-subtitle{color:#8b652a;margin:18px 0 8px}
 @media(max-width:700px){.admin-alert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-detail-grid{grid-template-columns:1fr}.chat-msg{max-width:96%}}
 
+
+/* إصلاح عرض بوابة الموظفين: حذف التذييل وتوسيع الواجهة */
+#portalScreen:has(#portalContainer.employee-portal){
+  min-height:100vh;min-height:100dvh;padding:12px 0 0;margin:0;
+}
+#portalContainer.employee-portal{
+  width:100%;max-width:none;margin:0;padding:0 10px 12px;
+}
+#portalContainer.employee-portal>.portal-card{
+  width:100%;max-width:none;margin:0;padding:0!important;border:0!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+#portalContainer.employee-portal .employee-image-home{
+  width:100%!important;max-width:none!important;margin:0 auto;border-radius:14px;
+}
+#portalContainer.employee-portal .employee-home-art{
+  display:block;width:100%!important;max-width:none!important;height:auto!important;
+}
+#portalScreen:has(#portalContainer.employee-portal)+.site-footer{display:none!important}
+@media(max-width:600px){
+  #portalScreen:has(#portalContainer.employee-portal){padding-top:8px}
+  #portalContainer.employee-portal{padding:0 5px 10px}
+  #portalContainer.employee-portal .employee-image-home{border-radius:10px}
+}
 </style>
 </head>
 <body>
@@ -1317,6 +1341,7 @@ return `<div class="customer-order"><div class="customer-order-top"><h3>طلب $
 
 /* بوابة الموظفين */
 function buildEmployeePortal(){
+const employeeSiteFooter=document.querySelector(".site-footer");if(employeeSiteFooter)employeeSiteFooter.style.display="none";
 const welcome=document.getElementById("portalWelcome"),description=document.getElementById("portalDescription");
 if(welcome)welcome.style.display="none";if(description)description.style.display="none";
 document.getElementById("portalEyebrow").textContent="EMPLOYEE EXPERIENCE";
