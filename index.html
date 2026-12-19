@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -819,38 +819,26 @@ function renderCustomerComplaints(){
 @media(max-width:700px){.admin-alert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-detail-grid{grid-template-columns:1fr}.chat-msg{max-width:96%}}
 
 
-/* Employee portal — calm champagne / ivory redesign */
-.employee-portal{background:#f7f4ed!important;padding:24px 0 24px!important;min-height:calc(100vh - 120px)}
-.employee-portal .portal-card{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
-.employee-portal .employee-home-design{width:min(100%,920px);margin:0 auto;padding:0 14px 20px;color:#392b1d}
-.employee-portal .employee-welcome-panel{position:relative;overflow:hidden;border-radius:28px;padding:27px 24px 25px;background:linear-gradient(135deg,#392719 0%,#4c321c 55%,#2b2119 100%);border:5px solid #d9b66e;box-shadow:0 12px 25px rgba(92,65,30,.16),inset 0 0 0 2px rgba(255,231,174,.65);color:#f6dfaa}
-.employee-portal .employee-welcome-panel:before{content:"";position:absolute;inset:10px;border:1px solid rgba(236,205,139,.65);border-radius:20px;pointer-events:none}
-.employee-portal .employee-welcome-mark{text-align:center;font-size:29px;color:#e8c77f;text-shadow:0 2px 8px #b98b3d;margin-bottom:8px}
-.employee-portal .employee-welcome-brand{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:18px;text-align:left}
-.employee-portal .employee-brand-seal{width:48px;height:48px;border:1.5px solid #dfc17d;border-radius:50%;display:grid;place-items:center;font-size:25px;font-weight:bold;color:#e8c77f}
-.employee-portal .employee-welcome-brand b{display:block;letter-spacing:1.8px;font-size:17px;color:#f3dfb5}
-.employee-portal .employee-welcome-brand small{display:block;color:#d7c5a4;font-size:10px;margin-top:4px}
-.employee-portal .employee-welcome-copy{text-align:center;position:relative;z-index:1}
-.employee-portal .employee-welcome-copy h2{font-size:clamp(23px,5vw,34px);color:#efd08b;margin:0 0 8px}
-.employee-portal .employee-welcome-copy p{font-size:13px;line-height:2;color:#f1e5ce;margin:0}
-.employee-portal .employee-section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:25px 4px 13px;color:#5b4327;font-weight:bold;font-size:16px}
-.employee-portal .employee-section-heading small{font-size:9px;letter-spacing:1.7px;color:#aa8950}
-.employee-portal .employee-home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.employee-portal .employee-home-tile{position:relative;min-height:176px;padding:20px 16px 24px;border:1px solid #eadfc9;border-radius:24px;background:linear-gradient(145deg,#fffefa 0%,#f7edda 100%);box-shadow:0 8px 19px rgba(100,75,39,.08),inset 0 2px 0 #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#44321f;transition:transform .18s,box-shadow .18s,border-color .18s}
-.employee-portal .employee-home-tile:active{transform:scale(.98)}
-.employee-portal .employee-home-tile:hover{border-color:#d2b36e;box-shadow:0 12px 22px rgba(100,75,39,.12)}
-.employee-portal .employee-home-icon{width:55px;height:55px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(145deg,#f4e5c4,#dfc184);border:1px solid #d4b36c;color:#63471f;font-size:29px;box-shadow:0 4px 9px rgba(110,80,35,.13);margin-bottom:12px}
-.employee-portal .employee-home-tile b{font-size:17px;color:#4a3520;margin-bottom:7px}
-.employee-portal .employee-home-tile small{font-size:11px;line-height:1.9;color:#88775e;max-width:230px}
-.employee-portal .employee-home-tile i{position:absolute;bottom:12px;right:13px;width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#e6ca8c,#bd9147);border:2px solid #fff6df;color:#4b3519;font-style:normal;font-size:23px;line-height:1}
-.employee-portal .employee-home-wide{grid-column:1/-1;min-height:142px;padding:18px 25px}
-.employee-portal .employee-home-wide .employee-home-icon{margin-bottom:8px}
-.employee-portal .employee-home-note{text-align:center;color:#a18a65;font-size:11px;margin:21px 0 3px}
-.employee-portal .employee-home-note span{color:#c4a15d;font-size:16px;margin-left:5px}
-.employee-portal .employee-bottom-logout{display:block!important;width:min(100%,520px)!important;margin:20px auto 0!important;padding:16px!important;border-radius:18px!important;background:linear-gradient(110deg,#d9bb7a,#b88e48)!important;border:1px solid #b48a43!important;color:#fff!important;font-size:16px!important;font-weight:700!important;box-shadow:0 7px 16px rgba(133,96,40,.15)!important}
-.employee-portal .site-footer,.employee-portal~.site-footer{display:none!important}
-@media(max-width:480px){.employee-portal{padding-top:17px!important}.employee-portal .employee-home-design{padding-left:10px;padding-right:10px}.employee-portal .employee-welcome-panel{padding:22px 17px 21px;border-radius:23px}.employee-portal .employee-welcome-copy p{font-size:12px}.employee-portal .employee-home-grid{gap:10px}.employee-portal .employee-home-tile{min-height:158px;padding:16px 10px 25px;border-radius:20px}.employee-portal .employee-home-tile b{font-size:15px}.employee-portal .employee-home-tile small{font-size:10px}.employee-portal .employee-home-wide{min-height:130px}}
-
+/* Employee portal split layout: keep the established cream, brown and champagne-gold palette. */
+.employee-workspace{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:16px;align-items:stretch;margin:18px 0 8px;direction:rtl}
+.employee-side-menu{display:flex;flex-direction:column;gap:12px;min-width:0}
+.employee-side-item{width:100%;min-height:112px;display:flex;align-items:center;gap:12px;text-align:right;direction:rtl;padding:17px 15px;border:1px solid #dfc995;border-radius:22px;background:linear-gradient(145deg,#fffefa 0%,#f7f1e4 55%,#efd8ae 100%);color:#4a3420;box-shadow:0 10px 20px rgba(168,139,82,.11),inset 0 1px 0 #fff;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
+.employee-side-item:active{transform:scale(.985)}
+.employee-side-item.active{background:linear-gradient(145deg,#4a2d14,#241508);border:2px solid #c9a866;color:#f4d28a;box-shadow:0 10px 22px rgba(74,45,20,.2),inset 0 1px 0 rgba(255,255,255,.25)}
+.employee-side-icon{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;border-radius:17px;background:rgba(255,255,255,.56);font-size:29px;box-shadow:inset 0 1px 0 #fff,0 4px 10px rgba(120,85,35,.1)}
+.employee-side-item.active .employee-side-icon{background:linear-gradient(145deg,#f7dfaa,#c99a4b)}
+.employee-side-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:7px}
+.employee-side-copy b{font-size:16px;line-height:1.5;color:inherit}.employee-side-copy small{font-size:11px;line-height:1.5;color:inherit;opacity:.78}
+.employee-side-arrow{font-size:32px;line-height:1;color:#b8873f}.employee-side-item.active .employee-side-arrow{color:#f2ce83}
+.employee-detail-panel{min-width:0;min-height:390px;padding:15px;border:1px solid #dfc995;border-radius:24px;background:linear-gradient(145deg,#fffefa 0%,#f8f0df 58%,#efd7ad 100%);box-shadow:0 12px 26px rgba(168,139,82,.12),inset 0 1px 0 #fff;overflow:hidden}
+.employee-detail-pages{min-width:0}.employee-detail-welcome{min-height:355px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;color:#5a4322}
+.employee-detail-mark{width:76px;height:76px;display:grid;place-items:center;border-radius:50%;font-size:39px;color:#9d7130;background:linear-gradient(145deg,#fffefa,#e8cf9f);border:1px solid #d2b477;box-shadow:0 8px 20px rgba(168,139,82,.18);margin-bottom:18px}
+.employee-detail-welcome h2{font-size:21px;color:#7d5a2d;margin:0 0 10px}.employee-detail-welcome p{font-size:13px;line-height:2;color:#897b66;margin:0;max-width:320px}
+.employee-detail-rule{width:75%;height:1px;background:linear-gradient(90deg,transparent,#c49a55,transparent);margin:25px 0 15px}.employee-detail-welcome>span{font-size:10px;letter-spacing:2px;color:#a88b52;font-weight:700}
+.employee-subpage{display:none;margin:0!important}.employee-subpage.active{display:block}.employee-detail-panel .portal-card{padding:13px!important;border:0!important;background:transparent!important;box-shadow:none!important}
+.employee-detail-panel .employee-table-wrap{max-width:100%;overflow-x:auto}
+@media(max-width:760px){.employee-workspace{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:9px}.employee-side-item{min-height:105px;padding:12px 9px;gap:8px;border-radius:17px}.employee-side-icon{width:43px;height:43px;flex-basis:43px;font-size:23px;border-radius:13px}.employee-side-copy b{font-size:13px}.employee-side-copy small{font-size:10px}.employee-side-arrow{font-size:25px}.employee-detail-panel{min-height:350px;padding:7px;border-radius:18px}.employee-detail-panel .portal-card{padding:8px!important}.employee-detail-welcome{min-height:320px;padding:12px}.employee-detail-welcome h2{font-size:17px}.employee-detail-welcome p{font-size:11px}}
+@media(max-width:430px){.employee-workspace{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:7px}.employee-side-item{min-height:92px;padding:9px 7px;gap:6px}.employee-side-icon{width:36px;height:36px;flex-basis:36px;font-size:19px}.employee-side-copy b{font-size:11px}.employee-side-copy small{font-size:9px}.employee-side-arrow{font-size:21px}.employee-detail-panel{padding:5px}.employee-detail-panel .employee-subhead h2{font-size:15px}.employee-detail-panel .employee-subhead{gap:5px}.employee-detail-panel .customer-back{padding:6px 8px;font-size:10px}}
 </style>
 </head>
 <body>
@@ -1368,21 +1356,15 @@ const employeePortalCard=document.querySelector("#portalContent")?.closest(".por
 if(employeePortalCard){const homeButton=employeePortalCard.querySelector(':scope > button[onclick*="showHome"]');if(homeButton){homeButton.textContent="تسجيل خروج";homeButton.setAttribute("onclick","logout()");homeButton.classList.add("employee-bottom-logout");}}
 
 document.getElementById("portalContent").innerHTML=`
-<section class="employee-home-design" id="employeeImageHome">
-  <div class="employee-welcome-panel">
-    <div class="employee-welcome-mark">✦</div>
-    <div class="employee-welcome-brand"><span class="employee-brand-seal">M</span><div><b>MOHAMMED</b><small>AUTO PARTS · قطع غيار السيارات</small></div></div>
-    <div class="employee-welcome-copy"><h2>مرحباً عزيزي الموظف</h2><p>إدارة المنتجات والمخزون والطلبات من مكان واحد. اختر القسم الذي تريد العمل عليه.</p></div>
-  </div>
-  <div class="employee-section-heading"><span>بوابتك للعمل</span><small>EMPLOYEE SERVICES</small></div>
-  <div class="employee-home-grid">
-    <button class="employee-home-tile" onclick="showEmployeePage('products')"><span class="employee-home-icon">⚙</span><b>إدارة المنتجات</b><small>إضافة القطع وتعديل بياناتها وإدارتها</small><i>‹</i></button>
-    <button class="employee-home-tile" onclick="showEmployeePage('inventory')"><span class="employee-home-icon">▤</span><b>المخزون</b><small>البحث والاستعلام عن القطع والكميات</small><i>‹</i></button>
-    <button class="employee-home-tile employee-home-wide" onclick="showEmployeePage('orders')"><span class="employee-home-icon">▧</span><b>الطلبات</b><small>متابعة الطلبات الجديدة والحالية وطلبات التوصيل</small><i>‹</i></button>
-  </div>
-  <div class="employee-home-note"><span>✧</span> كل أقسام العمل في مكان واحد</div>
-</section>
-<div class="employee-subpage" id="employeeProductsPage"><div class="portal-card">
+<div class="employee-workspace" id="employeeWorkspace">
+  <aside class="employee-side-menu" aria-label="أقسام الموظفين">
+    <button class="employee-side-item active" data-page="products" onclick="showEmployeePage('products')"><span class="employee-side-icon">📦</span><span class="employee-side-copy"><b>إدارة المنتجات</b><small>إضافة وتعديل القطع</small></span><span class="employee-side-arrow">‹</span></button>
+    <button class="employee-side-item" data-page="inventory" onclick="showEmployeePage('inventory')"><span class="employee-side-icon">📊</span><span class="employee-side-copy"><b>المخزون</b><small>الكميات والبحث</small></span><span class="employee-side-arrow">‹</span></button>
+    <button class="employee-side-item" data-page="orders" onclick="showEmployeePage('orders')"><span class="employee-side-icon">🛒</span><span class="employee-side-copy"><b>الطلبات والشحن</b><small>متابعة وتجهيز الطلبات</small></span><span class="employee-side-arrow">‹</span></button>
+  </aside>
+  <main class="employee-detail-panel" id="employeeDetailPanel">
+    <div class="employee-detail-welcome" id="employeeDetailWelcome"><div class="employee-detail-mark">✦</div><h2>مرحباً بك في بوابة الموظفين</h2><p>اختر أحد الأقسام من القائمة لعرض التفاصيل والعمل عليه هنا.</p><div class="employee-detail-rule"></div><span>MOHAMMED AUTO PARTS</span></div>
+    <div class="employee-detail-pages" id="employeeDetailPages"><div class="employee-subpage" id="employeeProductsPage"><div class="portal-card">
 <div class="employee-subhead"><h2>إدارة المنتجات</h2><button class="customer-back" onclick="backEmployeeHome()">رجوع</button></div>
 <p class="employee-info">ابحث باسم القطعة أو شركة السيارة أو الموديل أو رقم القطعة. يمكنك إضافة قطعة جديدة أو تعديل بيانات قطعة موجودة.</p>
 <div class="employee-search"><input id="productSearch" placeholder="اسم القطعة أو رقمها أو الشركة أو الموديل" oninput="renderEmployeeProducts()"><select id="productCategoryFilter" onchange="renderEmployeeProducts()"><option value="">كل أنواع القطع</option><option>فلاتر</option><option>فرامل</option><option>كهرباء</option><option>تعليق</option><option>تبريد</option><option>هيكل</option></select></div>
@@ -1415,21 +1397,23 @@ document.getElementById("portalContent").innerHTML=`
 <button class="employee-tab" id="empTabShipped" onclick="switchEmployeeOrders('shipped')">الطلبات التي خرجت</button>
 </div>
 <div id="employeeOrdersList"></div>
-</div></div>`;
-renderEmployeeProducts();renderEmployeeInventory();switchEmployeeOrders("new");
+</div></div></div>
+  </main>
+</div>`;
+renderEmployeeProducts();renderEmployeeInventory();switchEmployeeOrders("new");showEmployeePage("products");
 }
 function showEmployeePage(page){
-document.querySelectorAll(".employee-subpage").forEach(el=>el.classList.remove("active"));
 const ids={products:"employeeProductsPage",inventory:"employeeInventoryPage",orders:"employeeOrdersPage"};
-if(ids[page])document.getElementById(ids[page]).classList.add("active");
-const home=document.getElementById("employeeImageHome");if(home)home.style.display="none";
+document.querySelectorAll(".employee-subpage").forEach(el=>el.classList.remove("active"));
+document.querySelectorAll(".employee-side-item").forEach(el=>el.classList.toggle("active",el.dataset.page===page));
+const welcome=document.getElementById("employeeDetailWelcome");if(welcome)welcome.style.display="none";
+if(ids[page]){const target=document.getElementById(ids[page]);if(target)target.classList.add("active");}
 if(page==="products")renderEmployeeProducts();if(page==="inventory")renderEmployeeInventory();if(page==="orders")switchEmployeeOrders("new");
-window.scrollTo({top:0,behavior:"smooth"});
 }
 function backEmployeeHome(){
 document.querySelectorAll(".employee-subpage").forEach(el=>el.classList.remove("active"));
-const home=document.getElementById("employeeImageHome");if(home)home.style.display="block";
-window.scrollTo({top:0,behavior:"smooth"});
+document.querySelectorAll(".employee-side-item").forEach(el=>el.classList.remove("active"));
+const welcome=document.getElementById("employeeDetailWelcome");if(welcome)welcome.style.display="flex";
 }
 function employeeSearchMatch(p,q){
 return (p.name+" "+p.number+" "+p.category+" "+p.make+" "+p.model+" "+p.year+" "+(p.company||"")).toLowerCase().includes(q);
