@@ -855,6 +855,67 @@ function renderCustomerComplaints(){
 .employee-scan-status{font-size:13px;font-weight:700;color:#8b6d38;margin-top:8px;min-height:20px}
 @media(max-width:520px){.employee-barcode-row{flex-wrap:wrap}.employee-scan-btn{min-height:42px;flex:0 0 100%}}
 
+
+/* ===== بوابة الموظفين الجديدة: قسمان متجاوبان وهوية Luxury ===== */
+.employee-workspace{grid-template-columns:250px minmax(0,1fr)!important;gap:16px!important;direction:rtl!important;align-items:start!important}
+.employee-side-menu{position:sticky;top:90px;display:grid!important;grid-template-columns:1fr!important;gap:11px!important}
+.employee-side-item{min-height:86px!important;border-radius:17px!important;padding:13px!important}
+.employee-side-item.active{background:linear-gradient(145deg,#4a2d14,#241508)!important}
+.employee-detail-panel{min-height:600px!important;padding:18px!important;background:linear-gradient(145deg,#fffefa 0%,#f8f0df 65%,#f0dfbf 100%)!important}
+.employee-detail-panel .portal-card{padding:12px!important}
+.employee-subhead h2{font-size:21px!important;color:#76552b!important}
+.employee-product-search{width:100%;margin:10px 0 15px!important}
+.employee-product-search input{width:100%;min-height:48px;padding:13px 16px;border:1px solid #d9c49b;border-radius:13px;background:#fffefa;color:#514a3e;font-size:14px}
+.employee-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 18px}
+.employee-kpi{border:1px solid #ddc89f;border-radius:15px;background:linear-gradient(145deg,#fffefa,#f3e4c5);padding:14px 10px;text-align:center;box-shadow:0 7px 16px rgba(130,91,34,.08)}
+.employee-kpi span{display:block;font-size:11px;color:#795d32;line-height:1.6}.employee-kpi strong{display:block;font-size:25px;color:#493018;margin-top:5px;font-variant-numeric:tabular-nums}
+.employee-form-title{margin:18px 0 10px;padding:12px 15px;border-radius:12px;background:linear-gradient(135deg,#513116,#2d1a0b);color:#f5d99f;font-size:16px;font-weight:800}
+.employee-form{background:#fffaf0!important;border-color:#e2cfaa!important}
+.employee-form input,.employee-form select{min-height:43px}
+.employee-year-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:7px}
+.employee-year-chip{display:flex;align-items:center;justify-content:center;gap:5px;border:1px solid #dfcfb0;border-radius:9px;background:#fffefa;padding:8px 3px;font-size:11px;color:#6e5735}
+.employee-year-chip input{width:auto;min-height:0;accent-color:#a77b36}
+.employee-scan-box{grid-column:1/-1;border:1px solid #d9c49b;border-radius:15px;background:linear-gradient(145deg,#fffefa,#f5ead4);padding:14px}
+.employee-scan-box-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.employee-scan-box-head b{color:#75552b}
+.employee-scan-count{font-size:24px;font-weight:900;color:#6b4b20;font-variant-numeric:tabular-nums}
+.employee-crn-list{max-height:150px;overflow:auto;margin-top:10px;display:grid;gap:6px}
+.employee-crn-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px solid #eee2ca;border-radius:9px;padding:8px 10px;font-size:11px;direction:ltr}
+.employee-crn-row small{direction:rtl;color:#21834a;font-weight:800}
+.employee-product-card{border:1px solid #e6d6b8;border-radius:14px;background:#fffefa;padding:13px;margin:10px 0;display:flex;justify-content:space-between;gap:12px;align-items:center;box-shadow:0 5px 13px rgba(168,139,82,.05)}
+.employee-product-card h3{font-size:14px;color:#563c20;margin:0 0 5px}.employee-product-card p{font-size:11px;color:#857966;margin:3px 0;line-height:1.7}
+.employee-product-card .employee-stock-count{font-size:20px;color:#76552b;font-weight:900;white-space:nowrap}
+.employee-product-card-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.employee-order-card{border-color:#e2cfaa!important}.employee-order-card .employee-order-actions button{min-height:40px}
+.employee-order-detail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.employee-order-detail div{background:#faf5e9;border:1px solid #eee2ca;border-radius:9px;padding:9px;font-size:11px;line-height:1.7}.employee-order-detail b{display:block;color:#886936;margin-bottom:3px}
+.employee-order-items{background:#fffaf0;border:1px solid #eee2ca;border-radius:10px;padding:10px;font-size:12px;line-height:1.9}
+.employee-print-label{background:#fff;border:1px dashed #8f8f8f;padding:18px;margin:12px 0;color:#111;border-radius:5px}
+.employee-print-label h2{text-align:center;margin:0 0 10px;font-size:18px}.employee-print-label p{margin:5px 0;font-size:13px;line-height:1.7}
+.employee-scan-overlay{background:rgba(25,18,10,.88)!important;backdrop-filter:blur(5px)}
+.employee-scan-dialog{width:min(560px,100%)!important;max-height:94vh;overflow:auto;border-radius:22px!important;padding:16px!important;background:linear-gradient(145deg,#fffefa,#f5ead4)!important}
+.employee-scan-head h3{color:#62431d!important}.employee-scan-close{font-size:23px!important;min-width:42px;min-height:42px}
+#employeeBarcodeReader{min-height:260px;border:2px solid #c6a568;position:relative}
+#employeeBarcodeReader video{object-fit:cover!important}
+.employee-scan-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}.employee-scan-metric{background:#fff;border:1px solid #e5d4b1;border-radius:10px;padding:9px;text-align:center}.employee-scan-metric b{display:block;font-size:20px;color:#65451d}.employee-scan-metric span{font-size:10px;color:#83745e}
+.employee-scan-actions{display:flex;gap:8px;margin-top:12px}.employee-scan-actions button{flex:1;min-height:43px}
+.employee-scan-status.success{color:#178247}.employee-scan-status.error{color:#b3261e}
+.employee-two-stage{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.employee-two-stage .employee-tab{flex:1;min-width:130px}
+.employee-mobile-back{display:none}
+@media(max-width:760px){
+ .employee-workspace{grid-template-columns:1fr!important;gap:10px!important;margin-top:10px!important}
+ .employee-side-menu{position:static;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .employee-side-item{min-height:76px!important;padding:9px!important;gap:7px!important;border-radius:14px!important}
+ .employee-side-icon{width:38px!important;height:38px!important;flex:0 0 38px!important;font-size:21px!important;border-radius:11px!important}
+ .employee-side-copy b{font-size:12px!important}.employee-side-copy small{font-size:9px!important}.employee-side-arrow{font-size:20px!important}
+ .employee-detail-panel{min-height:0!important;padding:9px!important;border-radius:17px!important}
+ .employee-kpis{gap:6px}.employee-kpi{padding:10px 5px;border-radius:11px}.employee-kpi span{font-size:9px}.employee-kpi strong{font-size:20px}
+ .employee-form{grid-template-columns:1fr!important;padding:11px!important}.employee-form .full,.employee-form-actions{grid-column:1!important}
+ .employee-year-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .employee-product-card{align-items:flex-start}.employee-order-detail{grid-template-columns:1fr 1fr}
+ .employee-scan-dialog{padding:11px!important}.employee-scan-metrics{gap:5px}.employee-scan-metric{padding:7px 3px}
+}
+@media(max-width:390px){.employee-side-item{gap:5px!important;padding:7px!important}.employee-side-copy b{font-size:11px!important}.employee-side-copy small{font-size:8px!important}.employee-order-detail{grid-template-columns:1fr}.employee-year-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media print{body *{visibility:hidden!important}#employeePrintArea,#employeePrintArea *{visibility:visible!important}#employeePrintArea{position:absolute;inset:0;width:100%;padding:12mm;background:#fff!important;color:#111!important}#employeePrintArea .employee-print-label{border:1px solid #222;border-radius:0;page-break-inside:avoid}}
+
 </style>
 </head>
 <body>
@@ -1591,7 +1652,7 @@ function adminFilterProducts(){
  const legend=`<div class="stock-legend" aria-label="دليل ألوان حالة المخزون"><span class="stock-legend-title">دليل ألوان المخزون:</span><span class="stock-legend-item"><i class="stock-legend-dot empty"></i><b>${groups.empty}</b> نفد المخزون</span><span class="stock-legend-item"><i class="stock-legend-dot red"></i><b>${groups.red}</b> أحمر: 50 قطعة أو أقل</span><span class="stock-legend-item"><i class="stock-legend-dot yellow"></i><b>${groups.yellow}</b> أصفر: من 51 إلى 100 قطعة</span><span class="stock-legend-item"><i class="stock-legend-dot green"></i><b>${groups.green}</b> أخضر: أكثر من 100 قطعة</span></div>`;
  target.innerHTML=table+legend;
 }
-function adminOrderList(tab){return getOrders().filter(o=>{let s=o.status||'طلب جديد';return tab==='new'?(s==='طلب جديد'||s==='جديد'):tab==='current'?(s==='قيد التجهيز'||s==='خرج للتوصيل'):(s==='تم التسليم'||s==='ناجح'||s==='مكتمل')})}
+function adminOrderList(tab){return getOrders().filter(o=>{let s=o.status||'طلب جديد';return tab==='new'?(s==='طلب جديد'||s==='جديد'):tab==='current'?(['قيد التجهيز','خرج للتوصيل','تم تجهيز طلبك','تم تغليف طلبك','تم توصيل طلبك إلى شركة الشحن'].includes(s)):(s==='تم التسليم'||s==='ناجح'||s==='مكتمل')})}
 function adminRenderOrders(tab='new'){
  const b=document.getElementById('adminSectionBody');if(!b)return;const tabs=[['new','الطلبات الجديدة'],['current','الطلبات قيد التجهيز'],['success','الطلبات التي وصلت']];
  b.innerHTML='<div class="admin-readonly">🔒 صلاحية الإدارة في هذا القسم: مشاهدة وقراءة فقط. لا توجد أزرار لتغيير الحالة أو الإلغاء أو إصدار أوامر.</div><div class="admin-filter-row">'+tabs.map(([k,t])=>`<button class="btn ${tab===k?'btn-gold':'btn-outline'}" onclick="adminRenderOrders('${k}')">${t} (${adminOrderList(k).length})</button>`).join('')+'</div><div id="adminOrdersList"></div>';
@@ -1656,6 +1717,180 @@ function addToCart(id){const p=products.find(x=>String(x.id)===String(id));if(!p
 function updateEmployeeOrder(id,status,stage){const orders=getOrders(),o=orders.find(x=>x.id===id);if(!o)return;o.status=status;o.stage=stage;if(status==='تم التسليم')o.deliveredAt=new Date().toLocaleString('ar-SA');saveData('map_customer_orders',orders);const active=document.querySelector('.employee-tab.active'),tab=active?.id==='empTabCurrent'?'current':active?.id==='empTabShipped'?'shipped':'new';renderEmployeeOrders(tab);alert('تم تحديث حالة الطلب.')}
 function createCustomerOrder(){if(!cart.length)return;for(const item of cart){const p=products.find(x=>x.id===item.id);if(!p||Number(p.stock)<item.qty)return alert('الكمية غير كافية للقطعة: '+item.name)}const profile=getCustomer(),orders=getOrders(),now=new Date();cart.forEach(i=>{const p=products.find(x=>x.id===i.id);p.stock=Number(p.stock)-i.qty;p.sold=(Number(p.sold)||0)+i.qty});saveData('map_employee_products',products);const order={id:'MAP-'+Date.now().toString().slice(-8),customerName:profile.name||'عميل',phone:currentUser?.phone||profile.phone,location:profile.address||'',createdAt:now.toLocaleString('ar-SA'),date:now.toLocaleString('ar-SA'),items:cart.map(i=>({...i})),total:cart.reduce((s,i)=>s+i.price*i.qty,0),type:'طلب قطع غيار',status:'طلب جديد',stage:1};orders.unshift(order);saveData('map_customer_orders',orders);cart=[];saveCart();pendingCheckout=false;refreshStore();renderCustomerOrders();showCustomerPage('orders');alert('تم إنشاء طلبك التجريبي بنجاح.')}
 function buildAdminPortal(){const container=document.getElementById('portalContainer');container.classList.remove('customer-portal','employee-portal');container.classList.add('admin-portal');const top=container.querySelector('.portal-top');if(top)top.style.display='none';const shell=document.getElementById('portalContent').parentElement;['portalWelcome','portalDescription'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display='none'});const back=shell.querySelector("button[onclick='showHome()']");if(back)back.style.display='none';document.getElementById('portalEyebrow').textContent='ADMIN PORTAL';document.getElementById('portalTitle').textContent='بوابة الإدارة';document.getElementById('portalUser').textContent='مدير النظام · أهلاً بك';const f=document.querySelector('.site-footer');if(f)f.style.display='none';document.getElementById('portalContent').innerHTML=`<div class="admin-design" id="adminHome"><div class="admin-brand"><div class="admin-brand-emblem">🚘</div><div class="admin-brand-word"><strong>MOHAMMED</strong><span>AUTO PARTS</span></div><div class="admin-user-chip"><b>مدير النظام</b><span>أهلاً بك ♟</span></div></div><section class="admin-welcome"><div class="admin-crown">♛</div><h1>بوابة الإدارة</h1><p>مرحباً بك في لوحة إدارة المتجر</p></section><div class="admin-section-label">لوحة التحكم والإدارة</div><div class="admin-menu"><button class="admin-tile" onclick="adminOpenSection('products')"><span class="admin-tile-icon">📦📈</span><span class="admin-tile-copy"><b>إدارة المنتجات والمخزون</b><small>تنبيهات المخزون والكميات والأسعار</small></span><i>›</i></button><button class="admin-tile" onclick="adminOpenSection('orders')"><span class="admin-tile-icon">🛒</span><span class="admin-tile-copy"><b>إدارة الطلبات</b><small>الجديدة وقيد التجهيز والتي وصلت — عرض فقط</small></span><i>›</i></button><button class="admin-tile" onclick="adminOpenSection('people')"><span class="admin-tile-icon">💬</span><span class="admin-tile-copy"><b>إدارة الشكاوى</b><small>محادثات العملاء والردود والإغلاق</small></span><i>›</i></button><button class="admin-tile" onclick="adminOpenSection('invoices')"><span class="admin-tile-icon">🧾</span><span class="admin-tile-copy"><b>فواتير المشتريات</b><small>فواتير متعددة الأصناف وربط المخزون</small></span><i>›</i></button><button class="admin-tile" onclick="adminOpenSection('offers')"><span class="admin-tile-icon">🏷️</span><span class="admin-tile-copy"><b>إدارة العروض والخصومات</b><small>إنشاء العروض ونشرها للعملاء</small></span><i>›</i></button><button class="admin-tile admin-wide" onclick="adminOpenSection('settings')"><span class="admin-tile-icon">⚙️</span><span class="admin-tile-copy"><b>إعدادات المتجر والفروع والورش</b><small>إضافة وإدارة مواقع الفروع والورش ونشرها</small></span><i>›</i></button></div><div class="admin-logout-wrap"><button class="admin-logout" onclick="logout()">تسجيل الخروج ⇥</button></div></div><div id="adminSectionHost"></div>`;adminEnsureData()}
+
+
+/* ===== منطق بوابة الموظفين الجديدة وقارئ CRN الجماعي ===== */
+let employeeNewCrns=[];
+let employeeStockTargetId=null;
+let employeeScannerMode='new';
+let employeeScannerSeenAt=0;
+let employeeScannerSeenValue='';
+let employeeScannerAccepted=0;
+let employeeScannerDuplicates=0;
+let employeeScannerRejected=0;
+let employeeScanBusy=false;
+
+function buildEmployeePortal(){
+ const container=document.getElementById('portalContainer');
+ container.classList.remove('customer-portal','admin-portal');container.classList.add('employee-portal');
+ const top=container.querySelector('.portal-top');if(top)top.style.display='';
+ document.getElementById('portalEyebrow').textContent='EMPLOYEE EXPERIENCE';
+ document.getElementById('portalTitle').textContent='بوابة الموظفين';
+ const employeeLogout=document.querySelector('.logout-btn');if(employeeLogout)employeeLogout.style.display='none';
+ let employeeClock=document.getElementById('employeeDateTime');
+ if(!employeeClock){employeeClock=document.createElement('div');employeeClock.id='employeeDateTime';employeeClock.className='employee-date-time';document.getElementById('portalTitle').parentElement.appendChild(employeeClock)}
+ const updateClock=()=>{const now=new Date();employeeClock.innerHTML='<span>'+now.toLocaleDateString('ar-SA',{weekday:'long',year:'numeric',month:'long',day:'numeric'})+'</span><strong>'+now.toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'})+'</strong>'};
+ updateClock();if(window.employeeClockTimer)clearInterval(window.employeeClockTimer);window.employeeClockTimer=setInterval(updateClock,30000);
+ const card=document.querySelector('#portalContent')?.closest('.portal-card');if(card){const home=card.querySelector(':scope > button[onclick*="showHome"]');if(home){home.textContent='تسجيل خروج';home.setAttribute('onclick','logout()');home.classList.add('employee-bottom-logout')}}
+ document.getElementById('portalContent').innerHTML=`
+ <div class="employee-workspace" id="employeeWorkspace">
+  <aside class="employee-side-menu" aria-label="القسمان الرئيسيان">
+   <button class="employee-side-item active" data-page="products" onclick="showEmployeePage('products')"><span class="employee-side-icon">📦</span><span class="employee-side-copy"><b>إضافات منتجات وإدارة المخزون</b><small>إضافة القطع ومتابعة الرصيد</small></span><span class="employee-side-arrow">‹</span></button>
+   <button class="employee-side-item" data-page="orders" onclick="showEmployeePage('orders')"><span class="employee-side-icon">🛒</span><span class="employee-side-copy"><b>إدارة الطلبات</b><small>التجهيز والتغليف والشحن</small></span><span class="employee-side-arrow">‹</span></button>
+  </aside>
+  <main class="employee-detail-panel" id="employeeDetailPanel">
+   <section class="employee-subpage active" id="employeeProductsPage"><div class="portal-card">
+    <div class="employee-subhead"><h2>إضافات منتجات وإدارة المخزون</h2></div>
+    <div class="employee-product-search"><input id="employeePartSearch" placeholder="ابحث باسم القطعة..." oninput="renderEmployeeProducts()" autocomplete="off"></div>
+    <div class="employee-kpis" id="employeeProductKpis"></div>
+    <div class="employee-form-title">إضافة منتج جديد</div>
+    <div class="employee-form" id="employeeProductForm">
+     <div><label>اسم الشركة</label><select id="epCompany" onchange="employeeLoadModels()"><option value="تويوتا">تويوتا</option><option value="لكزس">لكزس</option></select></div>
+     <div><label>نوع السيارة</label><select id="epModel"><option value="كامري">كامري</option></select></div>
+     <div class="full"><label>الموديلات / سنوات الصنع (اختر سنة أو أكثر من 2012 إلى 2026)</label><div class="employee-year-grid" id="employeeYearGrid"></div></div>
+     <div class="full"><label>اسم القطعة الظاهر للعملاء</label><input id="epName" placeholder="مثال: فلتر زيت المحرك" maxlength="100"></div>
+     <div><label>نوع القطعة</label><select id="epCategory"><option value="فلاتر">فلاتر</option><option value="فرامل">فرامل</option><option value="كهرباء">كهرباء</option><option value="تعليق">تعليق</option><option value="تبريد">تبريد</option><option value="هيكل">هيكل</option><option value="أخرى">أخرى</option></select></div>
+     <div><label>سعر البيع بالريال</label><input id="epPrice" type="number" min="0" step="0.01" placeholder="السعر"></div>
+     <div class="employee-scan-box">
+      <div class="employee-scan-box-head"><b>مسح CRN لكل قطعة فعلية</b><span class="employee-scan-count" id="employeeNewCrnCount">0 قطعة</span></div>
+      <p class="employee-info">امسح باركود CRN الموجود على كل قطعة. كل رقم يمثل قطعة واحدة، ولا يمكن إدخال الرقم يدوياً أو تكراره.</p>
+      <button type="button" class="btn btn-gold" onclick="openEmployeeCRNScanner('new')">▦ فتح قارئ CRN ومسح القطع</button>
+      <div class="employee-crn-list" id="employeeNewCrnList"><div class="notice">لم يتم مسح أي قطعة بعد.</div></div>
+     </div>
+     <div class="employee-form-actions"><button type="button" class="btn btn-gold" onclick="saveEmployeeProduct()">حفظ المنتج والقطع الممسوحة</button><button type="button" class="btn btn-outline" onclick="clearEmployeeProductForm()">مسح النموذج</button></div>
+    </div>
+    <div class="employee-form-title">المنتجات المسجلة والمخزون</div>
+    <div id="employeeProductList"></div>
+   </div></section>
+   <section class="employee-subpage" id="employeeOrdersPage"><div class="portal-card">
+    <div class="employee-subhead"><h2>إدارة الطلبات</h2></div>
+    <div class="employee-two-stage">
+     <button class="employee-tab active" id="empTabNew" onclick="switchEmployeeOrders('new')">الطلبات الجديدة</button>
+     <button class="employee-tab" id="empTabCurrent" onclick="switchEmployeeOrders('current')">تجهيز وتغليف</button>
+     <button class="employee-tab" id="empTabShipped" onclick="switchEmployeeOrders('shipped')">طلبات بحاجة شحن</button>
+    </div>
+    <div id="employeeOrdersList"></div>
+   </div></section>
+  </main>
+ </div><div id="employeePrintArea" hidden></div>`;
+ employeeNewCrns=[];employeeLoadModels();employeeRenderYears();renderEmployeeProducts();switchEmployeeOrders('new');showEmployeePage('products');
+}
+function showEmployeePage(page){
+ const ids={products:'employeeProductsPage',orders:'employeeOrdersPage'};
+ document.querySelectorAll('#employeeDetailPanel .employee-subpage').forEach(el=>el.classList.remove('active'));
+ document.querySelectorAll('.employee-side-item').forEach(el=>el.classList.toggle('active',el.dataset.page===page));
+ if(ids[page])document.getElementById(ids[page])?.classList.add('active');
+ if(page==='products')renderEmployeeProducts();if(page==='orders')switchEmployeeOrders('new');
+}
+function employeeLoadModels(){
+ const company=document.getElementById('epCompany')?.value||'تويوتا',select=document.getElementById('epModel');if(!select)return;
+ const models=company==='لكزس'?['ES','LS','RX','LX','NX','IS','GX','UX']:['كامري','كورولا','يارس','لاندكروزر','هايلكس','راف4','برادو','أفالون'];
+ select.innerHTML=models.map(m=>`<option value="${escapeAttr(m)}">${escapeHTML(m)}</option>`).join('');
+}
+function employeeRenderYears(){const el=document.getElementById('employeeYearGrid');if(!el)return;el.innerHTML=Array.from({length:15},(_,i)=>2026-i).map(y=>`<label class="employee-year-chip"><input type="checkbox" value="${y}"><span>${y}</span></label>`).join('')}
+function employeeSelectedYears(){return [...document.querySelectorAll('#employeeYearGrid input:checked')].map(x=>x.value).sort()}
+function employeeGlobalCrnSet(exceptProductId=null){const set=new Set();(products||[]).forEach(p=>{if(String(p.id)===String(exceptProductId))return;[...(p.crnCodes||[]),...(p.soldCrnCodes||[])].forEach(c=>set.add(String(c).trim().toUpperCase()))});return set}
+function employeeRenderCrnDraft(){const count=document.getElementById('employeeNewCrnCount'),list=document.getElementById('employeeNewCrnList');if(count)count.textContent=employeeNewCrns.length+' قطعة';if(list)list.innerHTML=employeeNewCrns.length?employeeNewCrns.slice(-30).reverse().map((c,i)=>`<div class="employee-crn-row"><span>${escapeHTML(c)}</span><small>✓ مقبول</small></div>`).join(''):'<div class="notice">لم يتم مسح أي قطعة بعد.</div>'}
+function renderEmployeeProducts(){
+ const area=document.getElementById('employeeProductList');if(!area)return;
+ products=readStorage('map_employee_products',products);
+ const q=(document.getElementById('employeePartSearch')?.value||'').trim().toLowerCase();
+ const list=products.filter(p=>String(p.name||'').toLowerCase().includes(q));
+ const total=products.reduce((n,p)=>n+(Number(p.stock)||0),0);
+ const pending=getOrders().filter(o=>['طلب جديد','جديد'].includes(o.status||'طلب جديد')).reduce((sum,o)=>sum+(o.items||[]).reduce((n,i)=>n+(Number(i.qty)||0),0),0);
+ const k=document.getElementById('employeeProductKpis');if(k)k.innerHTML=`<div class="employee-kpi"><span>عدد المنتجات الكاملة</span><strong>${products.length}</strong></div><div class="employee-kpi"><span>القطع المتبقية في المخزن</span><strong>${total}</strong></div><div class="employee-kpi"><span>قطع مطلوبة وتحتاج تجهيز</span><strong>${pending}</strong></div>`;
+ if(!list.length){area.innerHTML='<div class="customer-empty">لا توجد منتجات مطابقة لبحثك.</div>';return}
+ area.innerHTML=list.map(p=>`<article class="employee-product-card"><div style="min-width:0;flex:1"><h3>${escapeHTML(p.name)}</h3><p>${escapeHTML(p.company||p.make||'')} · ${escapeHTML(p.model||'')} · ${escapeHTML(Array.isArray(p.years)?p.years.join('، '):(p.year||''))}</p><p>CRN المسجلة: ${Array.isArray(p.crnCodes)?p.crnCodes.length:'غير متوفر في السجل القديم'}</p><div class="employee-product-card-actions"><button class="btn btn-outline" onclick="startEmployeeStockScan('${String(p.id).replace(/'/g,'')}')">＋ إضافة مخزون عبر CRN</button></div></div><div class="employee-stock-count">${Number(p.stock)||0}<small style="display:block;font-size:9px;font-weight:500">متوفر</small></div></article>`).join('');
+}
+function loadEmployeeBarcodeLibrary(){
+ if(window.Html5Qrcode)return Promise.resolve();if(employeeBarcodeScriptPromise)return employeeBarcodeScriptPromise;
+ employeeBarcodeScriptPromise=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js';script.onload=()=>window.Html5Qrcode?resolve():reject(new Error('تعذر تحميل مكتبة قراءة الباركود'));script.onerror=()=>reject(new Error('تعذر تحميل مكتبة قراءة الباركود. تحقق من اتصال الإنترنت.'));document.head.appendChild(script)});return employeeBarcodeScriptPromise;
+}
+async function openEmployeeCRNScanner(mode='new'){
+ if(!navigator.mediaDevices?.getUserMedia){alert('متصفحك لا يدعم الكاميرا. افتح الصفحة عبر HTTPS في Safari أو Chrome.');return}
+ if(employeeBarcodeScannerInstance)await closeEmployeeBarcodeScanner();
+ employeeScannerMode=mode;employeeScannerSeenAt=0;employeeScannerSeenValue='';employeeScanBusy=false;employeeScannerAccepted=0;employeeScannerDuplicates=0;employeeScannerRejected=0;
+ const overlay=document.createElement('div');overlay.id='employeeBarcodeOverlay';overlay.className='employee-scan-overlay';
+ overlay.innerHTML=`<div class="employee-scan-dialog" role="dialog" aria-modal="true" aria-label="قارئ CRN"><div class="employee-scan-head"><h3>قارئ CRN — مسح متتابع</h3><button class="employee-scan-close" type="button" onclick="closeEmployeeBarcodeScanner()">×</button></div><div id="employeeBarcodeReader"></div><div class="employee-scan-status" id="employeeBarcodeStatus">جاري تشغيل الكاميرا…</div><div class="employee-scan-metrics"><div class="employee-scan-metric"><b id="employeeScanAccepted">0</b><span>تم قبولها</span></div><div class="employee-scan-metric"><b id="employeeScanDuplicates">0</b><span>مكررة</span></div><div class="employee-scan-metric"><b id="employeeScanRejected">0</b><span>مرفوضة</span></div></div><p class="employee-scan-help">وجّه الكاميرا إلى باركود CRN لكل قطعة. سيبقى القارئ مفتوحاً لمسح القطع بالتتابع، وكل CRN يسجل قطعة واحدة فقط.</p><div class="employee-scan-actions"><button type="button" class="btn btn-gold" onclick="finishEmployeeCRNScan()">إنهاء المسح وحفظ العدد</button></div></div>`;
+ overlay.addEventListener('click',e=>{if(e.target===overlay)closeEmployeeBarcodeScanner()});document.body.appendChild(overlay);
+ try{
+  await loadEmployeeBarcodeLibrary();if(!document.getElementById('employeeBarcodeReader'))return;
+  const F=Html5QrcodeSupportedFormats;const formats=[F.QR_CODE,F.DATA_MATRIX,F.CODE_128,F.CODE_39,F.CODE_93,F.EAN_13,F.EAN_8,F.UPC_A,F.UPC_E,F.ITF,F.CODABAR,F.PDF_417,F.AZTEC].filter(v=>v!==undefined);
+  employeeBarcodeScannerInstance=new Html5Qrcode('employeeBarcodeReader',{formatsToSupport:formats,verbose:false});
+  const cameras=await Html5Qrcode.getCameras();if(!cameras.length)throw new Error('لم يتم العثور على كاميرا.');
+  const preferred=cameras.find(c=>/back|rear|environment|خلف/i.test(c.label||''))||cameras[cameras.length-1];
+  await employeeBarcodeScannerInstance.start(preferred.id,{fps:12,qrbox:{width:Math.min(310,Math.floor(window.innerWidth*.76)),height:145},aspectRatio:1.777},decoded=>employeeBarcodeScanned(decoded),()=>{});
+  const status=document.getElementById('employeeBarcodeStatus');if(status)status.textContent='الكاميرا جاهزة — امسح القطع بالتتابع.';
+ }catch(error){const status=document.getElementById('employeeBarcodeStatus');if(status){status.textContent=error?.message||'تعذر تشغيل الكاميرا.';status.classList.add('error')}console.error('CRN scanner:',error)}
+}
+async function employeeBarcodeScanned(raw){
+ const value=String(raw||'').trim();if(!value||employeeScanBusy)return;
+ const now=Date.now();if(value===employeeScannerSeenValue&&now-employeeScannerSeenAt<1800)return;employeeScannerSeenValue=value;employeeScannerSeenAt=now;
+ const normalized=value.toUpperCase();
+ const draft=employeeScannerMode==='new'?employeeNewCrns:(window.employeeStockDraftCrns||[]);
+ const global=employeeGlobalCrnSet();
+ if(global.has(normalized)||draft.some(x=>String(x).toUpperCase()===normalized)){
+  employeeScannerDuplicates++;employeeUpdateScannerMetrics();employeeSetScannerStatus('هذا CRN مسجل مسبقاً أو مكرر — لم تتم إضافته.','error');return;
+ }
+ if(!/^[A-Z0-9][A-Z0-9._/-]{1,79}$/i.test(value)){
+  employeeScannerRejected++;employeeUpdateScannerMetrics();employeeSetScannerStatus('صيغة CRN غير مقبولة. لم تتم إضافة القطعة.','error');return;
+ }
+ draft.push(value);if(employeeScannerMode==='new')employeeNewCrns=draft;else window.employeeStockDraftCrns=draft;
+ employeeScannerAccepted++;employeeUpdateScannerMetrics();employeeSetScannerStatus('تم قبول CRN وإضافة قطعة واحدة للمسح.','success');
+ if(employeeScannerMode==='new')employeeRenderCrnDraft();
+}
+function employeeUpdateScannerMetrics(){[['employeeScanAccepted',employeeScannerAccepted],['employeeScanDuplicates',employeeScannerDuplicates],['employeeScanRejected',employeeScannerRejected]].forEach(([id,n])=>{const e=document.getElementById(id);if(e)e.textContent=n})}
+function employeeSetScannerStatus(message,type){const e=document.getElementById('employeeBarcodeStatus');if(e){e.textContent=message;e.className='employee-scan-status '+(type||'')}}
+async function closeEmployeeBarcodeScanner(){const scanner=employeeBarcodeScannerInstance;employeeBarcodeScannerInstance=null;if(scanner){try{if(scanner.isScanning)await scanner.stop()}catch(e){}try{scanner.clear()}catch(e){}}document.getElementById('employeeBarcodeOverlay')?.remove()}
+async function finishEmployeeCRNScan(){const mode=employeeScannerMode;await closeEmployeeBarcodeScanner();if(mode==='stock')await saveEmployeeStockCrns();else employeeRenderCrnDraft()}
+function startEmployeeStockScan(id){const p=products.find(x=>String(x.id)===String(id));if(!p)return;employeeStockTargetId=p.id;window.employeeStockDraftCrns=[];openEmployeeCRNScanner('stock').then(()=>{});}
+async function saveEmployeeStockCrns(){const p=products.find(x=>String(x.id)===String(employeeStockTargetId));if(!p)return alert('لم يتم العثور على المنتج.');const codes=window.employeeStockDraftCrns||[];if(!codes.length)return alert('امسح CRN لقطعة واحدة على الأقل.');const global=employeeGlobalCrnSet();if(codes.some(c=>global.has(String(c).toUpperCase())))return alert('توجد أرقام CRN مكررة. لم يتم حفظ الإضافة.');if(!Array.isArray(p.crnCodes)){p.legacyStock=Number(p.stock)||0;p.crnCodes=[]}p.soldCrnCodes=Array.isArray(p.soldCrnCodes)?p.soldCrnCodes:[];p.crnCodes.push(...codes);p.stock=(Number(p.legacyStock)||0)+p.crnCodes.length;saveData('map_employee_products',products);window.employeeStockDraftCrns=[];employeeStockTargetId=null;renderEmployeeProducts();refreshStore();alert('تمت إضافة '+codes.length+' قطعة، وكل قطعة مرتبطة برقم CRN مستقل.')}
+function saveEmployeeProduct(){
+ const name=document.getElementById('epName')?.value.trim(),company=document.getElementById('epCompany')?.value,model=document.getElementById('epModel')?.value,years=employeeSelectedYears(),category=document.getElementById('epCategory')?.value,price=Number(document.getElementById('epPrice')?.value);
+ if(!name||!company||!model||!years.length||!category||!document.getElementById('epPrice')?.value)return alert('أكمل اسم القطعة والشركة والسيارة وسنة الصنع والسعر.');
+ if(!Number.isFinite(price)||price<0)return alert('أدخل سعر بيع صحيحاً.');
+ if(!employeeNewCrns.length)return alert('لا يمكن حفظ المنتج دون مسح CRN لكل قطعة.');
+ const global=employeeGlobalCrnSet();const local=new Set();for(const code of employeeNewCrns){const key=String(code).toUpperCase();if(global.has(key)||local.has(key))return alert('يوجد CRN مكرر. راجع قائمة المسح قبل الحفظ.');local.add(key)}
+ const product={id:'CRN-'+Date.now(),name,company,make:company,model,years,year:years.join('، '),number:'PRD-'+Date.now().toString().slice(-8),crnCodes:employeeNewCrns.slice(),soldCrnCodes:[],legacyStock:0,category,price,stock:employeeNewCrns.length,sold:0,icon:'⚙'};
+ products.unshift(product);saveData('map_employee_products',products);employeeNewCrns=[];clearEmployeeProductForm();refreshStore();renderEmployeeProducts();alert('تم حفظ المنتج بنجاح. عدد القطع المسجلة: '+product.stock+'، ولكل قطعة CRN مستقل.');
+}
+function clearEmployeeProductForm(){['epName','epPrice'].forEach(id=>{const e=document.getElementById(id);if(e)e.value=''});document.querySelectorAll('#employeeYearGrid input').forEach(x=>x.checked=false);employeeNewCrns=[];employeeRenderCrnDraft()}
+function switchEmployeeOrders(tab){const ids={new:'empTabNew',current:'empTabCurrent',shipped:'empTabShipped'};Object.entries(ids).forEach(([k,id])=>document.getElementById(id)?.classList.toggle('active',k===tab));renderEmployeeOrders(tab)}
+function employeeOrderStage(o){const s=o.status||'طلب جديد';if(['طلب جديد','جديد'].includes(s))return 'new';if(['قيد التجهيز','تم تجهيز طلبك'].includes(s))return 'current';if(['خرج للتوصيل','تم تغليف طلبك','تم توصيل طلبك إلى شركة الشحن'].includes(s))return 'shipped';if(s==='تم التسليم')return 'done';return Number(o.stage)<=1?'new':Number(o.stage)===2?'current':'shipped'}
+function employeeOrderAddress(o){return o.location||o.address||o.city||'غير مسجل'}
+function employeeOrderCardDetails(o){const itemLines=(o.items||[]).map(i=>`${escapeHTML(i.name||'قطعة')} × ${Number(i.qty)||1}`).join('<br>')||'لا توجد تفاصيل قطع';return `<div class="employee-order-detail"><div><b>اسم العميل</b>${escapeHTML(o.customerName||o.name||'غير مسجل')}</div><div><b>رقم الجوال</b>${escapeHTML(o.phone||'غير مسجل')}</div><div><b>المنطقة</b>${escapeHTML(o.region||'غير مسجل')}</div><div><b>المدينة</b>${escapeHTML(o.city||employeeOrderAddress(o))}</div><div><b>التاريخ</b>${escapeHTML(o.date||o.createdAt||'غير مسجل')}</div><div><b>الوقت</b>${escapeHTML(o.time||'ضمن تاريخ الطلب')}</div></div><div class="employee-order-items"><b>القطع المطلوبة</b><br>${itemLines}</div>`}
+function renderEmployeeOrders(tab){
+ const area=document.getElementById('employeeOrdersList');if(!area)return;const orders=getOrders();
+ const filtered=orders.filter(o=>{const stage=employeeOrderStage(o);return tab==='new'?stage==='new':tab==='current'?stage==='current':stage==='shipped'});
+ if(!filtered.length){area.innerHTML='<div class="customer-empty">لا توجد طلبات في هذه المرحلة حالياً.</div>';return}
+ area.innerHTML=filtered.map(o=>{let action='';if(tab==='new')action=`<button class="btn btn-gold" onclick="updateEmployeeOrder('${String(o.id).replace(/'/g,'\\\'')}','تم تجهيز طلبك',2)">تأكيد تجهيز الطلب</button>`;
+ if(tab==='current')action=`<button class="btn btn-outline" onclick="printEmployeeOrder('${String(o.id).replace(/'/g,'\\\'')}')">🖨 طباعة ملصق الطلب</button><button class="btn btn-gold" onclick="updateEmployeeOrder('${String(o.id).replace(/'/g,'\\\'')}','تم تغليف طلبك',3)">تأكيد التغليف</button>`;
+ if(tab==='shipped'&&employeeOrderStage(o)==='shipped'&&(o.status||'')!=='تم توصيل طلبك إلى شركة الشحن')action=`<button class="btn btn-gold" onclick="openEmployeeShipping('${String(o.id).replace(/'/g,'\\\'')}')">تسجيل شركة الشحن ورقم التتبع</button>`;
+ if(tab==='shipped'&&(o.status||'')==='تم توصيل طلبك إلى شركة الشحن')action=`<div class="admin-readonly">تم تسليم الطلب لشركة الشحن · رقم التتبع: ${escapeHTML(o.trackingNumber||'غير مسجل')}</div>`;
+ return `<article class="employee-order-card"><div class="customer-order-top"><h3>رقم الطلب ${escapeHTML(o.id)}</h3><span class="order-status">${escapeHTML(o.status||'طلب جديد')}</span></div>${employeeOrderCardDetails(o)}<div class="employee-order-actions">${action}</div></article>`}).join('');
+}
+function updateEmployeeOrder(id,status,stage){const orders=getOrders(),o=orders.find(x=>String(x.id)===String(id));if(!o)return;o.status=status;o.stage=stage;o.statusUpdatedAt=new Date().toISOString();saveData('map_customer_orders',orders);const tab=stage===2?'current':stage===3?'shipped':'new';switchEmployeeOrders(tab);renderEmployeeProducts();alert('تم تحديث حالة الطلب وإشعار العميل بحالة: '+status)}
+function printEmployeeOrder(id){const o=getOrders().find(x=>String(x.id)===String(id));if(!o)return;const items=(o.items||[]).map(i=>`<p>اسم القطعة: ${escapeHTML(i.name||'')}</p><p>الكمية: ${Number(i.qty)||1}</p>`).join('');const area=document.getElementById('employeePrintArea');area.hidden=false;area.innerHTML=`<div class="employee-print-label"><h2>ملصق تجهيز الطلب</h2><p><b>رقم الطلب:</b> ${escapeHTML(o.id)}</p>${items}<p><b>التاريخ والوقت:</b> ${escapeHTML(o.date||o.createdAt||'')}</p><p><b>اسم العميل:</b> ${escapeHTML(o.customerName||o.name||'')}</p><p><b>رقم الجوال:</b> ${escapeHTML(o.phone||'')}</p><p><b>المنطقة:</b> ${escapeHTML(o.region||'غير مسجل')}</p><p><b>المدينة:</b> ${escapeHTML(o.city||employeeOrderAddress(o))}</p></div>`;window.print();area.hidden=true}
+function createCustomerOrder(){
+ if(!cart.length)return;
+ for(const item of cart){const p=products.find(x=>String(x.id)===String(item.id));if(!p||Number(p.stock)<item.qty)return alert('الكمية غير كافية للقطعة: '+item.name);if(Array.isArray(p.crnCodes)&&p.crnCodes.length<Number(item.qty))return alert('سجل CRN للقطعة '+item.name+' لا يطابق رصيد المخزون. راجع المخزون قبل إتمام الطلب.')}
+ const profile=getCustomer(),orders=getOrders(),now=new Date();
+ cart.forEach(item=>{const p=products.find(x=>String(x.id)===String(item.id));const qty=Number(item.qty)||0;if(Array.isArray(p.crnCodes)){p.soldCrnCodes=Array.isArray(p.soldCrnCodes)?p.soldCrnCodes:[];const tracked=p.crnCodes.splice(0,Math.min(qty,p.crnCodes.length));p.soldCrnCodes.push(...tracked);const legacyLeft=Math.max(0,qty-tracked.length);p.legacyStock=Math.max(0,(Number(p.legacyStock)||0)-legacyLeft);p.stock=p.crnCodes.length+(Number(p.legacyStock)||0)}else p.stock=Number(p.stock)-qty;p.sold=(Number(p.sold)||0)+qty});
+ saveData('map_employee_products',products);
+ const order={id:'MAP-'+Date.now().toString().slice(-8),customerName:profile.name||'عميل',phone:currentUser?.phone||profile.phone||'',location:profile.address||'',region:profile.region||'',city:profile.city||'',createdAt:now.toLocaleString('ar-SA'),date:now.toLocaleDateString('ar-SA'),time:now.toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'}),items:cart.map(i=>({...i})),total:cart.reduce((sum,i)=>sum+i.price*i.qty,0),type:'طلب قطع غيار',status:'طلب جديد',stage:1};
+ orders.unshift(order);saveData('map_customer_orders',orders);cart=[];saveCart();pendingCheckout=false;refreshStore();renderCustomerOrders();showCustomerPage('orders');alert('تم إنشاء طلبك التجريبي بنجاح.');
+}
+function openEmployeeShipping(id){const o=getOrders().find(x=>String(x.id)===String(id));if(!o)return;const carrier=prompt('أدخل اسم شركة الشحن:','');if(carrier===null)return;if(!carrier.trim())return alert('اسم شركة الشحن مطلوب.');const tracking=prompt('أدخل رقم بوليصة الشحن / رقم التتبع:','');if(tracking===null)return;if(!tracking.trim())return alert('رقم التتبع مطلوب قبل تأكيد التسليم لشركة الشحن.');const orders=getOrders(),target=orders.find(x=>String(x.id)===String(id));target.carrier=carrier.trim();target.trackingNumber=tracking.trim();target.status='تم توصيل طلبك إلى شركة الشحن';target.stage=4;target.shippedAt=new Date().toISOString();saveData('map_customer_orders',orders);switchEmployeeOrders('shipped');alert('تم تسجيل شركة الشحن ورقم التتبع وتحديث حالة الطلب.')}
 
 
 renderOffers();renderBest();initCarFilter();renderCarParts();updateCartCount();adminPublishLocations();
