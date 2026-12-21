@@ -2023,7 +2023,72 @@ const caStore=document.getElementById("store");
 if(caSearch&&caStore)caStore.before(caSearch);
 </script>
 
+<script>
+// Checkout: local prototype, no real payment or cross-device synchronization.
+const checkoutOriginal=createCustomerOrder;
+let checkoutCoupon=0;
+const checkoutHost=document.createElement('div');
+checkoutHost.id='checkoutFlow';checkoutHost.hidden=true;
+checkoutHost.innerHTML=`<div class="checkout-page" dir="rtl"><header class="checkout-page-head"><div class="checkout-brand"><span class="brand-logo">M</span><span><b>MOHAMMED AUTO PARTS</b><small>إتمام طلبك بأمان وسهولة</small></span></div><button class="btn btn-outline" onclick="checkoutClose()">العودة للمتجر</button></header><main class="checkout-shell"><div class="checkout-head"><div><div class="eyebrow">SHOPPING CART & CHECKOUT</div><h1 id="checkoutTitle">سلة المشتريات</h1><p class="checkout-subtitle">راجع قطعك وحدد عنوان التوصيل قبل تأكيد الطلب</p></div><span class="checkout-step">01 / 02</span></div><div id="checkoutBody"></div></main><footer class="checkout-page-footer">MOHAMMED AUTO PARTS · جميع الحقوق محفوظة</footer></div>`;
+document.body.appendChild(checkoutHost);
+const checkoutStyle=document.createElement('style');checkoutStyle.textContent=`
+#checkoutFlow[hidden]{display:none!important}#checkoutFlow{position:fixed;inset:0;z-index:100000;background:#f6f4ee;overflow-y:auto;color:#30271c;padding:0;box-sizing:border-box;direction:rtl;font-family:inherit}
+.checkout-page{min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#fbfaf6 0%,#f1eee6 100%)}
+.checkout-page-head{height:auto;min-height:76px;padding:12px clamp(16px,4vw,54px);display:flex;align-items:center;justify-content:space-between;gap:15px;background:#fff;border-bottom:1px solid #e8dfcf;box-shadow:0 3px 15px #30271c0a}
+.checkout-brand{display:flex;align-items:center;gap:10px}.checkout-brand .brand-logo{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#c6a568;color:white;font-weight:900;font-size:22px}.checkout-brand b{display:block;letter-spacing:1px;font-size:14px}.checkout-brand small{display:block;color:#90794e;font-size:11px;margin-top:3px}
+.checkout-shell{width:min(1120px,calc(100% - 32px));max-width:none;margin:28px auto 40px;background:transparent;border:0;border-radius:0;padding:0;box-sizing:border-box;flex:1}
+.checkout-head{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:0 0 20px;border-bottom:1px solid #e3dac8}.checkout-head h1{font-size:clamp(25px,4vw,34px);margin:6px 0;color:#30271c}.checkout-subtitle{margin:0;color:#887c68;font-size:14px}.checkout-step{border:1px solid #d9c69c;color:#94733c;border-radius:30px;padding:9px 15px;font-size:12px;font-weight:800}
+#checkoutBody{padding:22px 0 90px}.checkout-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.8fr);gap:20px;align-items:start}.checkout-panel{background:#fff;border:1px solid #e8dfcf;border-radius:18px;padding:22px;box-shadow:0 8px 24px #30271c08;margin-bottom:16px}.checkout-panel h3{margin:0 0 16px;font-size:18px;color:#49391f}.checkout-line{border-bottom:1px solid #eee8dc;padding:15px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}.checkout-line:last-child{border-bottom:0}.checkout-line-info{display:flex;align-items:center;gap:12px;min-width:0}.checkout-product-icon{width:54px;height:54px;flex:0 0 54px;border-radius:13px;background:#f2ecdf;display:grid;place-items:center;font-size:25px}.checkout-product-name{font-weight:800}.checkout-muted{font-size:12px;color:#8b806e;margin-top:4px}.checkout-qty{display:flex;align-items:center;gap:8px;white-space:nowrap}.checkout-remove{border:0;background:transparent;color:#a34b3d;padding:5px 0;font:inherit;font-size:11px;cursor:pointer}.checkout-qty button{border:1px solid #dfd2b8;background:#fbf8f1;border-radius:8px;min-width:30px;height:30px;color:#755a2c;font-weight:800}.checkout-shell input{width:100%;box-sizing:border-box;padding:12px 13px;border:1px solid #d8c9a9;border-radius:10px;margin:6px 0 12px;background:#fff;font:inherit}.checkout-address-box{background:#faf8f2;border:1px dashed #d8c69d;border-radius:12px;padding:14px;line-height:1.9}.checkout-note{font-size:13px;color:#765a32;line-height:1.8}.checkout-summary-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;color:#6f6555}.checkout-summary-total{border-top:1px solid #e8dfcf;margin-top:8px;padding-top:15px;font-size:19px;font-weight:900;color:#8b672c}.checkout-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.checkout-shell .btn{cursor:pointer}.checkout-sticky{position:sticky;bottom:0;z-index:2;background:#fffdf8;border:1px solid #e2d4b7;border-radius:16px;padding:13px 16px;box-shadow:0 -6px 25px #30271c12;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}.checkout-sticky strong{font-size:20px;color:#8b672c}.checkout-sticky .btn{min-width:190px}.checkout-warning{border:1px solid #e7c77c;background:#fff8e8;color:#72511c;border-radius:12px;padding:14px;line-height:1.8;margin-top:14px}.checkout-review-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.checkout-review-cell{background:#faf8f2;border-radius:11px;padding:12px}.checkout-review-cell small{display:block;color:#897d69;margin-bottom:5px}.checkout-page-footer{text-align:center;padding:18px;color:#9b907e;font-size:11px;border-top:1px solid #e8dfcf;background:#fff}
+@media(max-width:760px){.checkout-shell{width:calc(100% - 22px);margin:17px auto 25px}.checkout-layout{grid-template-columns:1fr;gap:4px}.checkout-panel{padding:16px;border-radius:15px}.checkout-head{align-items:flex-start}.checkout-head h1{font-size:25px}.checkout-step{font-size:10px;padding:7px 10px}.checkout-line{align-items:flex-start}.checkout-product-icon{width:44px;height:44px;flex-basis:44px}.checkout-qty{gap:5px}.checkout-sticky{position:sticky;bottom:0;margin:12px -3px 0;padding:12px;border-radius:13px}.checkout-sticky .btn{min-width:0;flex:1}.checkout-sticky strong{font-size:17px}.checkout-review-grid{grid-template-columns:1fr}.checkout-page-head{min-height:65px}.checkout-brand b{font-size:11px}}
+`;document.head.appendChild(checkoutStyle);
+function checkoutClose(){checkoutHost.hidden=true;pendingCheckout=false;}
+function checkoutShow(){checkoutHost.hidden=false;checkoutHost.scrollTop=0;checkoutCartPage();}
+function checkoutCartPage(){
+ document.getElementById('checkoutTitle').textContent='سلة المشتريات';
+ document.querySelector('.checkout-step').textContent='01 / 02';
+ const a=readStorage(caKey('address'),null),profile=getCustomer();
+ const subtotal=cart.reduce((sum,i)=>sum+Number(i.price)*Number(i.qty),0);
+ const addressText=a?`${a.district}، ${a.city}، ${a.region}`:'لم يتم تحديد عنوان التوصيل';
+ const rows=cart.map(i=>`<div class="checkout-line"><div class="checkout-line-info"><div class="checkout-product-icon">${escapeHTML(products.find(p=>String(p.id)===String(i.id))?.icon||'⚙')}</div><div><div class="checkout-product-name">${escapeHTML(i.name)}</div><div class="checkout-muted">${Number(i.price).toFixed(2)} ر.س للقطعة · الإجمالي ${(Number(i.price)*Number(i.qty)).toFixed(2)} ر.س</div><button class="checkout-remove" onclick="checkoutRemove(${JSON.stringify(i.id)})">حذف القطعة</button></div></div><div class="checkout-qty"><button onclick="checkoutQty(${JSON.stringify(i.id)},-1)">−</button><b>${Number(i.qty)}</b><button onclick="checkoutQty(${JSON.stringify(i.id)},1)">+</button></div></div>`).join('');
+ document.getElementById('checkoutBody').innerHTML=`<div class="checkout-layout"><div><section class="checkout-panel"><h3>🛍 تفاصيل طلبك <span class="checkout-muted">(${cart.reduce((n,i)=>n+Number(i.qty),0)} قطعة)</span></h3>${rows||'<p>سلتك فارغة حالياً.</p>'}</section><section class="checkout-panel"><h3>📍 عنوان التوصيل</h3><div class="checkout-address-box">${escapeHTML(addressText)}${a?`<br><span class="checkout-muted">الإحداثيات: ${escapeHTML(a.lat+', '+a.lng)}</span>`:''}</div><div class="checkout-actions"><button class="btn btn-outline" onclick="checkoutAddress()">${a?'تعديل موقع التوصيل':'تحديد موقع التوصيل'}</button></div></section><section class="checkout-panel"><h3>🏷️ كوبون الخصم</h3><div style="display:flex;gap:8px;align-items:center"><input id="checkoutCouponInput" style="margin:0" placeholder="أدخل رمز كوبون الخصم"><button class="btn btn-outline" onclick="checkoutApplyCoupon()">تطبيق</button></div><p id="checkoutCouponStatus" class="checkout-note"></p></section></div><aside><section class="checkout-panel"><h3>ملخص الطلب</h3><div class="checkout-summary-row"><span>إجمالي المنتجات</span><b>${subtotal.toFixed(2)} ر.س</b></div><div class="checkout-summary-row"><span>الخصم</span><b>0.00 ر.س</b></div><div class="checkout-summary-row"><span>التوصيل</span><b>يحدد لاحقاً</b></div><div class="checkout-summary-row checkout-summary-total"><span>الإجمالي</span><strong>${subtotal.toFixed(2)} ر.س</strong></div><p class="checkout-note">سيتم تأكيد تفاصيل التوصيل النهائية قبل إتمام الشراء.</p></section><section class="checkout-panel"><h3>بيانات العميل</h3><p>${escapeHTML(profile.name||'يرجى استكمال اسم العميل في صفحة المراجعة')}</p><p class="checkout-muted">${escapeHTML(currentUser?.phone||profile.phone||'')}</p></section></aside></div><div class="checkout-sticky"><div><small>الإجمالي الحالي</small><br><strong>${subtotal.toFixed(2)} ر.س</strong></div><button class="btn btn-gold" onclick="checkoutReview()" ${cart.length?'':'disabled'}>متابعة وإتمام الطلب ←</button></div>`;
+}
+
+function checkoutRemove(id){cart=cart.filter(x=>String(x.id)!==String(id));saveCart();checkoutCoupon=0;checkoutCartPage()}
+function checkoutQty(id,delta){const i=cart.find(x=>Number(x.id)===id),p=products.find(x=>Number(x.id)===id);if(!i)return;if(delta>0&&(!p||i.qty>=Number(p.stock))){alert('الكمية المتاحة غير كافية.');return}i.qty+=delta;if(i.qty<=0)cart=cart.filter(x=>x!==i);saveCart();checkoutCoupon=0;checkoutCartPage();}
+function checkoutAddress(){checkoutHost.hidden=true;caOpen('address');const old=caClose;caClose=function(){old();caClose=old;checkoutShow();};}
+function checkoutApplyCoupon(){const code=document.getElementById('checkoutCouponInput').value.trim();checkoutCoupon=0;document.getElementById('checkoutCouponStatus').textContent=code?'لا يوجد كوبون صالح بهذا الرمز. لم يتم إعداد كوبونات في المتجر بعد.':'أدخل رمز الكوبون.';}
+function checkoutReview(){
+ const a=readStorage(caKey('address'),null),profile=getCustomer(),car=readStorage(caKey('car'),null);
+ if(!a){alert('حدد موقع التوصيل أولاً.');return}
+ if(!cart.length)return;
+ const name=(profile.name||'').trim();
+ if(name.split(/\s+/).filter(Boolean).length<2){
+  document.getElementById('checkoutTitle').textContent='بيانات العميل';
+  document.getElementById('checkoutBody').innerHTML=`<section class="checkout-panel"><h3>أكمل بياناتك للمتابعة</h3><div class="checkout-review-grid"><div><label>الاسم الأول</label><input id="checkoutFirstName" placeholder="الاسم الأول"></div><div><label>اسم العائلة</label><input id="checkoutLastName" placeholder="اسم العائلة"></div></div><p class="checkout-muted">رقم الجوال المسجل: ${escapeHTML(currentUser?.phone||profile.phone||'')}</p><div class="checkout-sticky"><span>بيانات مطلوبة لإتمام الطلب</span><button class="btn btn-gold" onclick="checkoutSaveName()">متابعة إلى مراجعة الطلب</button></div></section>`;return;
+ }
+ checkoutRenderReview(profile,a,car);
+}
+function checkoutSaveName(){const first=document.getElementById('checkoutFirstName').value.trim(),last=document.getElementById('checkoutLastName').value.trim();if(!first||!last)return alert('أدخل الاسم الأول واسم العائلة.');const old=getCustomer();saveData('map_customer_profile',{...old,name:first+' '+last,phone:currentUser?.phone||old.phone||''});checkoutRenderReview(getCustomer(),readStorage(caKey('address'),null),readStorage(caKey('car'),null));}
+function checkoutRenderReview(profile,a,car){
+ const norm=x=>String(x??'').trim().toLowerCase();
+ const mismatch=cart.filter(i=>{const p=products.find(x=>String(x.id)===String(i.id));return !car||!p||['make','model','year'].some(k=>!norm(p[k])||norm(p[k])!==norm(car[k]));});
+ if(mismatch.length&&!confirm('هذه القطعة غير مصنفة لسيارتك حسب البيانات المتاحة. هل أنت متأكد من متابعة الطلب؟\n'+mismatch.map(i=>i.name).join('، ')))return;
+ const total=cart.reduce((s,i)=>s+Number(i.price)*Number(i.qty),0);
+ document.getElementById('checkoutTitle').textContent='مراجعة عملية الشراء';document.querySelector('.checkout-step').textContent='02 / 02';checkoutHost.scrollTop=0;
+ document.getElementById('checkoutBody').innerHTML=`<div class="checkout-layout"><div><section class="checkout-panel"><h3>بيانات العميل</h3><div class="checkout-review-grid"><div class="checkout-review-cell"><small>الاسم الأول والأخير</small><b>${escapeHTML(profile.name)}</b></div><div class="checkout-review-cell"><small>رقم الجوال</small><b>${escapeHTML(currentUser?.phone||profile.phone||'')}</b></div></div></section><section class="checkout-panel"><h3>موقع التوصيل المحدد</h3><div class="checkout-address-box">${escapeHTML(a.district+'، '+a.city+'، '+a.region)}<br>خط العرض والطول: ${escapeHTML(a.lat+', '+a.lng)}</div></section><section class="checkout-panel"><h3>القطع المطلوبة</h3>${cart.map(i=>`<div class="checkout-line"><span>${escapeHTML(i.name)} × ${Number(i.qty)}</span><b>${(Number(i.price)*Number(i.qty)).toFixed(2)} ر.س</b></div>`).join('')}</section></div><aside><section class="checkout-panel"><h3>ملخص المبلغ</h3><div class="checkout-summary-row"><span>قيمة المنتجات</span><b>${total.toFixed(2)} ر.س</b></div><div class="checkout-summary-row"><span>الخصم</span><b>0.00 ر.س</b></div><div class="checkout-summary-row checkout-summary-total"><span>الإجمالي المستحق</span><strong>${total.toFixed(2)} ر.س</strong></div><p class="checkout-note">بالضغط على إتمام عملية الشراء سيتم تسجيل الطلب في بوابة الموظفين.</p></section></aside></div><div class="checkout-sticky"><div><small>المبلغ الإجمالي</small><br><strong>${total.toFixed(2)} ر.س</strong></div><div class="checkout-actions"><button class="btn btn-outline" onclick="checkoutCartPage()">العودة للسلة</button><button class="btn btn-gold" onclick="checkoutPay()">إتمام عملية الشراء</button></div></div>`;
+}
+
+function checkoutPay(){
+ if(!cart.length)return;
+ // Existing order creation updates inventory and employee order list locally.
+ const before=getOrders().length;
+ checkoutOriginal();
+ if(getOrders().length>before){checkoutHost.hidden=true;}
+}
+createCustomerOrder=function(){checkoutShow();};
+// Open a full-page cart after the existing customer sign-in flow.
+openCart=function(){if(!currentUser||currentUser.role!=='customer'){pendingCheckout=true;openLogin('customer');return}checkoutShow();};
+
+</script>
 </body>
 </html>
-
- 
