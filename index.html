@@ -916,20 +916,6 @@ function renderCustomerComplaints(){
 @media(max-width:390px){.employee-side-item{gap:5px!important;padding:7px!important}.employee-side-copy b{font-size:11px!important}.employee-side-copy small{font-size:8px!important}.employee-order-detail{grid-template-columns:1fr}.employee-year-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media print{body *{visibility:hidden!important}#employeePrintArea,#employeePrintArea *{visibility:visible!important}#employeePrintArea{position:absolute;inset:0;width:100%;padding:12mm;background:#fff!important;color:#111!important}#employeePrintArea .employee-print-label{border:1px solid #222;border-radius:0;page-break-inside:avoid}}
 
-
-/* إزالة الفراغين العلوي والسفلي من بوابة الموظفين فقط */
-#portalScreen:has(#portalContainer.employee-portal){
-  padding:0!important;
-  min-height:0!important;
-  margin:0!important;
-}
-#portalContainer.employee-portal{
-  padding-top:0!important;
-  padding-bottom:0!important;
-}
-#portalScreen:has(#portalContainer.employee-portal) + .site-footer{
-  margin-top:0!important;
-}
 </style>
 </head>
 <body>
