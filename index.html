@@ -1887,7 +1887,7 @@ function createCustomerOrder(){
  const profile=getCustomer(),orders=getOrders(),now=new Date();
  cart.forEach(item=>{const p=products.find(x=>String(x.id)===String(item.id));const qty=Number(item.qty)||0;if(Array.isArray(p.crnCodes)){p.soldCrnCodes=Array.isArray(p.soldCrnCodes)?p.soldCrnCodes:[];const tracked=p.crnCodes.splice(0,Math.min(qty,p.crnCodes.length));p.soldCrnCodes.push(...tracked);const legacyLeft=Math.max(0,qty-tracked.length);p.legacyStock=Math.max(0,(Number(p.legacyStock)||0)-legacyLeft);p.stock=p.crnCodes.length+(Number(p.legacyStock)||0)}else p.stock=Number(p.stock)-qty;p.sold=(Number(p.sold)||0)+qty});
  saveData('map_employee_products',products);
- const order={id:'MAP-'+Date.now().toString().slice(-8),customerName:profile.name||'عميل',phone:currentUser?.phone||profile.phone||'',location:profile.address||'',region:profile.region||'',city:profile.city||'',createdAt:now.toLocaleString('ar-SA'),date:now.toLocaleDateString('ar-SA'),time:now.toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'}),items:cart.map(i=>({...i})),total:cart.reduce((sum,i)=>sum+i.price*i.qty,0),type:'طلب قطع غيار',status:'طلب جديد',stage:1};
+ const order={id:'MAP-'+Date.now().toString().slice(-8),customerName:profile.name||'عميل',phone:currentUser?.phone||profile.phone||'',location:(()=>{const a=readStorage(caKey('address'),null);return a?a.district+'، '+a.city+'، '+a.region+' ('+a.lat+', '+a.lng+')':profile.address||''})(),region:(readStorage(caKey('address'),null)||{}).region||profile.region||'',city:(readStorage(caKey('address'),null)||{}).city||profile.city||'',addressCoordinates:readStorage(caKey('address'),null),vehicle:readStorage(caKey('car'),null),createdAt:now.toLocaleString('ar-SA'),date:now.toLocaleDateString('ar-SA'),time:now.toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'}),items:cart.map(i=>({...i})),total:cart.reduce((sum,i)=>sum+i.price*i.qty,0),type:'طلب قطع غيار',status:'طلب جديد',stage:1};
  orders.unshift(order);saveData('map_customer_orders',orders);cart=[];saveCart();pendingCheckout=false;refreshStore();renderCustomerOrders();showCustomerPage('orders');alert('تم إنشاء طلبك التجريبي بنجاح.');
 }
 function openEmployeeShipping(id){const o=getOrders().find(x=>String(x.id)===String(id));if(!o)return;const carrier=prompt('أدخل اسم شركة الشحن:','');if(carrier===null)return;if(!carrier.trim())return alert('اسم شركة الشحن مطلوب.');const tracking=prompt('أدخل رقم بوليصة الشحن / رقم التتبع:','');if(tracking===null)return;if(!tracking.trim())return alert('رقم التتبع مطلوب قبل تأكيد التسليم لشركة الشحن.');const orders=getOrders(),target=orders.find(x=>String(x.id)===String(id));target.carrier=carrier.trim();target.trackingNumber=tracking.trim();target.status='تم توصيل طلبك إلى شركة الشحن';target.stage=4;target.shippedAt=new Date().toISOString();saveData('map_customer_orders',orders);switchEmployeeOrders('shipped');alert('تم تسجيل شركة الشحن ورقم التتبع وتحديث حالة الطلب.')}
@@ -1895,5 +1895,133 @@ function openEmployeeShipping(id){const o=getOrders().find(x=>String(x.id)===Str
 
 renderOffers();renderBest();initCarFilter();renderCarParts();updateCartCount();adminPublishLocations();
 </script>
+
+<style>
+.ca-extra-modal{position:fixed;inset:0;background:#0008;z-index:100000;display:none;align-items:center;justify-content:center;padding:12px;direction:rtl}
+.ca-extra-modal.open{display:flex}
+.ca-extra-card{background:#fffdf8;color:#30271c;border:1px solid #d8c69d;border-radius:20px;padding:18px;width:min(560px,100%);max-height:90vh;overflow:auto;box-sizing:border-box}
+.ca-extra-card label{display:block;margin:10px 0 4px;font-weight:600}
+.ca-extra-card input,.ca-extra-card select{width:100%;box-sizing:border-box;padding:10px;border:1px solid #d8cdb7;border-radius:8px;background:white;color:#30271c;font:inherit}
+.ca-extra-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#caMap{height:260px;background:#eee;border-radius:12px;margin:12px 0;direction:ltr}
+.ca-extra-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ca-extra-card h2{margin:0 0 8px}
+</style>
+<div class="ca-extra-modal" id="caModal" role="dialog" aria-modal="true" aria-labelledby="caTitle">
+ <div class="ca-extra-card">
+ <h2 id="caTitle"></h2>
+ <div id="caAddressPanel">
+ <p>اضغط على الخريطة لتحديد موقع المنزل، أو استخدم موقعك الحالي. يمكنك تحريك العلامة لتعديل الموقع.</p>
+ <div id="caMap"></div>
+ <p id="caMapStatus" role="status"></p>
+ <button class="btn btn-outline" type="button" onclick="caLocate()">استخدم موقعي الحالي</button>
+ <div class="ca-extra-grid">
+ <div><label for="caCoords">خط العرض والطول</label><input id="caCoords" readonly placeholder="حدد الموقع على الخريطة"></div>
+ <div><label for="caRegion">المنطقة</label><input id="caRegion" placeholder="مثال: مكة المكرمة"></div>
+ <div><label for="caCity">المدينة أو المحافظة</label><input id="caCity" placeholder="مثال: جدة"></div>
+ <div><label for="caDistrict">الحي أو القرية</label><input id="caDistrict" placeholder="اسم الحي أو القرية"></div>
+ </div>
+ </div>
+ <div id="caCarPanel" hidden>
+ <div class="ca-extra-grid">
+ <div><label for="caMake">شركة السيارة</label><input id="caMake" placeholder="مثال: تويوتا"></div>
+ <div><label for="caModel">نوع السيارة</label><input id="caModel" placeholder="مثال: كامري"></div>
+ <div><label for="caYear">الموديل / سنة الصنع</label><input id="caYear" inputmode="numeric" placeholder="مثال: 2022"></div>
+ </div>
+ <p>يتم مقارنة بيانات السيارة بتصنيف القطعة عند إتمام الطلب.</p>
+ </div>
+ <div class="ca-extra-actions"><button class="btn btn-gold" type="button" onclick="caSave()">حفظ</button><button class="btn btn-outline" type="button" onclick="caClose()">إغلاق</button></div>
+ </div>
+</div>
+<script>
+let caMode="", caMap=null, caMarker=null, caPoint=null, caLoading=null;
+function caKey(kind){return "map_customer_"+kind+"_"+(currentUser?.phone||getCustomer().phone||"guest")}
+function caOpen(kind){
+ caMode=kind;
+ const data=readStorage(caKey(kind),{});
+ document.getElementById("caTitle").textContent=kind==="address"?"عناويني":"سيارتك";
+ document.getElementById("caAddressPanel").hidden=kind!=="address";
+ document.getElementById("caCarPanel").hidden=kind!=="car";
+ document.getElementById("caModal").classList.add("open");
+ if(kind==="car"){
+  ["Make","Model","Year"].forEach(k=>document.getElementById("ca"+k).value=data[k.toLowerCase()]||"");
+ }else{
+  ["Region","City","District"].forEach(k=>document.getElementById("ca"+k).value=data[k.toLowerCase()]||"");
+  caPoint=data.lat!=null&&data.lng!=null?[data.lat,data.lng]:null;
+  document.getElementById("caCoords").value=caPoint?caPoint.join(", "):"";
+  caInitMap();
+ }
+}
+function caClose(){document.getElementById("caModal").classList.remove("open")}
+function caInitMap(){
+ const status=document.getElementById("caMapStatus");
+ if(caMap){caMap.invalidateSize();if(caPoint)caSetPoint(...caPoint,true);else {if(caMarker){caMap.removeLayer(caMarker);caMarker=null}caMap.setView([23.8,45],5)}return}
+ if(!caLoading){
+  status.textContent="جارٍ تحميل الخريطة…";
+  const css=document.createElement("link");css.rel="stylesheet";css.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";document.head.appendChild(css);
+  caLoading=new Promise((resolve,reject)=>{const script=document.createElement("script");script.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";script.onload=resolve;script.onerror=reject;document.head.appendChild(script)});
+ }
+ caLoading.then(()=>{
+  if(caMap||caMode!=="address")return;
+  caMap=L.map("caMap").setView(caPoint||[23.8,45],caPoint?16:5);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(caMap);
+  caMap.on("click",e=>caSetPoint(e.latlng.lat,e.latlng.lng));
+  if(caPoint)caSetPoint(...caPoint);
+  status.textContent="اضغط على موقع المنزل في الخريطة.";
+ }).catch(()=>{status.textContent="تعذر تحميل الخريطة. تحقق من اتصال الإنترنت ثم أعد فتح القسم.";caLoading=null});
+}
+function caSetPoint(lat,lng,center=false){
+ caPoint=[Number(lat.toFixed(6)),Number(lng.toFixed(6))];
+ document.getElementById("caCoords").value=caPoint.join(", ");
+ if(!caMap)return;
+ if(!caMarker){caMarker=L.marker(caPoint,{draggable:true}).addTo(caMap);caMarker.on("dragend",()=>{const p=caMarker.getLatLng();caSetPoint(p.lat,p.lng)})}
+ else caMarker.setLatLng(caPoint);
+ if(center)caMap.setView(caPoint,16);
+}
+function caLocate(){
+ const status=document.getElementById("caMapStatus");
+ if(!navigator.geolocation){status.textContent="تحديد الموقع غير متاح في هذا المتصفح.";return}
+ status.textContent="جارٍ تحديد موقعك…";
+ navigator.geolocation.getCurrentPosition(p=>{caSetPoint(p.coords.latitude,p.coords.longitude,true);status.textContent="تم تحديد موقعك، يمكنك تعديل العلامة."},()=>{status.textContent="تعذر تحديد الموقع. حدد المنزل بالضغط على الخريطة."},{enableHighAccuracy:true,timeout:15000});
+}
+function caSave(){
+ if(caMode==="address"){
+  const region=document.getElementById("caRegion").value.trim(),city=document.getElementById("caCity").value.trim(),district=document.getElementById("caDistrict").value.trim();
+  if(!caPoint||!region||!city||!district){alert("حدد الموقع وأكمل المنطقة والمدينة والحي.");return}
+  saveData(caKey("address"),{lat:caPoint[0],lng:caPoint[1],region,city,district});
+ }else{
+  const make=document.getElementById("caMake").value.trim(),model=document.getElementById("caModel").value.trim(),year=document.getElementById("caYear").value.trim();
+  if(!make||!model||!/^\d{4}$/.test(year)){alert("أدخل الشركة ونوع السيارة وسنة الموديل من 4 أرقام.");return}
+  saveData(caKey("car"),{make,model,year});
+ }
+ caClose();alert("تم حفظ البيانات على هذا المتصفح.");
+}
+const caOriginalBuild=buildCustomerPortal;
+buildCustomerPortal=function(){
+ caOriginalBuild();
+ const menu=document.querySelector(".customer-menu");
+ if(!menu)return;
+ for(const [kind,title,desc,icon] of [["address","عناويني","حدد موقع منزلك وعنوانك","📍"],["car","سيارتك","احفظ بيانات سيارتك","🚘"]]){
+  const b=document.createElement("button");b.type="button";b.className="customer-tile";
+  b.innerHTML='<span class="customer-icon" style="font-size:36px">'+icon+'</span><h3>'+title+'</h3><p>'+desc+'</p>';
+  b.onclick=()=>caOpen(kind);menu.appendChild(b);
+ }
+};
+const caOriginalOrder=createCustomerOrder;
+createCustomerOrder=function(){
+ const car=readStorage(caKey("car"),null);
+ if(car){
+  const norm=x=>String(x??"").trim().toLowerCase();
+  const mismatches=cart.map(i=>products.find(p=>p.id===i.id)).filter(p=>p&&["make","model","year"].some(k=>norm(p[k])&&norm(p[k])!==norm(car[k])));
+  if(mismatches.length&&!confirm("تنبيه: القطعة التالية غير مصنفة لسيارتك حسب البيانات المتاحة:\n"+mismatches.map(p=>p.name).join("، ")+"\nهل أنت متأكد من متابعة الطلب؟"))return;
+ }
+ caOriginalOrder();
+};
+// Move the existing search section above the three store tabs.
+const caSearch=document.getElementById("searchInput")?.closest("section");
+const caStore=document.getElementById("store");
+if(caSearch&&caStore)caStore.before(caSearch);
+</script>
+
 </body>
 </html>
