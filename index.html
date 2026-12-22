@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -2186,5 +2186,44 @@ openCart=function(){if(!currentUser||currentUser.role!=='customer'){pendingCheck
 })();
 </script>
 
+<style id="rajhi-compact-fix">
+#portalContainer.customer-portal .customer-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;direction:rtl;margin-top:12px}
+#portalContainer.customer-portal .customer-tile{position:relative;box-sizing:border-box;min-width:0;min-height:0;height:166px;padding:10px 7px 8px;border:1px solid #d9c6a4;border-radius:19px;background:linear-gradient(145deg,#fffdf8,#f5ead7);box-shadow:0 3px 8px #76542b17;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;isolation:isolate}
+#portalContainer.customer-portal .customer-tile:before,#portalContainer.customer-portal .customer-tile:after{display:none}
+#portalContainer.customer-portal .customer-tile .customer-icon{display:none}
+#portalContainer.customer-portal .customer-tile h3{font-size:clamp(14px,3.8vw,20px);line-height:1.35;margin:2px 0;color:#543a20}
+#portalContainer.customer-portal .customer-tile p{font-size:clamp(10px,2.7vw,14px);line-height:1.5;margin:0;color:#735b3e}
+#portalContainer.customer-portal .customer-tile .rajhi-part{display:none}
+#portalContainer.customer-portal .customer-tile .rc-art{display:block;width:94px;height:60px;flex:none;max-width:85%;margin:0 auto 2px;filter:drop-shadow(0 3px 2px #68502c25)}
+#portalContainer.customer-portal .customer-tile.cart-tile{background:linear-gradient(145deg,#fff9ec,#eed9b4);height:166px;gap:0}
+#portalContainer.customer-portal .cart-main-action{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;margin:0;width:100%;min-height:0}
+#portalContainer.customer-portal .cart-tile .rc-art{height:48px;width:78px;margin:0 auto}
+#portalContainer.customer-portal .cart-tile .cart-callout{font-size:11px;line-height:1.3;padding:6px 9px;margin:4px auto 0;min-height:0;box-shadow:none}
+#portalContainer.customer-portal .customer-count-badge{position:static;display:inline-grid;place-items:center;vertical-align:middle;min-width:19px;height:19px;font-size:11px;transform:none}
+#portalContainer.customer-portal .customer-tile.rajhi-car{grid-column:1/-1;height:86px;min-height:0;flex-direction:row;justify-content:space-between;text-align:right;padding:8px 12px}
+#portalContainer.customer-portal .rajhi-car .rc-art{width:94px;height:64px;margin:0;order:2}
+#portalContainer.customer-portal .rajhi-car .rajhi-car-text{order:1}
+#portalContainer.customer-portal .customer-hero{min-height:0;padding:12px 15px}
+#rajhi-controls{margin:8px 0 0;gap:5px;padding:7px 8px;justify-content:center;border-radius:15px}
+#rajhi-controls button{padding:5px 7px;font-size:11px}
+#rajhi-controls .rc-time{font-size:11px;gap:4px}
+#rajhi-controls svg{width:15px;height:15px}
+@media(min-width:650px){#portalContainer.customer-portal .customer-tile,#portalContainer.customer-portal .customer-tile.cart-tile{height:190px}#portalContainer.customer-portal .customer-tile .rc-art{width:120px;height:75px}}
+</style>
+<script>
+(function(){
+const art={
+'سلة مشترياتي':`<g fill="#a6a6a0" stroke="#55534e" stroke-width="2"><circle cx="36" cy="35" r="25"/><circle cx="36" cy="35" r="15" fill="#d9d8d0"/><circle cx="36" cy="35" r="5" fill="#55534e"/><path d="M52 16l16 4 7 20-13 9-9-9z" fill="#6a6156"/></g><g fill="#55534e"><circle cx="36" cy="16" r="2"/><circle cx="19" cy="35" r="2"/><circle cx="36" cy="54" r="2"/><circle cx="53" cy="35" r="2"/></g><path d="M70 45l21-7 9 12-5 10-22 2z" fill="#60594f" stroke="#3e3932" stroke-width="2"/>`,
+'حسابي':`<g fill="#c4a16a" stroke="#75552d" stroke-width="2"><rect x="19" y="10" width="69" height="49" rx="7"/><circle cx="39" cy="27" r="8" fill="#f4e3c4"/><path d="M26 47q1-13 13-13t13 13" fill="#f4e3c4"/><path d="M60 24h19m-19 9h19m-19 9h13" stroke="#f4e3c4" stroke-width="3"/></g>`,
+'طلباتي':`<g stroke="#625442" stroke-width="2"><path d="M14 21v32q0 9 20 9t20-9V21" fill="#c7984d"/><ellipse cx="34" cy="21" rx="20" ry="7" fill="#ded5c2"/><path d="M20 25v28m6-26v29m7-29v30m7-30v29m7-30v27" stroke="#f4d08b" stroke-width="3"/><path d="M68 15h17l5 11 5 4v29H62V29l6-5z" fill="#8d8b80"/><path d="M68 12h17v7H68z" fill="#514c43"/><rect x="67" y="34" width="23" height="16" rx="2" fill="#e4c38c"/></g>`,
+'متابعة الطلب':`<g stroke="#75552d" stroke-width="2" stroke-linejoin="round"><path d="M9 22h52v29H9z" fill="#c4a16a"/><path d="M61 30h18l13 14v7H61z" fill="#e3c28d"/><path d="M66 33h10l8 10H66z" fill="#f8f1df"/><circle cx="25" cy="52" r="8" fill="#615747"/><circle cx="77" cy="52" r="8" fill="#615747"/><path d="M2 31h14m-14 8h10"/></g>`,
+'الشكاوى والدعم':`<g fill="none" stroke="#685747" stroke-width="5" stroke-linecap="round"><path d="M24 39V30a25 25 0 0 1 50 0v10"/><path d="M73 48q0 13-18 13"/></g><g fill="#b99762" stroke="#685747" stroke-width="2"><rect x="17" y="31" width="13" height="21" rx="5"/><rect x="68" y="31" width="13" height="21" rx="5"/><rect x="47" y="57" width="12" height="7" rx="3"/></g>`,
+'عناويني':`<g stroke="#8a765a" stroke-width="2"><path d="M10 24l23-9 26 9 29-9v34l-29 10-26-10-23 9z" fill="#e5d9bc"/><path d="M33 15v34m26-25v35M13 38l20-7 26 9 26-9" fill="none"/><path d="M56 7a12 12 0 0 0-12 12c0 9 12 21 12 21s12-12 12-21A12 12 0 0 0 56 7z" fill="#ba704c"/><circle cx="56" cy="19" r="4" fill="#fff4dd"/></g>`,
+'سيارتك':`<g stroke="#62594a" stroke-width="2" stroke-linejoin="round"><path d="M8 43l8-13 17-5 12-13h25l15 14 11 7 4 14H6z" fill="#b8b6aa"/><path d="M38 26l10-10h19l12 11z" fill="#f4eee1"/><circle cx="27" cy="48" r="9" fill="#49453f"/><circle cx="79" cy="48" r="9" fill="#49453f"/><circle cx="27" cy="48" r="4" fill="#d8d3c7"/><circle cx="79" cy="48" r="4" fill="#d8d3c7"/></g>`};
+function apply(){const menu=document.querySelector('#portalContainer.customer-portal .customer-menu');if(!menu)return;for(const el of menu.children){const h=el.querySelector('h3');if(!h||el.querySelector('.rc-art'))continue;const key=Object.keys(art).find(k=>h.textContent.includes(k));if(!key)continue;const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 105 70');svg.setAttribute('class','rc-art');svg.setAttribute('aria-hidden','true');svg.innerHTML=art[key];if(key==='سلة مشترياتي'){const action=el.querySelector('.cart-main-action');if(action)action.prepend(svg);else el.prepend(svg)}else el.prepend(svg);}}
+const old=buildCustomerPortal;buildCustomerPortal=function(){old();apply();};
+apply();
+})();
+</script>
 </body>
 </html>
