@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -2090,5 +2090,101 @@ createCustomerOrder=function(){checkoutShow();};
 openCart=function(){if(!currentUser||currentUser.role!=='customer'){pendingCheckout=true;openLogin('customer');return}checkoutShow();};
 
 </script>
+
+<style id="rajhi-hamoud-style">
+#portalContainer.customer-portal .customer-masthead{padding:8px 5px 14px}
+#portalContainer.customer-portal .customer-hero{
+ background:linear-gradient(115deg,#fffdf8,#f3e7d2);border:1px solid #d7c39d;
+ box-shadow:0 4px 13px #6c512019;min-height:135px;padding:18px 24px;
+}
+#portalContainer.customer-portal .customer-hero:before{display:none}
+#rajhi-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+ margin:14px 0 0;padding:10px 14px;border:1px solid #d7c39d;border-radius:22px;
+ background:#f9f3e8;color:#654b2c;box-shadow:0 3px 10px #6c512016;font-size:13px}
+#rajhi-controls .rc-time{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+#rajhi-controls button{display:flex;align-items:center;gap:6px;border:1px solid #d9c9ac;
+ border-radius:13px;background:#fffaf1;color:#654b2c;padding:8px 12px;cursor:pointer;font:inherit;font-weight:700}
+#rajhi-controls svg{width:19px;height:19px;flex:none}
+#portalContainer.customer-portal .customer-menu{margin-top:17px;gap:15px;direction:rtl}
+#portalContainer.customer-portal .customer-tile{
+ min-height:210px;border:1px solid #d4be98;border-radius:24px;
+ background:linear-gradient(145deg,#fffdf8,#f4e8d4 80%,#fbf4e8);
+ box-shadow:0 4px 0 #a7864c1a,0 7px 16px #71512218;
+ color:#50371d;padding:17px 12px;overflow:hidden;
+}
+#portalContainer.customer-portal .customer-tile:before,
+#portalContainer.customer-portal .customer-tile:after{display:none}
+#portalContainer.customer-portal .customer-tile h3{font-size:clamp(17px,2.5vw,25px);margin:6px 0;color:#50371d}
+#portalContainer.customer-portal .customer-tile p{font-size:clamp(12px,1.7vw,16px);margin:3px 0 8px;color:#71583b}
+#portalContainer.customer-portal .customer-icon{width:58px;height:58px;margin:0 auto 3px}
+#portalContainer.customer-portal .customer-tile.cart-tile{background:linear-gradient(145deg,#f9edda,#e9d4ad)}
+#portalContainer.customer-portal .customer-scene{display:none}
+#portalContainer.customer-portal .customer-tile.rajhi-car{grid-column:1/-1;min-height:110px;
+ flex-direction:row;justify-content:space-between;gap:12px;padding:12px 20px;text-align:right}
+.rajhi-part{width:86px;height:55px;display:block;margin:4px auto 0;opacity:.95}
+.rajhi-car .rajhi-part{width:120px;height:75px;margin:0;flex:none}
+.rajhi-car .customer-icon{display:none}
+.rajhi-car .rajhi-car-text{flex:1}
+@media(max-width:550px){
+ #portalContainer.customer-portal .customer-menu{gap:10px}
+ #portalContainer.customer-portal .customer-tile{min-height:175px;padding:12px 7px;border-radius:19px}
+ #portalContainer.customer-portal .customer-tile.rajhi-car{min-height:90px;padding:9px}
+ .rajhi-part{width:65px;height:40px}
+ .rajhi-car .rajhi-part{width:72px;height:52px}
+ #rajhi-controls{justify-content:center;gap:6px;padding:8px}
+ #rajhi-controls button{padding:6px 8px}
+}
+</style>
+<script>
+(function(){
+ const icon=(paths)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+ const refresh=icon('<path d="M20 7v5h-5M4 17v-5h5"/><path d="M5 9a8 8 0 0 1 14-2l1 5M4 12l1 5a8 8 0 0 0 14-2"/>');
+ const exit=icon('<path d="M10 4H5v16h5M14 8l4 4-4 4M8 12h10"/>');
+ const clock=icon('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>');
+ const cal=icon('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/>');
+ const part=(inner)=>`<svg class="rajhi-part" viewBox="0 0 120 75" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+ const brake=part('<circle cx="44" cy="37" r="29" fill="#c9c4b9" stroke="#756b5a" stroke-width="3"/><circle cx="44" cy="37" r="19" fill="#e7e1d4" stroke="#918675" stroke-width="2"/><circle cx="44" cy="37" r="7" fill="#756b5a"/><g fill="#756b5a"><circle cx="44" cy="23" r="2.5"/><circle cx="58" cy="37" r="2.5"/><circle cx="44" cy="51" r="2.5"/><circle cx="30" cy="37" r="2.5"/></g><path d="M72 22l20 5 9 20-13 12-17-8z" fill="#736454" stroke="#493c30" stroke-width="2"/>');
+ const filter=part('<ellipse cx="47" cy="16" rx="22" ry="7" fill="#c7bba6" stroke="#756b5a" stroke-width="2"/><path d="M25 16v39c0 10 44 10 44 0V16" fill="#c99b54" stroke="#756b5a" stroke-width="2"/><path d="M31 20v35m7-34v36m8-35v36m8-36v35m8-37v34" stroke="#f5d49a" stroke-width="3"/><ellipse cx="47" cy="16" rx="8" ry="3" fill="#756b5a"/>');
+ const car=part('<path d="M12 46l9-17 19-6 12-12h29l15 17 12 6 5 15H8z" fill="#c4b49a" stroke="#705b40" stroke-width="3" stroke-linejoin="round"/><path d="M46 26l10-11h22l11 13z" fill="#f6f0e5" stroke="#705b40" stroke-width="2"/><circle cx="32" cy="50" r="10" fill="#554c40"/><circle cx="32" cy="50" r="4" fill="#d5c7ad"/><circle cx="91" cy="50" r="10" fill="#554c40"/><circle cx="91" cy="50" r="4" fill="#d5c7ad"/>');
+ function tick(){
+  const d=document.getElementById('rajhi-date'),t=document.getElementById('rajhi-time');
+  if(!d||!t)return;
+  const now=new Date();
+  d.textContent=now.toLocaleDateString('ar-SA',{weekday:'long',year:'numeric',month:'long',day:'numeric',calendar:'gregory'});
+  t.textContent=now.toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'});
+ }
+ const original=buildCustomerPortal;
+ buildCustomerPortal=function(){
+  original();
+  const content=document.getElementById('portalContent'),hero=content.querySelector('.customer-hero'),menu=content.querySelector('.customer-menu');
+  if(!hero||!menu)return;
+  const controls=document.createElement('div');controls.id='rajhi-controls';controls.dir='rtl';
+  controls.innerHTML=`<div class="rc-time">${cal}<span id="rajhi-date"></span>${clock}<span id="rajhi-time"></span></div><button type="button" id="rajhi-refresh" aria-label="تحديث الصفحة بالكامل">${refresh} تحديث الصفحة</button><button type="button" id="rajhi-logout">${exit} تسجيل الخروج</button>`;
+  hero.after(controls);tick();
+  controls.querySelector('#rajhi-refresh').onclick=()=>{buildCustomerPortal();};
+  controls.querySelector('#rajhi-logout').onclick=()=>{if(confirm('هل تريد تسجيل الخروج؟'))logout();};
+  const tiles=Array.from(menu.children);
+  const find=(str)=>tiles.find(el=>el.querySelector('h3')?.textContent.includes(str));
+  const ordered=['سلة مشترياتي','حسابي','طلباتي','متابعة الطلب','الشكاوى والدعم','عناويني','سيارتك'].map(find).filter(Boolean);
+  ordered.forEach(el=>menu.appendChild(el));
+  for(const [name,art] of [['سلة مشترياتي',brake],['طلباتي',filter],['سيارتك',car]]){
+   const el=find(name);if(!el)continue;
+   if(name==='سيارتك'){
+    el.classList.add('rajhi-car');
+    const wrap=document.createElement('div');wrap.className='rajhi-car-text';
+    const h=el.querySelector('h3'),p=el.querySelector('p');if(h)wrap.appendChild(h);if(p)wrap.appendChild(p);
+    el.appendChild(wrap);
+   }
+   const tmp=document.createElement('div');tmp.innerHTML=art;
+   el.appendChild(tmp.firstElementChild);
+  }
+ };
+ setInterval(tick,15000);
+ const oldShow=showCustomerPage,oldBack=backCustomerHome;
+ showCustomerPage=function(page){oldShow(page);const c=document.getElementById('rajhi-controls');if(c)c.style.display='none';};
+ backCustomerHome=function(){oldBack();const c=document.getElementById('rajhi-controls');if(c)c.style.display='flex';};
+})();
+</script>
+
 </body>
 </html>
