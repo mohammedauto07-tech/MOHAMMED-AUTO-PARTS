@@ -1059,7 +1059,7 @@ products=readStorage("map_employee_products",products.map(p=>({...p,stock:10,com
 let cart=readStorage("map_cart",[]);
 let loginRole="customer",currentUser=null,selectedMake="",selectedModel="",selectedYear="",pendingCheckout=false;
 function getCustomer(){return readStorage("map_customer_profile",{name:"",phone:DEMO_PHONE,email:""})}
-function getOrders(){return readStorage("map_customer_orders",[])}
+function getOrders(){return readStorage("map_customer_orders",[]).map(o=>o.status==="خرج للتوصيل"?{...o,status:"تم تسليم الطلب لشركة الشحن"}:o)}
 function goToSection(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}
 function saveCart(){saveData("map_cart",cart);updateCartCount()}
 function updateCartCount(){
@@ -1270,9 +1270,9 @@ function adminRenderOrders(tab){
  const tabs=[["new","الطلبات الجديدة"],["current","الطلبات الحالية"],["success","الطلبات الناجحة"]];
  b.innerHTML=`<div class="admin-filter-row">${tabs.map(([k,t])=>`<button class="btn ${tab===k?"btn-gold":"btn-outline"}" onclick="adminRenderOrders('${k}')">${t} (${adminOrderList(k).length})</button>`).join("")}</div><div id="adminOrdersList"></div>`;
  const list=adminOrderList(tab),area=document.getElementById("adminOrdersList");
- area.innerHTML=list.length?list.map(o=>`<article class="admin-item-card"><h3>طلب ${escapeHTML(o.id)} <span class="admin-pill">${escapeHTML(o.status||"طلب جديد")}</span></h3><p>التاريخ: ${escapeHTML(o.date)} | الإجمالي: ${Number(o.total||0).toFixed(2)} ر.س</p><p>${(o.items||[]).map(i=>escapeHTML(i.name)+" × "+Number(i.qty)).join("، ")}</p><div class="admin-form-actions">${o.status==="طلب جديد"||o.status==="جديد"?`<button class="btn btn-gold" onclick="adminSetOrder('${o.id}','قيد التجهيز',2)">بدء التجهيز</button>`:""}${o.status==="قيد التجهيز"?`<button class="btn btn-gold" onclick="adminSetOrder('${o.id}','خرج للتوصيل',3)">خرج للتوصيل</button>`:""}${o.status==="خرج للتوصيل"?`<button class="btn btn-gold" onclick="adminSetOrder('${o.id}','تم التسليم',4)">تأكيد التسليم</button>`:""}</div></article>`).join(""):'<div class="admin-empty">لا توجد طلبات في هذا التصنيف.</div>';
+ area.innerHTML=list.length?list.map(o=>`<article class="admin-item-card"><h3>طلب ${escapeHTML(o.id)} <span class="admin-pill">${escapeHTML(o.status||"طلب جديد")}</span></h3><p>التاريخ: ${escapeHTML(o.date)} | الإجمالي: ${Number(o.total||0).toFixed(2)} ر.س</p><p>${(o.items||[]).map(i=>escapeHTML(i.name)+" × "+Number(i.qty)).join("، ")}</p><div class="admin-form-actions">${o.status==="طلب جديد"||o.status==="جديد"?`<button class="btn btn-gold" onclick="adminSetOrder('${o.id}','قيد التجهيز',2)">بدء التجهيز</button>`:""}${o.status==="قيد التجهيز"?`<button class="btn btn-gold" onclick="adminSetOrder('${o.id}','تم تسليم الطلب لشركة الشحن',3)">تم تسليم الطلب لشركة الشحن</button>`:""}${o.status==="تم تسليم الطلب لشركة الشحن"?`<button class="btn btn-gold" onclick="adminSetOrder('${o.id}','تم التسليم',4)">تأكيد التسليم</button>`:""}</div></article>`).join(""):'<div class="admin-empty">لا توجد طلبات في هذا التصنيف.</div>';
 }
-function adminOrderList(tab){return getOrders().filter(o=>{const s=o.status||"طلب جديد";return tab==="new"?(s==="طلب جديد"||s==="جديد"):tab==="current"?(s==="قيد التجهيز"||s==="خرج للتوصيل"):(s==="تم التسليم"||s==="ناجح"||s==="مكتمل")})}
+function adminOrderList(tab){return getOrders().filter(o=>{const s=o.status||"طلب جديد";return tab==="new"?(s==="طلب جديد"||s==="جديد"):tab==="current"?(s==="قيد التجهيز"||s==="تم تسليم الطلب لشركة الشحن"):(s==="تم التسليم"||s==="ناجح"||s==="مكتمل")})}
 function adminSetOrder(id,status,stage){const orders=getOrders(),o=orders.find(x=>x.id===id);if(!o)return;o.status=status;o.stage=stage;saveData("map_customer_orders",orders);adminRenderOrders(status==="طلب جديد"?"new":status==="تم التسليم"?"success":"current");}
 function adminRenderComplaints(){
  const b=document.getElementById("adminSectionBody");if(!b)return;const list=readStorage("map_customer_complaints",[]);
@@ -1409,7 +1409,7 @@ area.innerHTML=orders.map(o=>`<div class="customer-order"><div class="customer-o
 function renderCustomerTracking(){
 const area=document.getElementById("customerTrackingList");if(!area)return;const orders=getOrders();
 if(!orders.length){area.innerHTML='<div class="customer-empty">لا توجد طلبات لمتابعتها حالياً.</div>';return}
-area.innerHTML=orders.map(o=>{const stages=["تم استلام الطلب","قيد التجهيز","خرج للتوصيل","تم التسليم"],stage=Math.max(1,Math.min(4,Number(o.stage)||1));
+area.innerHTML=orders.map(o=>{const stages=["تم استلام الطلب","قيد التجهيز","تم تسليم الطلب لشركة الشحن","تم التسليم"],stage=Math.max(1,Math.min(4,Number(o.stage)||1));
 return `<div class="customer-order"><div class="customer-order-top"><h3>طلب ${escapeHTML(o.id)}</h3><span class="order-status">${escapeHTML(o.status)}</span></div><p>تاريخ الطلب: ${escapeHTML(o.date)}</p><div class="order-track-steps">${stages.map((s,i)=>`<div class="order-step ${i+1<stage?"done":""} ${i+1===stage?"current":""}">${s}</div>`).join("")}</div></div>`}).join("");
 }
 
@@ -1603,15 +1603,15 @@ const filtered=orders.filter(o=>{
 const status=o.status||"طلب جديد";
 if(tab==="new")return status==="طلب جديد"||status==="جديد";
 if(tab==="current")return status==="قيد التجهيز";
-return status==="خرج للتوصيل"||status==="تم التسليم";
+return status==="تم تسليم الطلب لشركة الشحن"||status==="تم التسليم";
 });
 if(!filtered.length){area.innerHTML='<div class="customer-empty">لا توجد طلبات في هذه الشاشة حالياً.</div>';return}
 area.innerHTML=filtered.map(o=>{
 const itemLines=(o.items||[]).map(i=>`${escapeHTML(i.name)} × ${i.qty}`).join("<br>");
 let actions="";
 if(tab==="new")actions=`<button class="btn btn-gold" onclick="updateEmployeeOrder('${o.id}','قيد التجهيز',2)">بدء تجهيز الطلب</button>`;
-if(tab==="current")actions=`<button class="btn btn-gold" onclick="updateEmployeeOrder('${o.id}','خرج للتوصيل',3)">تأكيد خروج الطلب للتوصيل</button>`;
-if(tab==="shipped"&&o.status==="خرج للتوصيل")actions=`<button class="btn btn-outline" onclick="updateEmployeeOrder('${o.id}','تم التسليم',4)">تأكيد التسليم</button>`;
+if(tab==="current")actions=`<button class="btn btn-gold" onclick="updateEmployeeOrder('${o.id}','تم تسليم الطلب لشركة الشحن',3)">تأكيد تسليم الطلب لشركة الشحن</button>`;
+if(tab==="shipped"&&o.status==="تم تسليم الطلب لشركة الشحن")actions=`<button class="btn btn-outline" onclick="updateEmployeeOrder('${o.id}','تم التسليم',4)">تأكيد التسليم</button>`;
 return `<div class="employee-order-card"><div class="customer-order-top"><h3>طلب رقم ${escapeHTML(o.id)}</h3><span class="order-status">${escapeHTML(o.status||"طلب جديد")}</span></div><p>التاريخ: ${escapeHTML(o.date)}<br>المنتجات:<br>${itemLines}<br>الإجمالي: ${Number(o.total).toFixed(2)} ر.س</p><div class="employee-order-actions">${actions}</div></div>`;
 }).join("");
 }
@@ -1652,7 +1652,7 @@ function adminFilterProducts(){
  const legend=`<div class="stock-legend" aria-label="دليل ألوان حالة المخزون"><span class="stock-legend-title">دليل ألوان المخزون:</span><span class="stock-legend-item"><i class="stock-legend-dot empty"></i><b>${groups.empty}</b> نفد المخزون</span><span class="stock-legend-item"><i class="stock-legend-dot red"></i><b>${groups.red}</b> أحمر: 50 قطعة أو أقل</span><span class="stock-legend-item"><i class="stock-legend-dot yellow"></i><b>${groups.yellow}</b> أصفر: من 51 إلى 100 قطعة</span><span class="stock-legend-item"><i class="stock-legend-dot green"></i><b>${groups.green}</b> أخضر: أكثر من 100 قطعة</span></div>`;
  target.innerHTML=table+legend;
 }
-function adminOrderList(tab){return getOrders().filter(o=>{let s=o.status||'طلب جديد';return tab==='new'?(s==='طلب جديد'||s==='جديد'):tab==='current'?(['قيد التجهيز','خرج للتوصيل','تم تجهيز طلبك','تم تغليف طلبك','تم توصيل طلبك إلى شركة الشحن'].includes(s)):(s==='تم التسليم'||s==='ناجح'||s==='مكتمل')})}
+function adminOrderList(tab){return getOrders().filter(o=>{let s=o.status||'طلب جديد';return tab==='new'?(s==='طلب جديد'||s==='جديد'):tab==='current'?(['قيد التجهيز','تم تسليم الطلب لشركة الشحن','تم تجهيز طلبك','تم تغليف طلبك','تم توصيل طلبك إلى شركة الشحن'].includes(s)):(s==='تم التسليم'||s==='ناجح'||s==='مكتمل')})}
 function adminRenderOrders(tab='new'){
  const b=document.getElementById('adminSectionBody');if(!b)return;const tabs=[['new','الطلبات الجديدة'],['current','الطلبات قيد التجهيز'],['success','الطلبات التي وصلت']];
  b.innerHTML='<div class="admin-readonly">🔒 صلاحية الإدارة في هذا القسم: مشاهدة وقراءة فقط. لا توجد أزرار لتغيير الحالة أو الإلغاء أو إصدار أوامر.</div><div class="admin-filter-row">'+tabs.map(([k,t])=>`<button class="btn ${tab===k?'btn-gold':'btn-outline'}" onclick="adminRenderOrders('${k}')">${t} (${adminOrderList(k).length})</button>`).join('')+'</div><div id="adminOrdersList"></div>';
@@ -1866,7 +1866,7 @@ function saveEmployeeProduct(){
 }
 function clearEmployeeProductForm(){['epName','epPrice'].forEach(id=>{const e=document.getElementById(id);if(e)e.value=''});document.querySelectorAll('#employeeYearGrid input').forEach(x=>x.checked=false);employeeNewCrns=[];employeeRenderCrnDraft()}
 function switchEmployeeOrders(tab){const ids={new:'empTabNew',current:'empTabCurrent',shipped:'empTabShipped'};Object.entries(ids).forEach(([k,id])=>document.getElementById(id)?.classList.toggle('active',k===tab));renderEmployeeOrders(tab)}
-function employeeOrderStage(o){const s=o.status||'طلب جديد';if(['طلب جديد','جديد'].includes(s))return 'new';if(['قيد التجهيز','تم تجهيز طلبك'].includes(s))return 'current';if(['خرج للتوصيل','تم تغليف طلبك','تم توصيل طلبك إلى شركة الشحن'].includes(s))return 'shipped';if(s==='تم التسليم')return 'done';return Number(o.stage)<=1?'new':Number(o.stage)===2?'current':'shipped'}
+function employeeOrderStage(o){const s=o.status||'طلب جديد';if(['طلب جديد','جديد'].includes(s))return 'new';if(['قيد التجهيز','تم تجهيز طلبك'].includes(s))return 'current';if(['تم تسليم الطلب لشركة الشحن','تم تغليف طلبك','تم توصيل طلبك إلى شركة الشحن'].includes(s))return 'shipped';if(s==='تم التسليم')return 'done';return Number(o.stage)<=1?'new':Number(o.stage)===2?'current':'shipped'}
 function employeeOrderAddress(o){return o.location||o.address||o.city||'غير مسجل'}
 function employeeOrderCardDetails(o){const itemLines=(o.items||[]).map(i=>`${escapeHTML(i.name||'قطعة')} × ${Number(i.qty)||1}`).join('<br>')||'لا توجد تفاصيل قطع';return `<div class="employee-order-detail"><div><b>اسم العميل</b>${escapeHTML(o.customerName||o.name||'غير مسجل')}</div><div><b>رقم الجوال</b>${escapeHTML(o.phone||'غير مسجل')}</div><div><b>المنطقة</b>${escapeHTML(o.region||'غير مسجل')}</div><div><b>المدينة</b>${escapeHTML(o.city||employeeOrderAddress(o))}</div><div><b>التاريخ</b>${escapeHTML(o.date||o.createdAt||'غير مسجل')}</div><div><b>الوقت</b>${escapeHTML(o.time||'ضمن تاريخ الطلب')}</div></div><div class="employee-order-items"><b>القطع المطلوبة</b><br>${itemLines}</div>`}
 function renderEmployeeOrders(tab){
@@ -2225,5 +2225,28 @@ const old=buildCustomerPortal;buildCustomerPortal=function(){old();apply();};
 apply();
 })();
 </script>
+
+<!-- Customer-only header and shipping tracking update -->
+<style>
+body:has(#portalScreen.active #portalContainer.customer-portal) > .site-header {display:none!important}
+body:has(#portalScreen.active #portalContainer.customer-portal) #portalScreen {padding-top:0!important}
+.customer-shipping-note{margin:12px 0 0;padding:12px 15px;border:1px solid #ded1b8;border-radius:12px;background:#faf5e9;color:#5e4a2e;line-height:1.7;font-size:14px}
+</style>
+<script>
+// Display the carrier handover separately from delivery to the customer.
+function renderCustomerTracking(){
+ const area=document.getElementById('customerTrackingList');if(!area)return;
+ const orders=getOrders();
+ if(!orders.length){area.innerHTML='<div class="customer-empty">لا توجد طلبات لمتابعتها حالياً.</div>';return;}
+ const stages=['تم استلام الطلب','قيد التجهيز','تم تسليم الطلب لشركة الشحن','تم التسليم'];
+ area.innerHTML=orders.map(o=>{
+  const stage=Math.max(1,Math.min(4,Number(o.stage)||1));
+  const carrier=['تم تسليم الطلب لشركة الشحن','تم توصيل طلبك إلى شركة الشحن'].includes(o.status);
+  const status=carrier?'تم تسليم الطلب لشركة الشحن':(o.status||'طلب جديد');
+  return `<div class="customer-order"><div class="customer-order-top"><h3>طلب ${escapeHTML(o.id)}</h3><span class="order-status">${escapeHTML(status)}</span></div><p>تاريخ الطلب: ${escapeHTML(o.date||'')}</p><div class="order-track-steps">${stages.map((s,i)=>`<div class="order-step ${i+1<stage?'done':''} ${i+1===stage?'current':''}">${s}</div>`).join('')}</div>${carrier?'<p class="customer-shipping-note">طلبك موجود لدى شركة الشحن. يُرجى متابعة حالة الشحنة مع شركة الشحن.</p>':''}</div>`;
+ }).join('');
+}
+</script>
+
 </body>
 </html>
